@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex"><script>/* Live demo: nothing is saved. Every reload starts again from the sample numbers. */
+var __demoMem={};var __demoStore={getItem:function(k){return Object.prototype.hasOwnProperty.call(__demoMem,k)?__demoMem[k]:null},setItem:function(k,v){__demoMem[k]=String(v)},removeItem:function(k){delete __demoMem[k]},clear:function(){__demoMem={}},key:function(i){return Object.keys(__demoMem)[i]||null},get length(){return Object.keys(__demoMem).length}};</script><script>(function(){
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const day=n=>{const d=new Date();d.setDate(d.getDate()+n);return iso(d)};const T=day(0);let n=0;const id=()=>'s'+(n++);
+const seed=((T, day, id) => ({
+  firstName: 'Sarah', dueDate: day(112), started: true,
+  appointments: [{ date: day(4), time: '10:30', name: '24-week checkup', questions: 'Ask about the glucose test' }, { date: day(18), time: '14:00', name: 'Ultrasound', questions: 'Bring the birth plan draft' }, { date: day(32), time: '09:00', name: 'Prenatal class', questions: '' }],
+  memories: [{ date: day(-12), title: 'First kick', text: 'Felt a tiny flutter during dinner.' }, { date: day(-30), title: 'Gender reveal', text: 'Pink confetti with the whole family.' }],
+  prep: { 0: true, 1: true, 2: true, 4: true }, bag: { 0: true, 1: true, 3: true },
+  weekNote: 'Feeling more energy this week.', mood: 'Happy', wellnessNote: 'Short walk every evening.', weeklyHighlight: 'Heard the heartbeat again', weeklyFeel: 'Excited and a little tired', weeklyQuestions: 'When should we tour the hospital?', weeklyMemory: 'Picked out the crib',
+  sleep: '7', water: '8', movement: '30 min walk', symptoms: 'Mild back ache', nurseryNotes: 'Sage green walls, white crib', hospitalNotes: 'Pre-register by week 32', nameIdeas: 'Lily, Rose, Ava, Mia', nameShortlist: 'Lily, Ava', budgetTarget: '2500', budgetSpent: '1140', purchaseNotes: 'Car seat ordered, stroller next',
+}))(T,day,id);
+__demoStore.setItem("pregnancyJourneyPlannerV1",JSON.stringify(seed));
+// #Label in the URL opens that section once the planner has drawn
+addEventListener('load',()=>setTimeout(()=>{const want=decodeURIComponent(location.hash.slice(1));if(!want)return;
+ const el=[...document.querySelectorAll('button,a,[data-view],[data-page],.nav-item')].filter(e=>e.offsetParent!==null||e.getClientRects().length)
+  .find(e=>e.innerText&&e.innerText.trim().split('\n').pop().trim()===want);const byAttr=document.querySelector('[data-page="'+want+'"],[data-go="'+want+'"],[data-view="'+want+'"]');const t=byAttr||el;if(t)t.click();},250));
+})();</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pregnancy planner · Example Build · PlannovateStudio</title>
+<style>
+:root{
+ --ivory:#F6F1E7;--paper:#FFFDF8;--forest:#344536;--sage:#60725A;--pale:#E7ECE3;
+ --gold:#C99B4A;--gold2:#F2E5CF;--ink:#292B25;--muted:#77756d;--blush:#E8CFC8;--line:#DED8CC;
+}
+*{box-sizing:border-box} body{margin:0;background:var(--ivory);color:var(--ink);font-family:Inter,Arial,sans-serif}
+button,input,textarea,select{font:inherit} button{cursor:pointer}
+.shell{display:grid;grid-template-columns:250px 1fr;min-height:100vh}
+aside{background:var(--forest);color:white;padding:24px 16px;position:sticky;top:0;height:100vh;overflow:auto}
+.brand{font-family:Georgia,serif;font-size:27px;color:#fff;margin:0 8px 4px}.brand small{display:block;font:12px Arial;letter-spacing:2px;color:var(--gold2);margin-top:6px}
+nav{margin-top:26px;display:grid;gap:7px}.navbtn{border:0;background:transparent;color:#f9f6ee;text-align:left;padding:12px 14px;border-radius:12px}
+.navbtn.active,.navbtn:hover{background:#ffffff18;color:var(--gold2)}
+main{padding:28px;max-width:1450px;width:100%;margin:auto}
+.top{display:flex;justify-content:space-between;gap:15px;align-items:center;margin-bottom:22px}
+h1,h2,h3{font-family:Georgia,serif;color:var(--forest);margin-top:0}
+h1{font-size:36px;margin-bottom:5px}.sub{color:var(--muted)}
+.badge{background:var(--gold2);color:var(--forest);padding:9px 13px;border-radius:999px;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}.card{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:0 5px 18px #3445360b}
+.c3{grid-column:span 3}.c4{grid-column:span 4}.c5{grid-column:span 5}.c6{grid-column:span 6}.c7{grid-column:span 7}.c8{grid-column:span 8}.c12{grid-column:span 12}
+.stat strong{font:700 31px Georgia,serif;color:var(--forest);display:block;margin-top:8px}.label{font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:1px}
+.progress{height:13px;background:#e8e4da;border-radius:10px;overflow:hidden;margin:10px 0}.progress i{height:100%;display:block;background:linear-gradient(90deg,var(--sage),var(--gold))}
+.section{display:none}.section.active{display:block}.tabs{display:flex;gap:8px;overflow:auto;margin-bottom:16px;position:sticky;top:0;background:var(--ivory);padding:8px 0;z-index:3}
+.tab{white-space:nowrap;border:1px solid var(--line);background:var(--paper);padding:10px 14px;border-radius:999px;color:var(--forest)}.tab.active{background:var(--forest);color:white}
+input,textarea,select{width:100%;border:1px solid var(--line);background:#fff;padding:12px;border-radius:11px;color:var(--ink);min-height:44px}
+textarea{min-height:110px;resize:vertical}.field{margin:12px 0}.field label{display:block;font-weight:700;color:var(--forest);margin-bottom:6px}
+.btn{border:0;background:var(--forest);color:white;padding:12px 16px;border-radius:12px;font-weight:700}.btn.gold{background:var(--gold);color:#fff}.btn.ghost{background:var(--pale);color:var(--forest)}.btn.danger{background:#9b4d46}
+.check{display:flex;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid #eee9df}.check input{width:22px;height:22px;min-height:auto}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}.day{background:var(--pale);border-radius:12px;padding:10px;text-align:center}.day b{display:block;color:var(--forest);font-size:18px}
+.note{background:#f8f0e8;border-left:4px solid var(--gold);padding:13px;border-radius:8px;color:#5e594f}
+.faq{border-bottom:1px solid var(--line);padding:14px 0}.faq b{color:var(--forest)}
+.ring{width:150px;height:150px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--gold) var(--p),#e7e1d6 0);margin:auto}.ring:after{content:"";width:116px;height:116px;background:var(--paper);border-radius:50%;position:absolute}.ring span{position:relative;z-index:1;font:700 26px Georgia,serif;color:var(--forest)}
+.hero{background:linear-gradient(135deg,#fffdf8,#f1e7d8);border:1px solid #e2d6c4}
+.mini{font-size:13px;color:var(--muted)} .row{display:flex;gap:10px;align-items:center}.grow{flex:1}
+table{width:100%;border-collapse:collapse}th,td{padding:10px;border-bottom:1px solid var(--line);text-align:left}th{color:var(--forest)}
+.welcome{position:fixed;inset:0;background:linear-gradient(145deg,var(--forest),#253328);z-index:20;display:grid;place-items:center;padding:20px}
+.welcome .box{max-width:650px;background:var(--paper);padding:40px;border-radius:28px;text-align:center}.welcome h1{font-size:44px}.welcome.hidden{display:none}
+@media(max-width:1000px){.shell{grid-template-columns:1fr}aside{height:auto;position:sticky;z-index:10;padding:10px 12px}.brand{font-size:20px}nav{display:flex;overflow:auto;margin-top:10px}.navbtn{white-space:nowrap}.c3,.c4{grid-column:span 6}.c5,.c7,.c8{grid-column:span 12}main{padding:18px}}
+@media(max-width:620px){main{padding:14px}.top{align-items:flex-start;flex-direction:column}h1{font-size:30px}.grid{gap:11px}.c3,.c4,.c5,.c6,.c7,.c8,.c12{grid-column:span 12}.card{padding:16px;border-radius:16px}.week{grid-template-columns:repeat(4,1fr)}input,textarea,select{font-size:16px}.btn{min-height:46px}.welcome .box{padding:25px}.welcome h1{font-size:35px}}
+</style>
+</head>
+<body>
+<div class="welcome" id="welcome">
+ <div class="box">
+  <div class="badge">A beautiful place for your pregnancy journey ♡</div>
+  <h1>Pregnancy Journey Planner</h1>
+  <p class="sub">Organize appointments, prepare for baby, record memories and see your journey progress — without feeling overwhelmed.</p>
+  <div class="field"><label>Your first name</label><input id="welcomeName" placeholder="e.g. Emma"></div>
+  <div class="field"><label>Estimated due date</label><input type="date" id="welcomeDue"></div>
+  <button class="btn gold" onclick="startPlanner()">Save & Open My Dashboard →</button>
+  <p class="mini">Planning and personal-record tool only. It does not provide medical advice or replace your healthcare professional.</p>
+ </div>
+</div>
+
+<div class="shell">
+<aside>
+ <div class="brand">Pregnancy Planner<small>PLAN • PREPARE • REMEMBER</small></div>
+ <nav id="nav">
+  <button class="navbtn active" data-page="dashboard">♡ Dashboard</button>
+  <button class="navbtn" data-page="journey">◷ Weekly Journey</button>
+  <button class="navbtn" data-page="appointments">▣ Appointments</button>
+  <button class="navbtn" data-page="wellness">✦ Wellness</button>
+  <button class="navbtn" data-page="baby">☆ Baby Prep</button>
+  <button class="navbtn" data-page="hospital">▤ Hospital Bag</button>
+  <button class="navbtn" data-page="names">Aa Baby Names</button>
+  <button class="navbtn" data-page="budget">$ Budget</button>
+  <button class="navbtn" data-page="memories">♡ Memories & Journal</button>
+  <button class="navbtn" data-page="guide">? Guide & FAQs</button>
+  <button class="navbtn" data-page="settings">⚙ Settings & Data</button>
+ </nav>
+</aside>
+<main>
+<div class="top"><div><h1 id="pageTitle">Pregnancy Dashboard</h1><div class="sub" id="greeting"></div></div><div class="badge" id="weekBadge">Your Journey</div></div>
+
+<section class="section active" id="dashboard">
+ <div class="grid">
+  <div class="card hero c8"><div class="label">Overall pregnancy journey</div><h2 id="dashWeek">Your Pregnancy Journey</h2><div class="progress"><i id="pregBar" style="width:0%"></i></div><div class="row"><span id="pregText">Add your due date in Settings</span><span class="grow"></span><b id="daysLeft"></b></div></div>
+  <div class="card c4"><div class="ring" id="prepRing" style="--p:0%"><span id="prepPct">0%</span></div><p class="mini" style="text-align:center">Baby preparation progress</p></div>
+  <div class="card stat c3"><span class="label">Next appointment</span><strong id="nextAppt">Not added</strong><span class="mini" id="nextApptNote">Add an appointment</span></div>
+  <div class="card stat c3"><span class="label">Hospital bag</span><strong id="bagStat">0 / 8</strong><span class="mini">items packed</span></div>
+  <div class="card stat c3"><span class="label">Baby prep</span><strong id="prepStat">0 / 8</strong><span class="mini">tasks complete</span></div>
+  <div class="card stat c3"><span class="label">Memories</span><strong id="memoryStat">0</strong><span class="mini">moments recorded</span></div>
+  <div class="card c6"><h3>This Week</h3><div class="field"><label>What I want to remember</label><textarea data-bind="weekNote" placeholder="A feeling, milestone, thought or special moment..."></textarea></div></div>
+  <div class="card c6"><h3>Today's Gentle Check-In</h3><div class="field"><label>Mood</label><select data-bind="mood"><option>Feeling good</option><option>Calm</option><option>Tired</option><option>Emotional</option><option>Energetic</option><option>Prefer not to say</option></select></div><div class="field"><label>Personal note</label><textarea data-bind="wellnessNote" placeholder="How are you feeling today?"></textarea></div></div>
+ </div>
+</section>
+
+<section class="section" id="journey"><div class="grid">
+ <div class="card c4"><h3>Pregnancy Week</h3><div class="field"><label>Week number</label><input type="number" min="1" max="42" data-bind="manualWeek" placeholder="e.g. 24"></div><div class="field"><label>My highlight this week</label><textarea data-bind="weeklyHighlight"></textarea></div></div>
+ <div class="card c8"><h3>Weekly Journey</h3><div class="field"><label>How I felt</label><textarea data-bind="weeklyFeel"></textarea></div><div class="field"><label>Questions / things to discuss with my care team</label><textarea data-bind="weeklyQuestions"></textarea></div><div class="field"><label>Special memory</label><textarea data-bind="weeklyMemory"></textarea></div></div>
+</div></section>
+
+<section class="section" id="appointments"><div class="grid">
+ <div class="card c5"><h3>Add Appointment</h3><div class="field"><label>Date</label><input type="date" id="apptDate"></div><div class="field"><label>Time</label><input type="time" id="apptTime"></div><div class="field"><label>Appointment / provider</label><input id="apptName" placeholder="e.g. Routine prenatal appointment"></div><div class="field"><label>Questions to ask</label><textarea id="apptQuestions"></textarea></div><button class="btn" onclick="addAppointment()">Add Appointment</button></div>
+ <div class="card c7"><h3>Upcoming Appointments</h3><div id="apptList"></div></div>
+</div></section>
+
+<section class="section" id="wellness"><div class="grid">
+ <div class="card c6"><h3>Wellness Log</h3><div class="field"><label>Sleep (hours)</label><input type="number" step=".5" data-bind="sleep"></div><div class="field"><label>Water (glasses)</label><input type="number" data-bind="water"></div><div class="field"><label>Movement / activity note</label><input data-bind="movement" placeholder="e.g. 20-minute walk"></div></div>
+ <div class="card c6"><h3>Personal Experience Notes</h3><div class="field"><label>Symptoms or changes I want to remember/discuss</label><textarea data-bind="symptoms"></textarea></div><div class="note">This section is for personal logging and preparing questions for your healthcare professional; it is not for diagnosis or medical guidance.</div></div>
+</div></section>
+
+<section class="section" id="baby"><div class="grid"><div class="card c7"><h3>Baby Preparation Checklist</h3><div id="prepList"></div></div><div class="card c5"><h3>Nursery & Essentials Notes</h3><textarea data-bind="nurseryNotes" placeholder="Furniture, clothing, feeding, changing, travel or other personal preparation notes..."></textarea></div></div></section>
+
+<section class="section" id="hospital"><div class="grid"><div class="card c7"><h3>Hospital Bag Checklist</h3><div id="bagList"></div></div><div class="card c5"><h3>Important Notes</h3><textarea data-bind="hospitalNotes" placeholder="Documents, preferences, contacts or reminders..."></textarea></div></div></section>
+
+<section class="section" id="names"><div class="grid"><div class="card c6"><h3>Baby Name Ideas</h3><div class="field"><label>Favorites</label><textarea data-bind="nameIdeas" placeholder="Add names and meanings you love..."></textarea></div></div><div class="card c6"><h3>Shortlist</h3><textarea data-bind="nameShortlist" placeholder="Your final favorites..."></textarea></div></div></section>
+
+<section class="section" id="budget"><div class="grid"><div class="card c4"><h3>Baby Budget</h3><div class="field"><label>Budget target</label><input type="number" data-bind="budgetTarget"></div><div class="field"><label>Spent so far</label><input type="number" data-bind="budgetSpent"></div></div><div class="card c8"><h3>Purchase Notes</h3><textarea data-bind="purchaseNotes" placeholder="Stroller, nursery, clothing, essentials, etc."></textarea></div></div></section>
+
+<section class="section" id="memories"><div class="grid">
+ <div class="card c5"><h3>Add a Memory</h3><div class="field"><label>Date</label><input type="date" id="memoryDate"></div><div class="field"><label>Moment</label><input id="memoryTitle" placeholder="e.g. Felt a strong kick today"></div><div class="field"><label>Journal note</label><textarea id="memoryText"></textarea></div><button class="btn" onclick="addMemory()">Save Memory</button></div>
+ <div class="card c7"><h3>My Pregnancy Memories</h3><div id="memoryList"></div></div>
+</div></section>
+
+<section class="section" id="guide"><div class="grid">
+ <div class="card c12"><h2>Start Here — Simple Pregnancy Planner Guide</h2><p>Use only the sections that help you. Your Dashboard summarizes your journey automatically so you don't need to fill in everything.</p></div>
+ <div class="card c6"><h3>How your progress works</h3><p><b>Pregnancy progress:</b> calculated from your estimated due date using a standard 40-week planning timeline. It is a planning estimate, not a clinical measurement.</p><p><b>Baby Prep:</b> increases as you complete your preparation checklist.</p><p><b>Hospital Bag:</b> shows how many checklist items you have packed.</p><p><b>Memories:</b> counts the journal moments you save.</p></div>
+ <div class="card c6"><h3>Recommended Flow</h3><p>1. Add your due date → 2. Check the Dashboard → 3. Record appointments → 4. Use Weekly Journey → 5. Complete Baby Prep and Hospital Bag → 6. Save memories as you go.</p><div class="note">You do not need to complete every section. This planner is designed to stay calm and manageable.</div></div>
+ <div class="card c12"><h2>Frequently Asked Questions</h2>
+  <div class="faq"><b>Does the planner save automatically?</b><br>Yes. Entries are stored locally in your browser on the device you use.</div>
+  <div class="faq"><b>Can I make a copy of my data?</b><br>Yes. Settings & Data includes a Download My Data button that exports your planner information as a JSON backup.</div>
+  <div class="faq"><b>Can I move my entries to another device?</b><br>You can download a backup. This version does not automatically sync between devices.</div>
+  <div class="faq"><b>How do I erase everything?</b><br>Use Clear All Data in Settings. A confirmation appears first because this cannot be undone from the planner.</div>
+  <div class="faq"><b>Is pregnancy progress medical guidance?</b><br>No. The progress display is an organizational estimate based on the due date entered. Always use your healthcare professional's guidance for medical questions.</div>
+  <div class="faq"><b>Do I have to use every section?</b><br>No. Use the sections that are useful to you and ignore the rest.</div>
+ </div>
+</div></section>
+
+<section class="section" id="settings"><div class="grid">
+ <div class="card c6"><h3>Personalize</h3><div class="field"><label>First name</label><input id="settingsName"></div><div class="field"><label>Estimated due date</label><input type="date" id="settingsDue"></div><button class="btn" onclick="saveSettings()">Save Details</button></div>
+ <div class="card c6"><h3>Data Copy & Reset</h3><p class="sub">Your entries stay in this browser unless you clear browser storage. Download a backup whenever you want a copy.</p><div class="row" style="flex-wrap:wrap"><button class="btn gold" onclick="downloadData()">Download My Data</button><button class="btn danger" onclick="clearData()">Clear All Data</button></div><p class="mini">Clearing data resets this planner. Download a backup first if you want to keep a copy.</p></div>
+ <div class="card c12"><h3>Important Use Note</h3><div class="note">This digital planner is for organization, journaling and personal record-keeping. It does not diagnose, monitor, treat or provide medical advice. Contact a qualified healthcare professional for pregnancy or health concerns.</div></div>
+</div></section>
+</main></div>
+
+<script>
+const KEY='pregnancyJourneyPlannerV1';
+const PREP=['Choose sleeping space / nursery setup','Create baby essentials list','Plan baby clothing basics','Choose travel / car setup','Prepare feeding supplies','Prepare changing supplies','Complete important purchases','Review home preparation'];
+const BAG=['Important documents','Comfortable clothes','Toiletries','Phone charger','Baby outfit','Baby blanket','Going-home essentials','Support-person essentials'];
+let state=JSON.parse(__demoStore.getItem(KEY)||'{}');
+state.appointments=state.appointments||[]; state.memories=state.memories||[];
+state.prep=state.prep||{}; state.bag=state.bag||{};
+function save(){__demoStore.setItem(KEY,JSON.stringify(state));updateDashboard()}
+function bind(){
+ document.querySelectorAll('[data-bind]').forEach(el=>{
+  let k=el.dataset.bind;if(state[k]!==undefined)el.value=state[k];
+  el.addEventListener('input',()=>{state[k]=el.value;save()})
+ })
+}
+function greeting(){let h=new Date().getHours();return h<5?'Welcome':h<12?'Good Morning':h<17?'Good Afternoon':h<21?'Good Evening':'Good Night'}
+function pregnancyInfo(){
+ if(!state.dueDate)return null;
+ let due=new Date(state.dueDate+'T12:00:00'), now=new Date();
+ let start=new Date(due);start.setDate(start.getDate()-280);
+ let elapsed=Math.max(0,Math.min(280,(now-start)/86400000));
+ return {week:Math.max(1,Math.min(40,Math.floor(elapsed/7)+1)),pct:Math.round(elapsed/280*100),days:Math.max(0,Math.ceil((due-now)/86400000))}
+}
+function updateDashboard(){
+ let name=state.firstName||'Mama';
+ document.getElementById('greeting').textContent=`${greeting()}, ${name} ♡`;
+ let p=pregnancyInfo();
+ if(p){dashWeek.textContent=`Week ${p.week} of Your Journey`;pregBar.style.width=p.pct+'%';pregText.textContent=`${p.pct}% of your 40-week planning timeline`;daysLeft.textContent=p.days+' days to estimated due date';weekBadge.textContent=`Week ${p.week}`;}
+ else {dashWeek.textContent='Your Pregnancy Journey';pregBar.style.width='0%';pregText.textContent='Add your due date in Settings';daysLeft.textContent='';weekBadge.textContent='Your Journey'}
+ let pc=PREP.filter((_,i)=>state.prep[i]).length, bc=BAG.filter((_,i)=>state.bag[i]).length;
+ let pp=Math.round(pc/PREP.length*100);prepPct.textContent=pp+'%';prepRing.style.setProperty('--p',pp+'%');prepStat.textContent=`${pc} / ${PREP.length}`;bagStat.textContent=`${bc} / ${BAG.length}`;memoryStat.textContent=state.memories.length;
+ let future=state.appointments.filter(a=>new Date(a.date+'T23:59:00')>=new Date()).sort((a,b)=>a.date.localeCompare(b.date));
+ if(future[0]){nextAppt.textContent=new Date(future[0].date+'T12:00:00').toLocaleDateString(undefined,{month:'short',day:'numeric'});nextApptNote.textContent=future[0].name||'Appointment'} else {nextAppt.textContent='Not added';nextApptNote.textContent='Add an appointment'}
+}
+function renderChecks(){
+ prepList.innerHTML=PREP.map((x,i)=>`<label class="check"><input type="checkbox" ${state.prep[i]?'checked':''} onchange="state.prep[${i}]=this.checked;save()"><span>${x}</span></label>`).join('');
+ bagList.innerHTML=BAG.map((x,i)=>`<label class="check"><input type="checkbox" ${state.bag[i]?'checked':''} onchange="state.bag[${i}]=this.checked;save()"><span>${x}</span></label>`).join('');
+}
+function addAppointment(){
+ if(!apptDate.value||!apptName.value)return alert('Please add an appointment date and name.');
+ state.appointments.push({date:apptDate.value,time:apptTime.value,name:apptName.value,questions:apptQuestions.value});save();renderAppointments();apptName.value=apptQuestions.value='';apptTime.value='';
+}
+function renderAppointments(){apptList.innerHTML=state.appointments.length?state.appointments.sort((a,b)=>a.date.localeCompare(b.date)).map((a,i)=>`<div class="card" style="margin:8px 0"><b>${a.name}</b><div class="mini">${a.date} ${a.time||''}</div>${a.questions?`<p>${a.questions}</p>`:''}<button class="btn ghost" onclick="state.appointments.splice(${i},1);save();renderAppointments()">Remove</button></div>`).join(''):'<p class="sub">No appointments added yet.</p>'}
+function addMemory(){
+ if(!memoryTitle.value)return alert('Please add a memory title.');
+ state.memories.push({date:memoryDate.value||new Date().toISOString().slice(0,10),title:memoryTitle.value,text:memoryText.value});save();renderMemories();memoryTitle.value=memoryText.value='';
+}
+function renderMemories(){memoryList.innerHTML=state.memories.length?[...state.memories].reverse().map((m,ri)=>{let i=state.memories.length-1-ri;return `<div class="card" style="margin:8px 0"><b>${m.title}</b><div class="mini">${m.date}</div><p>${m.text||''}</p><button class="btn ghost" onclick="state.memories.splice(${i},1);save();renderMemories()">Remove</button></div>`}).join(''):'<p class="sub">Your saved memories will appear here.</p>'}
+function startPlanner(){state.firstName=welcomeName.value.trim()||'Mama';state.dueDate=welcomeDue.value;state.started=true;save();welcome.classList.add('hidden');settingsName.value=state.firstName;settingsDue.value=state.dueDate||''}
+function saveSettings(){state.firstName=settingsName.value.trim()||'Mama';state.dueDate=settingsDue.value;state.started=true;save();alert('Planner details saved.')}
+function downloadData(){let blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='pregnancy-planner-backup-'+new Date().toISOString().slice(0,10)+'.json';a.click();URL.revokeObjectURL(a.href)}
+function clearData(){if(confirm('Clear ALL planner data? This cannot be undone unless you have downloaded a backup.')){__demoStore.removeItem(KEY);location.reload()}}
+document.querySelectorAll('.navbtn').forEach(b=>b.onclick=()=>{document.querySelectorAll('.navbtn,.section').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.getElementById(b.dataset.page).classList.add('active');pageTitle.textContent=b.textContent.replace(/^[^\w?⚙$]+/,'').trim();window.scrollTo({top:0,behavior:'smooth'})});
+if(state.started)welcome.classList.add('hidden');
+settingsName.value=state.firstName||'';settingsDue.value=state.dueDate||'';
+bind();renderChecks();renderAppointments();renderMemories();updateDashboard();
+</script>
+<div id="pvDemo" style="position:fixed;right:14px;bottom:14px;z-index:2147483000;max-width:330px;background:#0F4D2E;color:#FFF6DD;border:2px solid #D4AD5A;border-radius:16px;padding:12px 38px 12px 16px;font:14px/1.45 Segoe UI,Arial,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.25)">
+<b style="color:#F6DE9A">Example build · sample data</b><br>Every custom planner is made around what you track. Nothing you type is saved here.<br><a href="https://www.etsy.com/listing/4573785185" target="_blank" rel="noopener" style="color:#F6DE9A;font-weight:700">Order yours on Etsy →</a>
+<button type="button" aria-label="Hide" onclick="this.parentNode.style.display='none'" style="position:absolute;right:8px;top:6px;background:none;border:0;color:#FFF6DD;font-size:20px;cursor:pointer">×</button></div>
+</body>
+</html>

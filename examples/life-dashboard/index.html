@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex"><script>/* Live demo: nothing is saved. Every reload starts again from the sample numbers. */
+var __demoMem={};var __demoStore={getItem:function(k){return Object.prototype.hasOwnProperty.call(__demoMem,k)?__demoMem[k]:null},setItem:function(k,v){__demoMem[k]=String(v)},removeItem:function(k){delete __demoMem[k]},clear:function(){__demoMem={}},key:function(i){return Object.keys(__demoMem)[i]||null},get length(){return Object.keys(__demoMem).length}};</script><script>(function(){
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const day=n=>{const d=new Date();d.setDate(d.getDate()+n);return iso(d)};const T=day(0);let n=0;const id=()=>'s'+(n++);
+const seed=((T, day, id) => {
+  const habitDays = (pattern) => Object.fromEntries(pattern.map((v, i) => [day(i - 6), !!v]).filter(([, v]) => v));
+  return {
+    firstName: 'Sarah', userName: 'Sarah',
+    tasks: [['Finish project draft', 'High', 1], ['Call the dentist', 'Medium', 0], ['Pay electric bill', 'High', 0], ['30 min walk', 'Medium', 1], ['Plan weekend meals', 'Low', 0]]
+      .map(([text, priority, done]) => ({ id: id(), text, date: T, priority, done: !!done })),
+    notes: [{ id: id(), text: 'Book a cozy weekend away in spring', date: T }],
+    brain: [{ id: id(), text: 'Gift ideas for Mom' }, { id: id(), text: 'Sort the hall closet' }],
+    importantDates: [{ id: id(), label: "Mom's birthday", date: day(9) }, { id: id(), label: 'Car service', date: day(16) }],
+    expenses: [['Groceries', 86, 'Food'], ['Gas', 42, 'Transport'], ['New shoes', 64, 'Shopping'], ['Pharmacy', 18, 'Health'], ['Coffee with Amy', 9, 'Food']]
+      .map(([label, amount, cat], i) => ({ id: id(), date: day(-i), label, amount, cat })),
+    bills: [['Rent', 1400, 3, 1], ['Phone', 55, 6, 0], ['Internet', 60, 12, 0]].map(([name, amount, d, paid]) => ({ id: id(), name, amount, due: day(d), paid: !!paid })),
+    grocery: [['Spinach', 'Produce'], ['Oats', 'Pantry'], ['Greek yogurt', 'Dairy'], ['Chicken', 'Protein'], ['Berries', 'Frozen'], ['Dish soap', 'Household']].map(([item, cat], i) => ({ id: id(), item, cat, done: i < 2 })),
+    homeTasks: [['Change bed sheets', 'Medium', 1], ['Clean the fridge', 'Low', 0], ['Fix the closet door', 'High', 0]].map(([text, priority, done]) => ({ id: id(), text, priority, done: !!done })),
+    dailyLogs: { [T]: { timeBlocks: {}, focus: 'Finish the project draft', gratitude: 'A slow morning coffee' } },
+    gratitude: { [T]: 'A slow morning coffee and a sunny walk' },
+    routines: { morning: [['Make bed', 1], ['Stretch 5 min', 1], ['Plan the day', 0]].map(([text, done]) => ({ id: id(), text, done: !!done })),
+      evening: [['Tidy kitchen', 0], ['Read 10 pages', 0], ['Phone away by 10', 0]].map(([text, done]) => ({ id: id(), text, done: !!done })) },
+    habits: [
+      { id: 'h1', name: 'Drink 8 glasses of water', target: 7, days: habitDays([1, 1, 0, 1, 1, 1, 1]) },
+      { id: 'h2', name: 'Move for 30 minutes', target: 5, days: habitDays([1, 0, 1, 1, 0, 1, 1]) },
+      { id: 'h3', name: 'Read 10 pages', target: 5, days: habitDays([0, 1, 1, 0, 1, 1, 0]) },
+      { id: 'h4', name: 'Healthy meals', target: 7, days: habitDays([1, 1, 1, 0, 1, 1, 1]) }],
+    goals: [{ id: 'g1', name: 'Personal Growth', progress: 65, why: 'Become more intentional', deadline: day(70) },
+      { id: 'g2', name: 'Health & Wellness', progress: 50, why: 'Feel stronger and more energized', deadline: day(90) },
+      { id: 'g3', name: 'Emergency fund', progress: 43, why: 'Build more security', deadline: day(120) }],
+    vision: { ideal: 'Calm mornings, meaningful work and time with people I love', values: 'Health, family, growth', more: 'Walks, reading, cooking at home', less: 'Late-night scrolling', future1: 'Run a 5K', future3: 'Own a small home', future5: 'Work fully remote', board: '' },
+    yearly: { theme: 'Gentle progress', biggestDream: 'A trip to Japan', success: 'Feeling rested and on track', goals: 'Save $5,000, read 12 books' },
+    budget: { income: 4200, fixed: 2100, variable: 950, savings: 500 },
+    savings: { name: 'Emergency Fund', target: 5000, current: 2150 },
+    meals: Object.fromEntries([0, 1, 2, 3, 4, 5, 6].map((i) => [day(i), [{ Breakfast: 'Overnight oats', Lunch: 'Chicken salad', Dinner: 'Veggie pasta' }, { Breakfast: 'Yogurt and berries', Lunch: 'Leftover pasta', Dinner: 'Salmon and rice' }, { Breakfast: 'Smoothie', Lunch: 'Turkey wrap', Dinner: 'Tacos' }][i % 3]])),
+    cleaning: { Daily: [{ id: id(), text: 'Dishes', done: true }, { id: id(), text: 'Quick tidy', done: false }], Weekly: [{ id: id(), text: 'Vacuum', done: false }, { id: id(), text: 'Laundry', done: true }], Monthly: [{ id: id(), text: 'Clean the oven', done: false }], Seasonal: [{ id: id(), text: 'Wash windows', done: false }] },
+    reflection: { wins: 'Walked 5 days this week', worked: 'Planning the night before', improve: 'Go to bed earlier', lesson: 'Small steps add up', next: 'Meal prep on Sunday', gratitude: 'My friends' },
+  };
+})(T,day,id);
+__demoStore.setItem("ultimateLifePlannerDataV1",JSON.stringify(seed));
+// #Label in the URL opens that section once the planner has drawn
+addEventListener('load',()=>setTimeout(()=>{const want=decodeURIComponent(location.hash.slice(1));if(!want)return;
+ const el=[...document.querySelectorAll('button,a,[data-view],[data-page],.nav-item')].filter(e=>e.offsetParent!==null||e.getClientRects().length)
+  .find(e=>e.innerText&&e.innerText.trim().split('\n').pop().trim()===want);const byAttr=document.querySelector('[data-page="'+want+'"],[data-go="'+want+'"],[data-view="'+want+'"]');const t=byAttr||el;if(t)t.click();},250));
+})();</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Life dashboard · Example Build · PlannovateStudio</title>
+<style>
+:root{
+  --cream:#F6F1E7;--surface:#FFFDF8;--surface2:#FBF8F2;--ink:#292B25;--muted:#756E62;
+  --border:#E5DDCB;--sage:#344536;--sage2:#60725A;--sageLight:#E7ECE3;
+  --gold:#C99B4A;--goldLight:#F2E5CF;--red:#B96550;--redLight:#F5E2DC;
+  --orange:#D59B43;--radius:18px;--shadow:0 10px 28px rgba(53,48,38,.07);
+}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:Inter,Arial,sans-serif;font-size:14px}
+button,input,select,textarea{font:inherit}button{cursor:pointer}.app{display:flex;min-height:100vh}
+.sidebar{width:238px;background:var(--sage);color:#fff;padding:24px 15px;position:sticky;top:0;height:100vh;overflow:auto;flex-shrink:0}
+.brand{padding:2px 12px 20px}.brand h1{font:italic 600 23px Georgia,serif;margin:0}.brand small{color:#CBD2C8;letter-spacing:.9px}
+nav{display:grid;gap:4px}.nav{border:0;background:transparent;color:#DBE0D8;text-align:left;padding:11px 12px;border-radius:11px;display:flex;gap:11px;align-items:center}.nav:hover{background:#ffffff12;color:#fff}.nav.active{background:var(--gold);color:var(--ink);font-weight:800}
+main{flex:1;max-width:1320px;padding:28px 34px 60px}.head{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:18px;flex-wrap:wrap}.head h2{font:600 28px Georgia,serif;margin:0}.head p{margin:6px 0 0;color:var(--muted)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px}.tab{border:1px solid var(--border);background:var(--surface);color:var(--ink);padding:8px 12px;border-radius:999px}.tab.active{background:var(--sage);color:#fff;border-color:var(--sage)}
+.grid{display:grid;gap:15px}.g4{grid-template-columns:repeat(4,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:1.35fr 1fr}.g2eq{grid-template-columns:1fr 1fr}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:19px;box-shadow:var(--shadow)}.card h3{font:600 16px Georgia,serif;margin:0 0 13px}.stat{min-height:112px}.label{font-size:12px;color:var(--muted)}.value{font:600 28px Georgia,serif;margin-top:9px}.sub{font-size:11px;color:var(--muted);margin-top:4px}
+.btn{border:0;border-radius:10px;background:var(--sage);color:#fff;font-weight:700;padding:10px 16px}.btn.gold{background:var(--gold);color:var(--ink)}.btn.secondary{background:var(--surface2);color:var(--ink);border:1px solid var(--border)}.btn.danger{background:var(--redLight);color:var(--red)}
+input,select,textarea{border:1px solid var(--border);background:#fffdf9;border-radius:10px;padding:10px 11px;color:var(--ink);outline:none;width:100%}input:focus,select:focus,textarea:focus{border-color:var(--gold)}textarea{resize:vertical}.form{display:flex;gap:9px;flex-wrap:wrap}.form>*{flex:1;min-width:130px}.form .btn{flex:0 0 auto;width:auto}
+.task{display:flex;align-items:center;gap:10px;padding:10px 4px;border-bottom:1px solid var(--border)}.task:last-child{border:0}.task input[type=checkbox]{width:17px;height:17px;accent-color:var(--sage)}.task .text{flex:1}.task.done .text{text-decoration:line-through;color:#AAA395}.tiny{font-size:11px;color:var(--muted)}.x{border:0;background:none;color:#AAA395;font-size:18px}.x:hover{color:var(--red)}
+.tag{display:inline-block;border-radius:999px;padding:4px 9px;font-size:10px;font-weight:800}.high{background:var(--redLight);color:var(--red)}.medium{background:var(--goldLight);color:#8B681E}.low{background:var(--sageLight);color:var(--sage)}
+.ring{width:104px;height:104px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--gold) var(--pct),#E8E1D4 0);position:relative}.ring:after{content:"";position:absolute;width:76px;height:76px;border-radius:50%;background:var(--surface)}.ring span{position:relative;z-index:1;font:700 20px Georgia,serif}.progressRow{display:flex;gap:18px;align-items:center}.miniBar{height:8px;background:#ECE6DA;border-radius:99px;overflow:hidden}.miniBar i{display:block;height:100%;background:var(--sage2);border-radius:99px}
+.chart{height:155px;display:flex;align-items:end;gap:14px;padding:14px 8px 4px;border-bottom:1px solid var(--border)}.bar{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:end}.bar i{width:100%;max-width:36px;background:linear-gradient(to top,var(--sage2),#9DAA8D);border-radius:8px 8px 2px 2px}.bar span{font-size:10px;color:var(--muted)}
+.quick{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.quick button{background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:12px;text-align:left}.quick b{display:block;margin-bottom:3px}.guideGrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.guideItem{background:var(--surface2);border:1px solid var(--border);border-radius:14px;padding:15px}.guideItem h4{margin:0 0 6px;font:600 15px Georgia,serif}.faq details{background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:12px 14px;margin-bottom:9px}.faq summary{cursor:pointer;font-weight:700}.faq details p{margin:9px 0 2px;color:var(--muted);line-height:1.6}.dataTools{display:flex;gap:10px;flex-wrap:wrap}.nameBox{display:flex;gap:10px;align-items:end;flex-wrap:wrap}.nameBox>div{flex:1;min-width:220px}.nameBox .btn{width:auto}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:9px}.day{background:var(--surface);border:1px solid var(--border);border-radius:13px;padding:12px;min-height:165px}.day.today{border:2px solid var(--gold)}.day h4{margin:0;font-size:13px}.day .date{color:var(--muted);font-size:11px;margin:4px 0 10px}
+.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}.dow{text-align:center;font-size:10px;font-weight:800;color:var(--muted);padding:5px}.cell{min-height:82px;border:1px solid var(--border);border-radius:10px;padding:7px;background:var(--surface);cursor:pointer}.cell:hover{border-color:var(--gold)}.cell.today{background:var(--goldLight);border-color:var(--gold)}.cell .num{font-weight:800}.dots{font-size:12px;color:var(--sage2);margin-top:7px}
+.tableWrap{overflow:auto}.table{width:100%;border-collapse:collapse;min-width:620px}.table th,.table td{text-align:left;padding:10px;border-bottom:1px solid var(--border);font-size:12px}.table th{color:var(--muted);text-transform:uppercase;font-size:10px}.table input[type=checkbox]{width:auto;accent-color:var(--sage)}
+.goal{padding:13px 0;border-bottom:1px solid var(--border)}.goal:last-child{border:0}.goalTop{display:flex;justify-content:space-between;gap:8px;margin-bottom:7px}.goalTop strong{font-size:13px}.note{padding:13px;border:1px solid var(--border);border-radius:12px;margin-bottom:10px;background:var(--surface2)}.muted{color:var(--muted)}.empty{padding:25px;text-align:center;color:#A9A193}
+.lifeWheel{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.lifeWheel label{background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:12px}.lifeWheel input{margin-top:8px}.checklist label{display:flex;align-items:center;gap:9px;padding:8px 0;border-bottom:1px solid var(--border)}.checklist input{width:auto;accent-color:var(--sage)}
+.kpi{display:flex;justify-content:space-between;align-items:end;gap:10px}.quote{font:italic 500 16px Georgia,serif;color:var(--sage)}.soft{background:var(--sageLight)}
+@media(max-width:1080px){.g4{grid-template-columns:repeat(2,1fr)}.g2,.g2eq{grid-template-columns:1fr}.week{grid-template-columns:repeat(2,1fr)}.lifeWheel{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:760px){.guideGrid{grid-template-columns:1fr}.app{display:block}.sidebar{width:100%;height:auto;position:sticky;z-index:30;padding:10px}.brand{padding:4px 8px 10px}.brand h1{font-size:18px}nav{display:flex;overflow:auto}.nav{white-space:nowrap;padding:8px 10px;font-size:11px;flex-direction:column;gap:3px}main{padding:18px 14px 45px}.g4,.g3{grid-template-columns:1fr}.quick{grid-template-columns:1fr}.week{grid-template-columns:1fr}.lifeWheel{grid-template-columns:1fr}.calendar{gap:3px}.cell{min-height:64px}}
+
+/* ===== Mobile-first polish ===== */
+@media(max-width:760px){
+  html{-webkit-text-size-adjust:100%;scroll-padding-top:126px}
+  body{font-size:15px;padding-bottom:env(safe-area-inset-bottom)}
+  .sidebar{
+    padding:8px 8px 7px;
+    box-shadow:0 4px 16px rgba(34,42,35,.16);
+    padding-top:max(8px,env(safe-area-inset-top));
+  }
+  .brand{display:flex;align-items:center;justify-content:space-between;padding:2px 8px 7px}
+  .brand h1{font-size:19px;line-height:1.2}
+  .brand small{font-size:9px;letter-spacing:.6px}
+  nav{
+    gap:6px;overflow-x:auto;overscroll-behavior-inline:contain;scroll-snap-type:x proximity;
+    -webkit-overflow-scrolling:touch;padding:0 2px 2px;scrollbar-width:none
+  }
+  nav::-webkit-scrollbar{display:none}
+  .nav{
+    min-width:74px;min-height:52px;justify-content:center;scroll-snap-align:start;
+    padding:7px 8px;font-size:10.5px;border-radius:12px;line-height:1.05
+  }
+  .nav span{font-size:17px;line-height:1}
+  main{padding:18px 12px calc(42px + env(safe-area-inset-bottom));max-width:none}
+  .head{align-items:flex-start;margin-bottom:14px;gap:9px}
+  .head>div:first-child{width:100%}
+  .head h2{font-size:25px;line-height:1.15}
+  .head p{font-size:13px;line-height:1.45}
+  .tabs{
+    position:sticky;top:102px;z-index:18;background:var(--cream);margin:0 -12px 14px;
+    padding:8px 12px;overflow-x:auto;flex-wrap:nowrap;-webkit-overflow-scrolling:touch;
+    scrollbar-width:none;border-bottom:1px solid rgba(229,221,203,.75)
+  }
+  .tabs::-webkit-scrollbar{display:none}
+  .tab{flex:0 0 auto;min-height:42px;padding:9px 13px}
+  .card{padding:16px;border-radius:16px}
+  .card h3{font-size:17px}
+  .stat{min-height:auto}
+  .value{font-size:25px}
+  .grid{gap:12px}.g4,.g3,.g2,.g2eq{grid-template-columns:1fr}
+  .quick{grid-template-columns:1fr 1fr;gap:8px}
+  .quick button{min-height:64px;padding:12px}
+  .form,.nameBox,.dataTools{display:grid;grid-template-columns:1fr;gap:9px}
+  .form>*,.nameBox>div{min-width:0;width:100%}
+  .form .btn,.nameBox .btn,.dataTools .btn,.btn{width:100%;min-height:44px}
+  input,select,textarea{font-size:16px;min-height:44px;padding:11px 12px}
+  textarea{min-height:112px}
+  input[type=checkbox]{min-width:22px!important;min-height:22px!important;width:22px!important;height:22px!important}
+  input[type=range]{min-height:34px}
+  .task{gap:9px;padding:12px 2px;align-items:flex-start;flex-wrap:wrap}
+  .task .text{min-width:calc(100% - 70px);line-height:1.4}
+  .task .tag,.task .tiny{margin-left:31px}
+  .task .x{margin-left:auto;min-width:38px;min-height:38px;margin-top:-8px}
+  .ring{width:92px;height:92px}.ring:after{width:68px;height:68px}
+  .progressRow{gap:14px}
+  .chart{height:145px;gap:8px;padding-left:0;padding-right:0}
+  .week{grid-template-columns:1fr;gap:10px}
+  .day{min-height:auto;padding:14px}
+  .calendar{gap:2px}
+  .dow{font-size:9px;padding:4px 1px}
+  .cell{min-height:56px;padding:5px 3px;border-radius:8px;font-size:11px;overflow:hidden}
+  .cell .num{font-size:12px}.dots{font-size:9px;margin-top:4px}
+  .lifeWheel{grid-template-columns:1fr 1fr;gap:8px}
+  .lifeWheel label{padding:10px}
+  .guideGrid{grid-template-columns:1fr;gap:9px}
+  .guideItem{padding:13px}
+  .faq details{padding:12px}
+  .faq summary{line-height:1.35}
+  .tableWrap{margin:0 -4px;padding-bottom:4px;overscroll-behavior-inline:contain}
+  .table{min-width:560px}
+  .table th,.table td{padding:10px 8px}
+  .kpi{align-items:flex-start;flex-direction:column}
+  .quote{font-size:15px;line-height:1.5}
+  .empty{padding:20px 10px}
+}
+@media(max-width:430px){
+  .quick{grid-template-columns:1fr}
+  .lifeWheel{grid-template-columns:1fr}
+  .head h2{font-size:23px}
+  .brand small{display:none}
+  .nav{min-width:70px}
+  .calendar{margin:0 -4px}
+  .cell{min-height:52px;padding:4px 2px}
+}
+@media(min-width:761px) and (max-width:1080px){
+  .sidebar{width:210px}
+  main{padding:24px 24px 50px}
+  .week{grid-template-columns:repeat(2,1fr)}
+  .g3{grid-template-columns:repeat(2,1fr)}
+}
+
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand"><h1>Life Planner</h1><small>PLAN · ORGANIZE · GROW</small></div>
+    <nav id="nav"></nav>
+  </aside>
+  <main id="root"></main>
+</div>
+<script>
+const KEY='ultimateLifePlannerDataV1';
+const NAV=[
+ ['welcome','✦','Start Here'],['dashboard','⌂','Dashboard'],['mylife','✦','My Life'],['planning','◷','Planning'],['goals','◎','Goals'],['habits','✓','Habits'],['wellness','♡','Wellness'],['money','$','Money'],['meals','◫','Meals'],['home','⌂','Home'],['journal','▤','Journal'],['guide','?','Guide & FAQs'],['settings','⚙','Settings']
+];
+const TABS={
+ mylife:[['vision','Life Vision'],['board','Vision Board'],['balance','Life Balance'],['dates','Important Dates']],
+ planning:[['yearly','Yearly'],['monthly','Monthly'],['weekly','Weekly'],['daily','Daily']],
+ goals:[['overview','Goals Dashboard'],['planner','Goal Planner'],['progress','Goal Progress']],
+ habits:[['tracker','Habit Tracker'],['morning','Morning Routine'],['evening','Evening Routine']],
+ wellness:[['overview','Wellness'],['mood','Mood & Self-Care'],['gratitude','Gratitude']],
+ money:[['budget','Budget'],['expenses','Expenses'],['savings','Savings'],['bills','Bills']],
+ meals:[['weekly','Meal Planner'],['grocery','Grocery List']],
+ home:[['cleaning','Cleaning Planner'],['todo','Home To-Do']],
+ journal:[['journal','Journal'],['brain','Brain Dump'],['review','Monthly Reflection']]
+};
+const DEFAULT={
+ firstName:'',userName:'',tasks:[],notes:[],brain:[],importantDates:[],expenses:[],bills:[],grocery:[],homeTasks:[],
+ dailyLogs:{},monthNotes:{},wellness:{},mood:{},gratitude:{},routines:{morning:[],evening:[]},
+ habits:[
+  {id:'h1',name:'Drink 8 glasses of water',target:7,days:{}},
+  {id:'h2',name:'Move for 30 minutes',target:5,days:{}},
+  {id:'h3',name:'Read 10 pages',target:5,days:{}},
+  {id:'h4',name:'Healthy meals',target:7,days:{}}
+ ],
+ goals:[
+  {id:'g1',name:'Personal Growth',progress:65,why:'Become more intentional',deadline:''},
+  {id:'g2',name:'Health & Wellness',progress:50,why:'Feel stronger and more energized',deadline:''},
+  {id:'g3',name:'Financial Goal',progress:35,why:'Build more security',deadline:''}
+ ],
+ vision:{ideal:'',values:'',more:'',less:'',future1:'',future3:'',future5:'',board:''},
+ lifeBalance:{Health:7,Career:6,Money:5,Relationships:8,'Personal Growth':7,Home:6,Fun:5,'Self-Care':6},
+ yearly:{theme:'',biggestDream:'',success:'',goals:''},
+ budget:{income:0,fixed:0,variable:0,savings:0},
+ savings:{name:'Emergency Fund',target:5000,current:0},
+ meals:{},
+ cleaning:{Daily:[],Weekly:[],Monthly:[],Seasonal:[]},
+ reflection:{wins:'',worked:'',improve:'',lesson:'',next:'',gratitude:''}
+};
+let state=load(); let view='welcome'; let sub={mylife:'vision',planning:'daily',goals:'overview',habits:'tracker',wellness:'overview',money:'budget',meals:'weekly',home:'cleaning',journal:'journal'};
+let daily=today(), week=monday(today()), month=today().slice(0,7);
+function load(){try{let x=JSON.parse(__demoStore.getItem(KEY));return deepMerge(structuredClone(DEFAULT),x||{})}catch{return structuredClone(DEFAULT)}}
+function deepMerge(a,b){for(const k in b){if(b[k]&&typeof b[k]==='object'&&!Array.isArray(b[k])&&a[k]&&typeof a[k]==='object'&&!Array.isArray(a[k]))a[k]=deepMerge(a[k],b[k]);else a[k]=b[k]}return a}
+function save(){__demoStore.setItem(KEY,JSON.stringify(state))}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2)}
+function today(){return iso(new Date())} function iso(d){return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
+function addDays(s,n){let d=new Date(s+'T00:00:00');d.setDate(d.getDate()+n);return iso(d)}
+function monday(s){let d=new Date(s+'T00:00:00'),x=d.getDay();d.setDate(d.getDate()+((x===0?-6:1)-x));return iso(d)}
+function fmt(s,opts={weekday:'long',month:'long',day:'numeric'}){return new Date(s+'T00:00:00').toLocaleDateString(undefined,opts)}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function tasks(d){return state.tasks.filter(x=>x.date===d)} function pct(n,d){return d?Math.round(n/d*100):0}
+function greeting(){let h=new Date().getHours();if(h<12&&h>=5)return'Good Morning';if(h<17)return'Good Afternoon';if(h<21)return'Good Evening';return'Good Night'}
+function displayName(){return state.firstName||state.userName||'Planner'}
+function priority(t){return `<span class="tag ${(t.priority||'Medium').toLowerCase()}">${esc(t.priority||'Medium')}</span>`}
+function head(title,subtxt,extra=''){return `<div class="head"><div><h2>${title}</h2><p>${subtxt}</p></div>${extra}</div>`}
+function tabs(section){return `<div class="tabs">${TABS[section].map(([id,label])=>`<button class="tab ${sub[section]===id?'active':''}" data-sub="${section}:${id}">${label}</button>`).join('')}</div>`}
+function renderNav(){nav.innerHTML=NAV.map(([id,ic,label])=>`<button class="nav ${view===id?'active':''}" data-v="${id}"><span>${ic}</span>${label}</button>`).join('');document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{view=b.dataset.v;render()})}
+function taskHTML(t){return `<div class="task ${t.done?'done':''}"><input type="checkbox" data-toggle="${t.id}" ${t.done?'checked':''}><span class="text">${esc(t.text)}</span>${priority(t)}<span class="tiny">${t.date||''}</span><button class="x" data-del="${t.id}">×</button></div>`}
+function goalHTML(g){return `<div class="goal"><div class="goalTop"><strong>${esc(g.name)}</strong><span>${g.progress}%</span></div><div class="miniBar"><i style="width:${g.progress}%"></i></div>${g.deadline?`<div class="tiny" style="margin-top:6px">Target: ${g.deadline}</div>`:''}</div>`}
+function chart(vals){return `<div class="chart">${vals.map((v,i)=>`<div class="bar"><i style="height:${Math.max(v,4)}%"></i><span>${['M','T','W','T','F','S','S'][i]}</span></div>`).join('')}</div>`}
+function welcome(){
+ return head(`${greeting()}${displayName()!=='Planner'?', '+esc(displayName()):''} ✨`,'Welcome to your Ultimate Life Planner — start small and build from there.')+
+ `<div class="card" style="margin-bottom:15px;padding:26px">
+   <div style="max-width:780px">
+    <div class="label" style="color:var(--gold);font-weight:800;letter-spacing:.8px">START HERE</div>
+    <h3 style="font-size:22px;margin:8px 0 10px">Begin with your name, then plan today.</h3>
+    <p class="muted" style="line-height:1.7">You do not need to fill in every section. Use only what supports your life right now.</p>
+    <div class="nameBox" style="margin:16px 0">
+      <div><label class="tiny">First Name</label><input id="welcomeName" value="${esc(state.firstName||state.userName||'')}" placeholder="Enter your first name"></div>
+      <button class="btn gold" data-action="save-welcome-name">Save & Open Dashboard →</button>
+    </div>
+   </div>
+ </div>
+ <div class="grid g3">
+  <div class="card"><h3>⌂ Dashboard</h3><p class="muted">Your quick view of today's priorities, progress, habits, goals and wellness.</p></div>
+  <div class="card"><h3>✦ My Life</h3><p class="muted">Your vision, values, life balance and important dates.</p></div>
+  <div class="card"><h3>◷ Planning</h3><p class="muted">Plan your year, month, week and day.</p></div>
+  <div class="card"><h3>◎ Goals & Habits</h3><p class="muted">Set meaningful goals and build supportive routines.</p></div>
+  <div class="card"><h3>♡ Wellness</h3><p class="muted">Simple mood, self-care, gratitude, water and movement check-ins.</p></div>
+  <div class="card"><h3>$ Money</h3><p class="muted">Budget, expenses, bills and savings in one place.</p></div>
+  <div class="card"><h3>◫ Meals</h3><p class="muted">Plan meals and keep your grocery list organized.</p></div>
+  <div class="card"><h3>⌂ Home</h3><p class="muted">Cleaning routines and household to-dos.</p></div>
+  <div class="card"><h3>▤ Journal</h3><p class="muted">Write, brain-dump and reflect when you need space to think.</p></div>
+ </div>`;
+}
+function dashboard(){
+ let td=tasks(today()),done=td.filter(t=>t.done).length,dailyPct=pct(done,td.length), habitToday=state.habits.filter(h=>h.days[today()]).length;
+ let goalAvg=Math.round(state.goals.reduce((n,g)=>n+g.progress,0)/Math.max(state.goals.length,1));
+ let weekDays=Array.from({length:7},(_,i)=>addDays(monday(today()),i)); let vals=weekDays.map(d=>pct(tasks(d).filter(t=>t.done).length,tasks(d).length));
+ let wellness=state.wellness[today()]||{};
+ return head(`${greeting()}, ${esc(displayName())} ☀️`,'Plan today. Create the life you want.',`<button class="btn secondary" data-action="open-settings">Personalize & Data</button>`)+
+ `<div class="grid g4" style="margin-bottom:15px">
+  <div class="card stat"><div class="label">Today's Progress</div><div class="progressRow"><div class="ring" style="--pct:${dailyPct}%"><span>${dailyPct}%</span></div><div><div class="value">${done}</div><div class="sub">tasks completed</div></div></div></div>
+  <div class="card stat"><div class="label">Open Tasks</div><div class="value">${state.tasks.filter(t=>!t.done).length}</div><div class="sub">across your planner</div></div>
+  <div class="card stat"><div class="label">Habits Today</div><div class="value">${habitToday}/${state.habits.length}</div><div class="sub">daily check-ins</div></div>
+  <div class="card stat"><div class="label">Goal Progress</div><div class="value">${goalAvg}%</div><div class="sub">average progress</div></div>
+ </div>
+ <div class="grid g2">
+   <div class="card"><h3>Today's Top Priorities <button class="btn gold" style="float:right;padding:7px 11px" data-action="goto-daily">+ Add</button></h3>${td.length?td.slice(0,6).map(taskHTML).join(''):'<div class="empty">Add your first priority for today.</div>'}</div>
+   <div class="card"><h3>Weekly Overview</h3>${chart(vals)}</div>
+ </div>
+ <div class="grid g3" style="margin-top:15px">
+   <div class="card"><h3>Life Goals</h3>${state.goals.slice(0,3).map(goalHTML).join('')}</div>
+   <div class="card"><h3>Wellness Check-In</h3><div class="kpi"><span class="muted">Water</span><strong>${wellness.water||0}/8</strong></div><div class="kpi"><span class="muted">Mood</span><strong>${wellness.mood||'—'}</strong></div><div class="kpi"><span class="muted">Movement</span><strong>${wellness.move||0} min</strong></div><div class="kpi"><span class="muted">Gratitude</span><strong>${state.gratitude[today()]?'✓':'—'}</strong></div></div>
+   <div class="card"><h3>Quick Access</h3><div class="quick"><button data-action="goto-plan"><b>Plan</b><span class="tiny">Daily & weekly</span></button><button data-action="goto-goals"><b>Goals</b><span class="tiny">Stay focused</span></button><button data-action="goto-money"><b>Money</b><span class="tiny">Budget & savings</span></button><button data-action="goto-habits"><b>Habits</b><span class="tiny">Build routines</span></button><button data-action="goto-wellness"><b>Wellness</b><span class="tiny">Check in</span></button><button data-action="goto-journal"><b>Journal</b><span class="tiny">Reflect</span></button></div></div>
+ </div>`;
+}
+function myLifeView(){
+ let s=sub.mylife; if(s==='vision')return head('My Life','Define what matters most.')+tabs('mylife')+`<div class="grid g2eq"><div class="card"><h3>My Ideal Life</h3><textarea rows="7" data-state="vision.ideal" placeholder="Describe the life you want to create…">${esc(state.vision.ideal)}</textarea></div><div class="card"><h3>Values & Priorities</h3><textarea rows="7" data-state="vision.values" placeholder="What matters most to you?">${esc(state.vision.values)}</textarea></div><div class="card"><h3>More Of</h3><textarea rows="5" data-state="vision.more">${esc(state.vision.more)}</textarea></div><div class="card"><h3>Less Of</h3><textarea rows="5" data-state="vision.less">${esc(state.vision.less)}</textarea></div><div class="card"><h3>Future Me — 1 Year</h3><textarea rows="4" data-state="vision.future1">${esc(state.vision.future1)}</textarea></div><div class="card"><h3>Future Me — 3 to 5 Years</h3><textarea rows="4" data-state="vision.future5">${esc(state.vision.future5)}</textarea></div></div>`;
+ if(s==='board')return head('Vision Board','A simple space for dreams, ideas and inspiration.')+tabs('mylife')+`<div class="card"><h3>Vision Board Notes</h3><textarea rows="18" data-state="vision.board" placeholder="Add dream destinations, quotes, goals, ideas, links or image notes here…">${esc(state.vision.board)}</textarea></div>`;
+ if(s==='balance')return head('Life Balance','Quickly see which areas need more attention.')+tabs('mylife')+`<div class="card"><div class="lifeWheel">${Object.entries(state.lifeBalance).map(([k,v])=>`<label><strong>${k}</strong><div class="tiny">Score: <span data-score-label="${k}">${v}</span>/10</div><input type="range" min="1" max="10" value="${v}" data-balance="${k}" style="accent-color:var(--gold)"></label>`).join('')}</div></div>`;
+ return head('Important Dates','Keep meaningful dates in one place.')+tabs('mylife')+`<div class="card" style="margin-bottom:15px"><div class="form"><input id="dateLabel" placeholder="Birthday, event, anniversary…"><input id="dateValue" type="date"><button class="btn" data-action="add-important-date">Add</button></div></div><div class="card">${state.importantDates.length?state.importantDates.sort((a,b)=>a.date.localeCompare(b.date)).map(x=>`<div class="task"><span class="text"><strong>${esc(x.label)}</strong></span><span class="tiny">${x.date}</span><button class="x" data-important-del="${x.id}">×</button></div>`).join(''):'<div class="empty">No important dates yet.</div>'}</div>`;
+}
+function planningView(){
+ let s=sub.planning;
+ if(s==='yearly')return head('Yearly Planner','Set a simple direction for the year.')+tabs('planning')+`<div class="grid g2eq"><div class="card"><h3>Word / Theme of the Year</h3><input data-state="yearly.theme" value="${esc(state.yearly.theme)}" placeholder="e.g. Balance"><h3 style="margin-top:18px">Biggest Dream</h3><textarea rows="5" data-state="yearly.biggestDream">${esc(state.yearly.biggestDream)}</textarea></div><div class="card"><h3>What Success Means This Year</h3><textarea rows="6" data-state="yearly.success">${esc(state.yearly.success)}</textarea><h3 style="margin-top:18px">Main Goals</h3><textarea rows="6" data-state="yearly.goals">${esc(state.yearly.goals)}</textarea></div></div>`;
+ if(s==='monthly'){
+  let [y,m]=month.split('-').map(Number),first=new Date(y,m-1,1),offset=(first.getDay()+6)%7,days=new Date(y,m,0).getDate();let cells=['M','T','W','T','F','S','S'].map(x=>`<div class="dow">${x}</div>`).join('');for(let i=0;i<offset;i++)cells+='<div></div>';for(let d=1;d<=days;d++){let ds=`${month}-${String(d).padStart(2,'0')}`,ts=tasks(ds);cells+=`<div class="cell ${ds===today()?'today':''}" data-jump="${ds}"><div class="num">${d}</div>${ts.length?`<div class="dots">${'●'.repeat(Math.min(3,ts.length))}</div>`:''}<div class="tiny">${ts.filter(t=>t.done).length?ts.filter(t=>t.done).length+' done':''}</div></div>`}
+  let mn=state.monthNotes[month]||{focus:'',goals:'',review:''};return head('Monthly Planner','See the month without the clutter.',`<input type="month" id="monthDate" value="${month}" style="width:auto">`)+tabs('planning')+`<div class="grid g2"><div class="card"><div class="calendar">${cells}</div></div><div><div class="card" style="margin-bottom:15px"><h3>Monthly Focus</h3><textarea rows="4" data-month-field="focus">${esc(mn.focus)}</textarea></div><div class="card"><h3>Top Goals</h3><textarea rows="5" data-month-field="goals">${esc(mn.goals)}</textarea></div></div></div>`;
+ }
+ if(s==='weekly'){let ds=Array.from({length:7},(_,i)=>addDays(week,i));return head('Weekly Planner','Plan the week at a glance.',`<input type="date" id="weekDate" value="${week}" style="width:auto">`)+tabs('planning')+`<div class="week">${ds.map(d=>`<div class="day ${d===today()?'today':''}"><h4>${fmt(d,{weekday:'short'})}</h4><div class="date">${d}</div>${tasks(d).length?tasks(d).map(taskHTML).join(''):'<span class="tiny">No tasks</span>'}</div>`).join('')}</div>`}
+ let a=state.dailyLogs[daily]||{timeBlocks:{},focus:'',gratitude:''},ts=tasks(daily);return head('Daily Planner',fmt(daily),`<input type="date" id="dailyDate" value="${daily}" style="width:auto">`)+tabs('planning')+`<div class="grid g2"><div class="card"><h3>Schedule</h3>${['7 AM','8 AM','9 AM','10 AM','11 AM','12 PM','1 PM','2 PM','3 PM','4 PM','5 PM','6 PM','7 PM','8 PM'].map(h=>`<div class="task"><span class="tiny" style="width:52px">${h}</span><input style="flex:1;background:transparent" data-hour="${h}" value="${esc(a.timeBlocks?.[h]||'')}" placeholder="What's planned…"></div>`).join('')}</div><div><div class="card" style="margin-bottom:15px"><h3>Today's Focus</h3><input data-daily-field="focus" value="${esc(a.focus||'')}" placeholder="One thing that matters most"><div class="form" style="margin-top:10px"><input id="taskText" placeholder="Add a task…"><select id="taskPri"><option>High</option><option selected>Medium</option><option>Low</option></select><button class="btn" data-action="add-daily">Add</button></div></div><div class="card"><h3>Tasks</h3>${ts.length?ts.map(taskHTML).join(''):'<div class="empty">Your task list is clear.</div>'}</div></div></div>`;
+}
+function goalsView(){let s=sub.goals;if(s==='overview')return head('Goals Dashboard','Turn big goals into visible progress.')+tabs('goals')+`<div class="grid g3">${state.goals.map(g=>`<div class="card"><h3>${esc(g.name)}</h3><div class="value">${g.progress}%</div><div class="miniBar"><i style="width:${g.progress}%"></i></div><p class="muted">${esc(g.why||'')}</p></div>`).join('')}</div>`;
+ if(s==='planner')return head('Goal Planner','Define the goal, why it matters, and the next step.')+tabs('goals')+`<div class="card"><div class="form"><input id="goalName" placeholder="Goal name"><input id="goalWhy" placeholder="Why it matters"><input id="goalDeadline" type="date"><button class="btn" data-action="add-goal">Add Goal</button></div></div><div class="grid g2eq" style="margin-top:15px">${state.goals.map(g=>`<div class="card"><h3>${esc(g.name)}</h3><label class="tiny">Why</label><input data-goal-why="${g.id}" value="${esc(g.why||'')}"><label class="tiny">Deadline</label><input type="date" data-goal-deadline="${g.id}" value="${g.deadline||''}"><button class="x" data-goal-del="${g.id}" style="margin-top:8px">Remove</button></div>`).join('')}</div>`;
+ return head('Goal Progress','Update progress whenever you move forward.')+tabs('goals')+`<div class="card">${state.goals.map(g=>`<div class="goal"><div class="goalTop"><input style="flex:1" data-goal-name="${g.id}" value="${esc(g.name)}"><strong>${g.progress}%</strong></div><input type="range" min="0" max="100" value="${g.progress}" data-goal="${g.id}" style="accent-color:var(--gold)"><div class="miniBar" style="margin-top:8px"><i style="width:${g.progress}%"></i></div></div>`).join('')}</div>`}
+function habitsView(){let s=sub.habits;if(s==='tracker'){let ds=Array.from({length:7},(_,i)=>addDays(monday(today()),i));return head('Habit Tracker','Small habits. Big results.')+tabs('habits')+`<div class="card"><div class="tableWrap"><table class="table"><thead><tr><th>Habit</th>${ds.map(d=>`<th>${fmt(d,{weekday:'short'}).slice(0,3)}<br>${d.slice(8)}</th>`).join('')}<th>Target</th></tr></thead><tbody>${state.habits.map(h=>`<tr><td><strong>${esc(h.name)}</strong></td>${ds.map(d=>`<td><input type="checkbox" data-habit="${h.id}" data-day="${d}" ${h.days[d]?'checked':''}></td>`).join('')}<td>${h.target}/wk</td></tr>`).join('')}</tbody></table></div></div><div class="card" style="margin-top:15px"><div class="form"><input id="habitName" placeholder="Add a habit"><input id="habitTarget" type="number" min="1" max="7" value="5"><button class="btn" data-action="add-habit">Add Habit</button></div></div>`}
+ let key=s==='morning'?'morning':'evening',title=s==='morning'?'Morning Routine':'Evening Routine';return head(title,'Keep your routine simple and repeatable.')+tabs('habits')+`<div class="card" style="margin-bottom:15px"><div class="form"><input id="routineItem" placeholder="Add routine step"><button class="btn" data-action="add-routine" data-routine="${key}">Add</button></div></div><div class="card checklist">${state.routines[key].length?state.routines[key].map(x=>`<label><input type="checkbox" data-routine-check="${key}:${x.id}" ${x.done?'checked':''}><span style="flex:1">${esc(x.text)}</span><button class="x" data-routine-del="${key}:${x.id}">×</button></label>`).join(''):'<div class="empty">Add a few routine steps.</div>'}</div>`}
+function wellnessView(){let s=sub.wellness,w=state.wellness[today()]||{};if(s==='overview')return head('Wellness','A quick daily check-in, not another long list.')+tabs('wellness')+`<div class="grid g4"><div class="card"><h3>Water</h3><input type="number" min="0" max="20" data-wellness="water" value="${w.water||0}"><div class="tiny">glasses</div></div><div class="card"><h3>Movement</h3><input type="number" min="0" data-wellness="move" value="${w.move||0}"><div class="tiny">minutes</div></div><div class="card"><h3>Sleep</h3><input type="number" step="0.5" min="0" max="24" data-wellness="sleep" value="${w.sleep||0}"><div class="tiny">hours</div></div><div class="card"><h3>Energy</h3><input type="range" min="1" max="10" data-wellness="energy" value="${w.energy||5}" style="accent-color:var(--gold)"><div class="tiny">${w.energy||5}/10</div></div></div>`;
+ if(s==='mood')return head('Mood & Self-Care','Notice how you feel and what helps.')+tabs('wellness')+`<div class="grid g2eq"><div class="card"><h3>Today's Mood</h3><select data-wellness="mood"><option value="">Select…</option>${['Great','Good','Okay','Low','Tired','Stressed'].map(x=>`<option ${w.mood===x?'selected':''}>${x}</option>`).join('')}</select></div><div class="card"><h3>Self-Care Today</h3><textarea rows="5" data-wellness="selfcare" placeholder="What would help you feel better today?">${esc(w.selfcare||'')}</textarea></div></div>`;
+ return head('Gratitude','End the day with one good thing.')+tabs('wellness')+`<div class="card"><h3>Today I'm Grateful For…</h3><textarea rows="10" data-gratitude-date="${today()}" placeholder="Write one or three things…">${esc(state.gratitude[today()]||'')}</textarea></div>`}
+function moneyView(){let s=sub.money;if(s==='budget'){let b=state.budget,remaining=(+b.income||0)-(+b.fixed||0)-(+b.variable||0)-(+b.savings||0);return head('Monthly Budget','Keep the numbers simple and visible.')+tabs('money')+`<div class="grid g4"><div class="card"><div class="label">Income</div><input type="number" data-budget="income" value="${b.income}"></div><div class="card"><div class="label">Fixed Expenses</div><input type="number" data-budget="fixed" value="${b.fixed}"></div><div class="card"><div class="label">Variable Expenses</div><input type="number" data-budget="variable" value="${b.variable}"></div><div class="card"><div class="label">Savings</div><input type="number" data-budget="savings" value="${b.savings}"></div></div><div class="card soft" style="margin-top:15px"><div class="label">Remaining</div><div class="value">${remaining.toLocaleString()}</div></div>`}
+ if(s==='expenses')return head('Expense Tracker','Log spending only when you need to.')+tabs('money')+`<div class="card" style="margin-bottom:15px"><div class="form"><input id="expenseLabel" placeholder="Expense"><input id="expenseAmount" type="number" placeholder="Amount"><select id="expenseCat"><option>Home</option><option>Food</option><option>Transport</option><option>Shopping</option><option>Health</option><option>Other</option></select><button class="btn" data-action="add-expense">Add</button></div></div><div class="card tableWrap"><table class="table"><thead><tr><th>Date</th><th>Expense</th><th>Category</th><th>Amount</th><th></th></tr></thead><tbody>${state.expenses.map(x=>`<tr><td>${x.date}</td><td>${esc(x.label)}</td><td>${x.cat}</td><td>${(+x.amount).toLocaleString()}</td><td><button class="x" data-expense-del="${x.id}">×</button></td></tr>`).join('')}</tbody></table>${state.expenses.length?'':'<div class="empty">No expenses logged.</div>'}</div>`;
+ if(s==='savings'){let sg=state.savings,p=pct(+sg.current,+sg.target);return head('Savings Goal','One clear savings target.')+tabs('money')+`<div class="card"><div class="form"><input data-saving="name" value="${esc(sg.name)}"><input data-saving="target" type="number" value="${sg.target}" placeholder="Target"><input data-saving="current" type="number" value="${sg.current}" placeholder="Saved"></div><div class="value" style="margin-top:18px">${p}%</div><div class="miniBar"><i style="width:${p}%"></i></div><div class="tiny" style="margin-top:8px">${(+sg.current).toLocaleString()} of ${(+sg.target).toLocaleString()}</div></div>`}
+ return head('Bills','Track what is due and what is paid.')+tabs('money')+`<div class="card" style="margin-bottom:15px"><div class="form"><input id="billName" placeholder="Bill"><input id="billAmount" type="number" placeholder="Amount"><input id="billDue" type="date"><button class="btn" data-action="add-bill">Add</button></div></div><div class="card">${state.bills.length?state.bills.map(b=>`<div class="task ${b.paid?'done':''}"><input type="checkbox" data-bill-paid="${b.id}" ${b.paid?'checked':''}><span class="text"><strong>${esc(b.name)}</strong> <span class="tiny">${(+b.amount).toLocaleString()}</span></span><span class="tiny">${b.due}</span><button class="x" data-bill-del="${b.id}">×</button></div>`).join(''):'<div class="empty">No bills added.</div>'}</div>`}
+function mealsView(){let s=sub.meals;if(s==='weekly'){let days=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];return head('Weekly Meal Planner','Plan enough to make the week easier.')+tabs('meals')+`<div class="grid g2eq">${days.map(d=>`<div class="card"><h3>${d}</h3>${['Breakfast','Lunch','Dinner'].map(m=>`<label class="tiny">${m}</label><input data-meal="${d}:${m}" value="${esc(state.meals[d]?.[m]||'')}" placeholder="${m}">`).join('')}</div>`).join('')}</div>`}
+ return head('Grocery List','Keep shopping organized by category.')+tabs('meals')+`<div class="card" style="margin-bottom:15px"><div class="form"><input id="groceryItem" placeholder="Item"><select id="groceryCat"><option>Produce</option><option>Pantry</option><option>Dairy</option><option>Protein</option><option>Frozen</option><option>Household</option><option>Other</option></select><button class="btn" data-action="add-grocery">Add</button></div></div><div class="card">${state.grocery.length?state.grocery.map(x=>`<div class="task ${x.done?'done':''}"><input type="checkbox" data-grocery-check="${x.id}" ${x.done?'checked':''}><span class="text">${esc(x.item)}</span><span class="tag low">${x.cat}</span><button class="x" data-grocery-del="${x.id}">×</button></div>`).join(''):'<div class="empty">Your grocery list is empty.</div>'}</div>`}
+function homeView(){let s=sub.home;if(s==='cleaning')return head('Cleaning Planner','Keep home care light and repeatable.')+tabs('home')+`<div class="grid g2eq">${['Daily','Weekly','Monthly','Seasonal'].map(k=>`<div class="card"><h3>${k}</h3><div class="form"><input id="clean-${k}" placeholder="Add task"><button class="btn" data-clean-add="${k}">Add</button></div><div class="checklist" style="margin-top:10px">${state.cleaning[k].map(x=>`<label><input type="checkbox" data-clean-check="${k}:${x.id}" ${x.done?'checked':''}><span style="flex:1">${esc(x.text)}</span><button class="x" data-clean-del="${k}:${x.id}">×</button></label>`).join('')}</div></div>`).join('')}</div>`;
+ return head('Home To-Do','One place for household tasks.')+tabs('home')+`<div class="card" style="margin-bottom:15px"><div class="form"><input id="homeTask" placeholder="Home task"><select id="homePri"><option>High</option><option selected>Medium</option><option>Low</option></select><button class="btn" data-action="add-home-task">Add</button></div></div><div class="card">${state.homeTasks.length?state.homeTasks.map(x=>`<div class="task ${x.done?'done':''}"><input type="checkbox" data-home-check="${x.id}" ${x.done?'checked':''}><span class="text">${esc(x.text)}</span><span class="tag ${x.priority.toLowerCase()}">${x.priority}</span><button class="x" data-home-del="${x.id}">×</button></div>`).join(''):'<div class="empty">Nothing waiting at home.</div>'}</div>`}
+function journalView(){let s=sub.journal;if(s==='journal')return head('Journal','Capture thoughts without overthinking it.')+tabs('journal')+`<div class="card" style="margin-bottom:15px"><textarea id="noteText" rows="5" placeholder="Write a note, reflection or idea…"></textarea><button class="btn" style="margin-top:9px" data-action="add-note">Save Note</button></div>${[...state.notes].sort((a,b)=>b.date.localeCompare(a.date)).map(n=>`<div class="note"><div>${esc(n.text)}</div><small>${n.date}</small><button class="x" style="float:right" data-note-del="${n.id}">×</button></div>`).join('')||'<div class="card empty">Your journal is ready.</div>'}`;
+ if(s==='brain')return head('Brain Dump','Clear your head, then decide later.')+tabs('journal')+`<div class="card" style="margin-bottom:15px"><div class="form"><input id="brainText" placeholder="Add anything on your mind"><button class="btn" data-action="add-brain">Add</button></div></div><div class="card">${state.brain.length?state.brain.map(x=>`<div class="task"><span class="text">${esc(x.text)}</span><button class="x" data-brain-del="${x.id}">×</button></div>`).join(''):'<div class="empty">Your mind is clear.</div>'}</div>`;
+ return head('Monthly Reflection','A short review so you can move forward.')+tabs('journal')+`<div class="grid g2eq"><div class="card"><h3>My Biggest Win</h3><textarea rows="5" data-reflect="wins">${esc(state.reflection.wins)}</textarea></div><div class="card"><h3>What Worked</h3><textarea rows="5" data-reflect="worked">${esc(state.reflection.worked)}</textarea></div><div class="card"><h3>What I Want to Improve</h3><textarea rows="5" data-reflect="improve">${esc(state.reflection.improve)}</textarea></div><div class="card"><h3>Lesson Learned</h3><textarea rows="5" data-reflect="lesson">${esc(state.reflection.lesson)}</textarea></div><div class="card"><h3>Next Month's Focus</h3><textarea rows="5" data-reflect="next">${esc(state.reflection.next)}</textarea></div><div class="card"><h3>Gratitude</h3><textarea rows="5" data-reflect="gratitude">${esc(state.reflection.gratitude)}</textarea></div></div>`}
+
+function guideView(){
+ return head('Guide & FAQs','Quick help for every section — use only what is useful to you.')+
+ `<div class="card" style="margin-bottom:15px"><h3>Quick Guide</h3><div class="guideGrid">
+   <div class="guideItem"><h4>⌂ Dashboard</h4><div class="muted">Your daily snapshot. Check priorities, task progress, habits and goals here first.</div></div>
+   <div class="guideItem"><h4>✦ My Life</h4><div class="muted">Use this for your bigger picture: vision, values, balance and important dates.</div></div>
+   <div class="guideItem"><h4>◷ Planning</h4><div class="muted">Move from yearly direction to monthly, weekly and daily action.</div></div>
+   <div class="guideItem"><h4>◎ Goals</h4><div class="muted">Create a goal, write why it matters, add a deadline and update progress.</div></div>
+   <div class="guideItem"><h4>✓ Habits</h4><div class="muted">Track small repeated actions and build simple morning/evening routines.</div></div>
+   <div class="guideItem"><h4>♡ Wellness</h4><div class="muted">Light personal check-ins for mood, self-care, gratitude, water and movement.</div></div>
+   <div class="guideItem"><h4>$ Money</h4><div class="muted">Set your budget, record expenses, track bills and watch your savings progress.</div></div>
+   <div class="guideItem"><h4>◫ Meals</h4><div class="muted">Plan the week's meals and add shopping items to your grocery list.</div></div>
+   <div class="guideItem"><h4>⌂ Home</h4><div class="muted">Keep recurring cleaning tasks separate from one-off household to-dos.</div></div>
+   <div class="guideItem"><h4>▤ Journal</h4><div class="muted">Capture thoughts, clear your mind with a brain dump, and review your month.</div></div>
+ </div></div>
+ <div class="card faq"><h3>Frequently Asked Questions</h3>
+   <details open><summary>Where should I start?</summary><p>Enter your first name, open the Dashboard, then plan today's top priorities. Add other sections only when you need them.</p></details>
+   <details><summary>Does my planner save automatically?</summary><p>Yes. Your entries are saved in this browser on this device using local storage.</p></details>
+   <details><summary>Can I download a backup?</summary><p>Yes. Open Settings and choose “Download My Data” to save a JSON backup of your planner information.</p></details>
+   <details><summary>How do I start over?</summary><p>Open Settings and choose “Clear All Data.” You will be asked to confirm before anything is erased.</p></details>
+   <details><summary>Why is my name shown in the greeting?</summary><p>The planner combines your saved first name with your device's current time to show Good Morning, Good Afternoon, Good Evening or Good Night.</p></details>
+   <details><summary>Do I need to use every section?</summary><p>No. The planner is designed to stay simple. Use the sections that help you and ignore the rest.</p></details>
+   <details><summary>Will my data appear on another device?</summary><p>Not automatically. Browser storage stays on the device/browser where you entered it. Download a backup before clearing browser data or changing devices.</p></details>
+ </div>`;
+}
+function settingsView(){
+ return head('Settings','Personalize your planner and manage your saved data.')+
+ `<div class="grid g2eq">
+   <div class="card"><h3>Personalization</h3><p class="muted">Your greeting changes automatically with the time on your device.</p>
+     <div class="nameBox"><div><label class="tiny">First Name</label><input id="firstNameInput" value="${esc(state.firstName||state.userName||'')}" placeholder="Enter your first name"></div><button class="btn" data-action="save-first-name">Save Name</button></div>
+     <div style="margin-top:14px;padding:12px;border-radius:12px;background:var(--goldLight)"><strong>Preview:</strong> ${greeting()}, ${esc(displayName())} ☀️</div>
+   </div>
+   <div class="card"><h3>Your Data</h3><p class="muted">Your planner data is stored locally in this browser. Download a backup anytime.</p>
+     <div class="dataTools"><button class="btn secondary" data-action="download-data">↓ Download My Data</button><button class="btn danger" data-action="clear-data">Clear All Data</button></div>
+     <p class="tiny" style="margin-top:12px">Clearing data permanently resets this planner in the current browser.</p>
+   </div>
+ </div>
+ <div class="card" style="margin-top:15px"><h3>Need Help?</h3><p class="muted">The Guide & FAQs page explains what each section is for and answers common questions.</p><button class="btn gold" data-action="open-guide">Open Guide & FAQs</button></div>`;
+}
+function render(){renderNav();let f={welcome:welcome,dashboard:dashboard,mylife:myLifeView,planning:planningView,goals:goalsView,habits:habitsView,wellness:wellnessView,money:moneyView,meals:mealsView,home:homeView,journal:journalView,guide:guideView,settings:settingsView};root.innerHTML=f[view]();bind()}
+function setByPath(path,val){let p=path.split('.'),o=state;for(let i=0;i<p.length-1;i++)o=o[p[i]];o[p[p.length-1]]=val;save()}
+function bind(){
+ document.querySelectorAll('[data-sub]').forEach(b=>b.onclick=()=>{let [sec,id]=b.dataset.sub.split(':');sub[sec]=id;render()});
+ document.querySelectorAll('[data-toggle]').forEach(x=>x.onchange=()=>{let t=state.tasks.find(t=>t.id===x.dataset.toggle);if(t){t.done=x.checked;save();render()}});
+ document.querySelectorAll('[data-del]').forEach(x=>x.onclick=()=>{state.tasks=state.tasks.filter(t=>t.id!==x.dataset.del);save();render()});
+ document.querySelectorAll('[data-state]').forEach(x=>x.onchange=()=>setByPath(x.dataset.state,x.value));
+ document.querySelectorAll('[data-balance]').forEach(x=>x.oninput=()=>{state.lifeBalance[x.dataset.balance]=+x.value;save();document.querySelector(`[data-score-label="${x.dataset.balance}"]`).textContent=x.value});
+ document.querySelectorAll('[data-important-del]').forEach(x=>x.onclick=()=>{state.importantDates=state.importantDates.filter(i=>i.id!==x.dataset.importantDel);save();render()});
+ document.querySelectorAll('[data-jump]').forEach(x=>x.onclick=()=>{daily=x.dataset.jump;view='planning';sub.planning='daily';render()});
+ let dd=document.getElementById('dailyDate');if(dd)dd.onchange=()=>{daily=dd.value;render()};let wd=document.getElementById('weekDate');if(wd)wd.onchange=()=>{week=monday(wd.value);render()};let md=document.getElementById('monthDate');if(md)md.onchange=()=>{month=md.value;render()};
+ document.querySelectorAll('[data-hour]').forEach(x=>x.onchange=()=>{state.dailyLogs[daily] ||= {timeBlocks:{}};state.dailyLogs[daily].timeBlocks ||= {};state.dailyLogs[daily].timeBlocks[x.dataset.hour]=x.value;save()});
+ document.querySelectorAll('[data-daily-field]').forEach(x=>x.onchange=()=>{state.dailyLogs[daily] ||= {timeBlocks:{}};state.dailyLogs[daily][x.dataset.dailyField]=x.value;save()});
+ document.querySelectorAll('[data-month-field]').forEach(x=>x.onchange=()=>{state.monthNotes[month] ||= {};state.monthNotes[month][x.dataset.monthField]=x.value;save()});
+ document.querySelectorAll('[data-goal]').forEach(x=>x.oninput=()=>{let g=state.goals.find(g=>g.id===x.dataset.goal);g.progress=+x.value;save();render()});
+ document.querySelectorAll('[data-goal-name]').forEach(x=>x.onchange=()=>{let g=state.goals.find(g=>g.id===x.dataset.goalName);g.name=x.value;save()});
+ document.querySelectorAll('[data-goal-why]').forEach(x=>x.onchange=()=>{let g=state.goals.find(g=>g.id===x.dataset.goalWhy);g.why=x.value;save()});document.querySelectorAll('[data-goal-deadline]').forEach(x=>x.onchange=()=>{let g=state.goals.find(g=>g.id===x.dataset.goalDeadline);g.deadline=x.value;save()});document.querySelectorAll('[data-goal-del]').forEach(x=>x.onclick=()=>{state.goals=state.goals.filter(g=>g.id!==x.dataset.goalDel);save();render()});
+ document.querySelectorAll('[data-habit]').forEach(x=>x.onchange=()=>{let h=state.habits.find(h=>h.id===x.dataset.habit);if(h){h.days[x.dataset.day]=x.checked;save();render()}});
+ document.querySelectorAll('[data-routine-check]').forEach(x=>x.onchange=()=>{let [k,id]=x.dataset.routineCheck.split(':');let r=state.routines[k].find(i=>i.id===id);r.done=x.checked;save()});document.querySelectorAll('[data-routine-del]').forEach(x=>x.onclick=()=>{let[k,id]=x.dataset.routineDel.split(':');state.routines[k]=state.routines[k].filter(i=>i.id!==id);save();render()});
+ document.querySelectorAll('[data-wellness]').forEach(x=>x.onchange=()=>{state.wellness[today()] ||= {};state.wellness[today()][x.dataset.wellness]=x.type==='number'||x.type==='range'?+x.value:x.value;save();render()});document.querySelectorAll('[data-gratitude-date]').forEach(x=>x.onchange=()=>{state.gratitude[x.dataset.gratitudeDate]=x.value;save()});
+ document.querySelectorAll('[data-budget]').forEach(x=>x.onchange=()=>{state.budget[x.dataset.budget]=+x.value;save();render()});document.querySelectorAll('[data-saving]').forEach(x=>x.onchange=()=>{state.savings[x.dataset.saving]=x.dataset.saving==='name'?x.value:+x.value;save();render()});
+ document.querySelectorAll('[data-expense-del]').forEach(x=>x.onclick=()=>{state.expenses=state.expenses.filter(i=>i.id!==x.dataset.expenseDel);save();render()});document.querySelectorAll('[data-bill-paid]').forEach(x=>x.onchange=()=>{let b=state.bills.find(i=>i.id===x.dataset.billPaid);b.paid=x.checked;save();render()});document.querySelectorAll('[data-bill-del]').forEach(x=>x.onclick=()=>{state.bills=state.bills.filter(i=>i.id!==x.dataset.billDel);save();render()});
+ document.querySelectorAll('[data-meal]').forEach(x=>x.onchange=()=>{let[d,m]=x.dataset.meal.split(':');state.meals[d] ||= {};state.meals[d][m]=x.value;save()});document.querySelectorAll('[data-grocery-check]').forEach(x=>x.onchange=()=>{let g=state.grocery.find(i=>i.id===x.dataset.groceryCheck);g.done=x.checked;save();render()});document.querySelectorAll('[data-grocery-del]').forEach(x=>x.onclick=()=>{state.grocery=state.grocery.filter(i=>i.id!==x.dataset.groceryDel);save();render()});
+ document.querySelectorAll('[data-clean-add]').forEach(x=>x.onclick=()=>{let k=x.dataset.cleanAdd,inp=document.getElementById(`clean-${k}`);if(inp.value.trim()){state.cleaning[k].push({id:uid(),text:inp.value.trim(),done:false});save();render()}});document.querySelectorAll('[data-clean-check]').forEach(x=>x.onchange=()=>{let[k,id]=x.dataset.cleanCheck.split(':');let t=state.cleaning[k].find(i=>i.id===id);t.done=x.checked;save()});document.querySelectorAll('[data-clean-del]').forEach(x=>x.onclick=()=>{let[k,id]=x.dataset.cleanDel.split(':');state.cleaning[k]=state.cleaning[k].filter(i=>i.id!==id);save();render()});
+ document.querySelectorAll('[data-home-check]').forEach(x=>x.onchange=()=>{let t=state.homeTasks.find(i=>i.id===x.dataset.homeCheck);t.done=x.checked;save();render()});document.querySelectorAll('[data-home-del]').forEach(x=>x.onclick=()=>{state.homeTasks=state.homeTasks.filter(i=>i.id!==x.dataset.homeDel);save();render()});
+ document.querySelectorAll('[data-note-del]').forEach(x=>x.onclick=()=>{state.notes=state.notes.filter(n=>n.id!==x.dataset.noteDel);save();render()});document.querySelectorAll('[data-brain-del]').forEach(x=>x.onclick=()=>{state.brain=state.brain.filter(n=>n.id!==x.dataset.brainDel);save();render()});document.querySelectorAll('[data-reflect]').forEach(x=>x.onchange=()=>{state.reflection[x.dataset.reflect]=x.value;save()});
+ document.querySelectorAll('[data-action]').forEach(x=>x.onclick=()=>action(x.dataset.action,x));
+}
+function addTask(text,date,pri='Medium'){if(!text.trim())return;state.tasks.push({id:uid(),text:text.trim(),date,priority:pri,done:false});save();render()}
+function action(a,el){
+ if(a==='welcome-dashboard'){view='dashboard';render()}
+ if(a==='save-welcome-name'){let n=document.getElementById('welcomeName')?.value.trim()||'';state.firstName=n;state.userName=n;save();view='dashboard';render()}
+ if(a==='open-settings'){view='settings';render()}
+ if(a==='save-first-name'){let n=document.getElementById('firstNameInput')?.value.trim()||'';state.firstName=n;state.userName=n;save();render()}
+ if(a==='download-data'){let payload={planner:'Ultimate Life Planner',exportedAt:new Date().toISOString(),data:state};let b=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}),u=URL.createObjectURL(b),link=document.createElement('a');link.href=u;link.download=`ultimate-life-planner-backup-${today()}.json`;document.body.appendChild(link);link.click();link.remove();URL.revokeObjectURL(u)}
+ if(a==='clear-data'){if(confirm('Clear all planner data and start over? This cannot be undone.')){__demoStore.removeItem(KEY);state=structuredClone(DEFAULT);daily=today();week=monday(today());month=today().slice(0,7);sub={mylife:'vision',planning:'daily',goals:'overview',habits:'tracker',wellness:'overview',money:'budget',meals:'weekly',home:'cleaning',journal:'journal'};view='welcome';save();render()}}
+ if(a==='open-guide'){view='guide';render()}
+ if(a==='goto-daily'){view='planning';sub.planning='daily';render();setTimeout(()=>document.getElementById('taskText')?.focus(),50)}if(a==='goto-plan'){view='planning';render()}if(a==='goto-goals'){view='goals';render()}if(a==='goto-money'){view='money';render()}if(a==='goto-habits'){view='habits';render()}if(a==='goto-wellness'){view='wellness';render()}if(a==='goto-journal'){view='journal';render()}
+ if(a==='add-daily')addTask(document.getElementById('taskText').value,daily,document.getElementById('taskPri').value);
+ if(a==='add-important-date'){let l=document.getElementById('dateLabel').value.trim(),d=document.getElementById('dateValue').value;if(l&&d){state.importantDates.push({id:uid(),label:l,date:d});save();render()}}
+ if(a==='add-goal'){let n=document.getElementById('goalName').value.trim();if(n){state.goals.push({id:uid(),name:n,progress:0,why:document.getElementById('goalWhy').value.trim(),deadline:document.getElementById('goalDeadline').value});save();render()}}
+ if(a==='add-habit'){let n=document.getElementById('habitName').value.trim();if(n){state.habits.push({id:uid(),name:n,target:+document.getElementById('habitTarget').value||5,days:{}});save();render()}}
+ if(a==='add-routine'){let k=el.dataset.routine,n=document.getElementById('routineItem').value.trim();if(n){state.routines[k].push({id:uid(),text:n,done:false});save();render()}}
+ if(a==='add-expense'){let l=document.getElementById('expenseLabel').value.trim(),amt=+document.getElementById('expenseAmount').value;if(l&&amt){state.expenses.push({id:uid(),date:today(),label:l,amount:amt,cat:document.getElementById('expenseCat').value});save();render()}}
+ if(a==='add-bill'){let n=document.getElementById('billName').value.trim(),amt=+document.getElementById('billAmount').value,d=document.getElementById('billDue').value;if(n){state.bills.push({id:uid(),name:n,amount:amt,due:d,paid:false});save();render()}}
+ if(a==='add-grocery'){let i=document.getElementById('groceryItem').value.trim();if(i){state.grocery.push({id:uid(),item:i,cat:document.getElementById('groceryCat').value,done:false});save();render()}}
+ if(a==='add-home-task'){let t=document.getElementById('homeTask').value.trim();if(t){state.homeTasks.push({id:uid(),text:t,priority:document.getElementById('homePri').value,done:false});save();render()}}
+ if(a==='add-note'){let n=document.getElementById('noteText').value.trim();if(n){state.notes.push({id:uid(),text:n,date:today()});save();render()}}
+ if(a==='add-brain'){let n=document.getElementById('brainText').value.trim();if(n){state.brain.push({id:uid(),text:n});save();render()}}
+}
+render();
+</script>
+<div id="pvDemo" style="position:fixed;right:14px;bottom:14px;z-index:2147483000;max-width:330px;background:#0F4D2E;color:#FFF6DD;border:2px solid #D4AD5A;border-radius:16px;padding:12px 38px 12px 16px;font:14px/1.45 Segoe UI,Arial,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.25)">
+<b style="color:#F6DE9A">Example build · sample data</b><br>Every custom planner is made around what you track. Nothing you type is saved here.<br><a href="https://www.etsy.com/listing/4573785185" target="_blank" rel="noopener" style="color:#F6DE9A;font-weight:700">Order yours on Etsy →</a>
+<button type="button" aria-label="Hide" onclick="this.parentNode.style.display='none'" style="position:absolute;right:8px;top:6px;background:none;border:0;color:#FFF6DD;font-size:20px;cursor:pointer">×</button></div>
+</body>
+</html>

@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex"><script>/* Live demo: nothing is saved. Every reload starts again from the sample numbers. */
+var __demoMem={};var __demoStore={getItem:function(k){return Object.prototype.hasOwnProperty.call(__demoMem,k)?__demoMem[k]:null},setItem:function(k,v){__demoMem[k]=String(v)},removeItem:function(k){delete __demoMem[k]},clear:function(){__demoMem={}},key:function(i){return Object.keys(__demoMem)[i]||null},get length(){return Object.keys(__demoMem).length}};</script><script>(function(){
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const day=n=>{const d=new Date();d.setDate(d.getDate()+n);return iso(d)};const T=day(0);let n=0;const id=()=>'s'+(n++);
+const seed=((T, day, id) => {
+  const logs = {}; const dl = {};
+  for (let i = -6; i <= 0; i++) {
+    const d = day(i); const k = [3, 4, 2, 5, 4, 3, 4][i + 6];
+    dl[d] = { energy: [3, 4, 2, 4, 5, 3, 4][i + 6], mood: ['😊', '😐', '😊', '😊', '😴', '😊', '😊'][i + 6], priorities: i === 0 ? ['Finish report', 'Laundry', 'Call Mom'] : ['', '', ''], timeBlocks: {},
+      tasks: [['Finish report', 'high'], ['Laundry', 'medium'], ['Call Mom', 'medium'], ['Tidy desk', 'low'], ['Reply to emails', 'low']].map(([text, priority], j) => ({ id: id(), text, priority, done: j < k })),
+      focusSessions: [2, 3, 1, 4, 3, 2, 3][i + 6], reflection: { win: i === 0 ? 'Started the report early' : '', drain: '', carry: '' } };
+    ['h1', 'h2', 'h3'].forEach((h, j) => { if ((i + j) % 3 !== 0) logs[h + '-' + new Date(Date.now() + i * 864e5).toISOString().slice(0, 10)] = true; });
+  }
+  dl[T].brainDump = ['Book vet appointment', 'Ideas for the weekend', 'Buy printer ink'];
+  const isoT = new Date().toISOString().slice(0, 10);
+  return { logo: null, dailyLogs: dl, habits: { list: [{ id: 'h1', name: 'Take meds on time' }, { id: 'h2', name: '10 min walk' }, { id: 'h3', name: 'Phone off at 10pm' }], logs },
+    meds: { list: [{ id: 'm1', name: 'Morning meds', time: '08:00' }, { id: 'm2', name: 'Vitamin D', time: '13:00' }], logs: { ['m1-' + isoT]: true } },
+    rewards: [{ id: id(), name: 'Coffee treat', cost: 30, timesRedeemed: 2 }, { id: id(), name: 'Movie night', cost: 80, timesRedeemed: 0 }], points: 145,
+    goals: [{ id: id(), name: 'Read 6 books', target: 6, current: 2 }, { id: id(), name: 'Walk 20 times', target: 20, current: 13 }] };
+})(T,day,id);
+__demoStore.setItem("adhdPlannerData",JSON.stringify(seed));
+// #Label in the URL opens that section once the planner has drawn
+addEventListener('load',()=>setTimeout(()=>{const want=decodeURIComponent(location.hash.slice(1));if(!want)return;
+ const el=[...document.querySelectorAll('button,a,[data-view],[data-page],.nav-item')].filter(e=>e.offsetParent!==null||e.getClientRects().length)
+  .find(e=>e.innerText&&e.innerText.trim().split('\n').pop().trim()===want);const byAttr=document.querySelector('[data-page="'+want+'"],[data-go="'+want+'"],[data-view="'+want+'"]');const t=byAttr||el;if(t)t.click();},250));
+})();</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Focus planner · Example Build · PlannovateStudio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+<style>
+  :root{
+    --cream:#F7F0E4; --surface:#FFFFFF; --surface-2:#FBF6EC;
+    --ink:#3D2B1F; --ink-soft:#7A6A57; --ink-faint:#B0A28C; --border:#EBE0CB;
+    --brown:#4A2E1D; --brown-soft:#EFE0C9;
+    --green:#5C7A52; --green-soft:#E7EFE2;
+    --red:#E1584A; --red-soft:#FBE3DF;
+    --amber:#D89A3E; --amber-soft:#FBEEDA;
+    --radius:16px;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0; background:var(--cream); color:var(--ink); font-family:'Inter',sans-serif; font-size:14.5px;}
+  h1,h2,h3{font-family:'Baloo 2',sans-serif; margin:0;}
+  .num{font-variant-numeric:tabular-nums; font-weight:700;}
+  button{font-family:inherit; cursor:pointer;}
+  input,select,textarea{font-family:inherit; font-size:14px; border:1px solid var(--border); border-radius:10px; padding:9px 12px; background:var(--surface);}
+
+  .app{display:flex; min-height:100vh;}
+  .sidebar{width:236px; flex-shrink:0; background:var(--surface); border-right:1px solid var(--border); padding:22px 16px; display:flex; flex-direction:column; gap:18px; position:sticky; top:0; height:100vh; overflow-y:auto;}
+
+  .logo-row{display:flex; align-items:center; gap:11px;}
+  .logo-box{width:52px; height:52px; border-radius:14px; background:var(--brown-soft); border:2px dashed var(--ink-faint); display:flex; align-items:center; justify-content:center; cursor:pointer; overflow:hidden; flex-shrink:0;}
+  .logo-box img{width:100%; height:100%; object-fit:cover;}
+  .logo-box svg{width:22px; height:22px; color:var(--brown);}
+  .brand-text h1{font-size:16px; font-weight:700; color:var(--brown);}
+  .brand-text span{display:block; font-size:10.5px; color:var(--ink-soft); letter-spacing:0.4px;}
+
+  nav{display:flex; flex-direction:column; gap:2px;}
+  .nav-item{display:flex; align-items:center; gap:11px; padding:10px 12px; border-radius:11px; border:none; background:none; color:var(--ink-soft); text-align:left; width:100%; font-size:13.5px; font-weight:600;}
+  .nav-item svg{width:17px; height:17px; flex-shrink:0;}
+  .nav-item:hover{background:var(--surface-2);}
+  .nav-item.active{background:var(--brown); color:#fff;}
+
+  main{flex:1; padding:28px 36px 60px; max-width:1200px;}
+  .page-head{display:flex; align-items:center; justify-content:space-between; margin-bottom:22px; flex-wrap:wrap; gap:12px;}
+  .page-head h2{font-size:23px; font-weight:700;}
+  .page-head p{color:var(--ink-soft); font-size:13.5px; margin-top:3px;}
+
+  .grid{display:grid; gap:16px;}
+  .grid-4{grid-template-columns:repeat(4,1fr);}
+  .grid-3{grid-template-columns:repeat(3,1fr);}
+  .grid-2{grid-template-columns:1.3fr 1fr;}
+  @media(max-width:1050px){ .grid-4{grid-template-columns:repeat(2,1fr);} .grid-2{grid-template-columns:1fr;} }
+
+  .card{background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:20px; box-shadow:0 1px 2px rgba(61,43,31,0.04);}
+  .card h3{font-size:14.5px; font-weight:700; margin-bottom:14px;}
+
+  .stat{padding:18px; text-align:center;}
+  .stat .label{font-size:12px; color:var(--ink-soft); font-weight:600; margin-bottom:8px;}
+  .stat .value{font-family:'Baloo 2'; font-size:24px; font-weight:700;}
+
+  .ring-wrap{position:relative; width:110px; height:110px; margin:0 auto;}
+  .ring-wrap canvas{width:100%!important; height:100%!important;}
+  .ring-num{position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-family:'Baloo 2'; font-weight:700; font-size:20px; color:var(--brown);}
+
+  .period-row{display:flex; gap:8px;}
+  .period-btn{border:1px solid var(--border); background:var(--surface-2); padding:7px 16px; border-radius:999px; font-size:12.5px; font-weight:700; color:var(--ink-soft);}
+  .period-btn.active{background:var(--brown); color:#fff; border-color:var(--brown);}
+
+  .btn{border:none; background:var(--brown); color:#fff; font-weight:700; padding:0 20px; height:38px; border-radius:11px; font-size:13.5px;}
+  .btn.secondary{background:var(--surface-2); color:var(--ink); border:1px solid var(--border);}
+  .btn.danger{background:var(--red-soft); color:var(--red);}
+  .form-row{display:flex; gap:9px; margin-bottom:16px; flex-wrap:wrap;}
+  .form-row input, .form-row select{flex:1; min-width:120px;}
+
+  table{width:100%; border-collapse:collapse; font-size:13.5px;}
+  th{text-align:left; color:var(--ink-soft); font-weight:700; font-size:11px; text-transform:uppercase; letter-spacing:0.4px; padding:8px 10px; border-bottom:1px solid var(--border);}
+  td{padding:10px 10px; border-bottom:1px solid var(--border);}
+  tr:last-child td{border-bottom:none;}
+  .tag{display:inline-block; padding:3px 10px; border-radius:999px; font-size:11px; font-weight:700;}
+  .tag.high{background:var(--red-soft); color:var(--red);}
+  .tag.medium{background:var(--amber-soft); color:#9A6A1E;}
+  .tag.low{background:var(--green-soft); color:var(--green);}
+  .del-btn{border:none; background:none; color:var(--ink-faint); font-size:15px;}
+  .del-btn:hover{color:var(--red);}
+  .empty{text-align:center; padding:26px 0; color:var(--ink-faint); font-size:13.5px;}
+
+  .bar-row{display:flex; align-items:center; gap:12px; margin-bottom:12px;}
+  .bar-row:last-child{margin-bottom:0;}
+  .bar-row .bl{width:130px; font-size:12.5px; font-weight:700; flex-shrink:0;}
+  .bar-track{flex:1; height:9px; background:var(--surface-2); border-radius:6px; overflow:hidden; border:1px solid var(--border);}
+  .bar-fill{height:100%; border-radius:6px; background:var(--green);}
+  .bar-row .bv{width:50px; text-align:right; font-size:12px; color:var(--ink-soft); flex-shrink:0;}
+  .chart-wrap{position:relative; height:220px;}
+
+  .dial-row{display:flex; gap:8px;}
+  .dial{flex:1; border:2px solid var(--border); background:var(--surface-2); border-radius:12px; padding:10px 6px; text-align:center; cursor:pointer; font-weight:700; font-size:12.5px; color:var(--ink-soft);}
+  .dial.active{background:var(--brown-soft); border-color:var(--brown); color:var(--ink);}
+
+  .hour-row{display:flex; align-items:center; gap:12px; padding:7px 4px; border-bottom:1px solid var(--border);}
+  .hour-row:last-child{border-bottom:none;}
+  .hour-row .h{width:64px; font-size:12px; color:var(--ink-faint); font-weight:700; flex-shrink:0;}
+  .hour-row input{flex:1; background:transparent; border:none; padding:5px 6px;}
+  .task-row{display:flex; align-items:center; gap:10px; padding:9px 4px; border-bottom:1px solid var(--border);}
+  .task-row:last-child{border-bottom:none;}
+  .task-row input[type=checkbox]{width:18px; height:18px; accent-color:var(--green);}
+  .task-row .txt{flex:1; font-size:13.5px;}
+  .task-row.done .txt{text-decoration:line-through; color:var(--ink-faint);}
+
+  .habit-grid{overflow-x:auto;}
+  .hcell{width:24px; height:24px; border-radius:6px; border:1px solid var(--border); background:var(--surface-2); cursor:pointer;}
+  .hcell.on{background:var(--green); border-color:var(--green);}
+  .streak-badge{font-size:11px; color:var(--amber); font-weight:700; white-space:nowrap;}
+
+  .timer-display{font-family:'Baloo 2'; font-size:64px; font-weight:700; text-align:center; color:var(--brown); margin:20px 0;}
+  .timer-controls{display:flex; gap:12px; justify-content:center;}
+  .timer-controls button{width:110px;}
+
+  .reward-card{padding:18px; margin-bottom:12px; display:flex; align-items:center; justify-content:space-between; gap:12px;}
+  .reward-card:last-child{margin-bottom:0;}
+  .points-badge{display:inline-flex; align-items:center; gap:8px; background:var(--amber-soft); color:#9A6A1E; padding:10px 18px; border-radius:999px; font-weight:700; font-size:15px;}
+
+  .goal-card{padding:18px; margin-bottom:12px;}
+  .goal-card:last-child{margin-bottom:0;}
+  .goal-top{display:flex; justify-content:space-between; margin-bottom:8px;}
+  .goal-top .name{font-weight:700;}
+  .goal-top .pct{font-family:'Baloo 2'; font-weight:700; color:var(--green);}
+
+  @media(max-width:760px){
+    .app{flex-direction:column;}
+    .sidebar{width:100%; height:auto; flex-direction:row; align-items:center; padding:12px 14px; gap:14px; overflow-x:auto; position:sticky; top:0; z-index:10;}
+    .logo-row{flex-shrink:0;}
+    .brand-text h1{font-size:14px;}
+    nav{flex-direction:row; gap:4px; overflow-x:auto;}
+    .nav-item{flex-direction:column; gap:3px; padding:8px 10px; white-space:nowrap; font-size:10.5px;}
+    .nav-item svg{width:18px; height:18px;}
+    main{padding:18px 16px 50px;}
+    .page-head{flex-direction:column; align-items:flex-start;}
+    .card{padding:16px; overflow-x:auto;}
+    .grid-3{grid-template-columns:1fr 1fr;}
+    .form-row input, .form-row select{min-width:100%;}
+    table{min-width:480px;}
+    .timer-display{font-size:44px;}
+  }
+</style>
+</head>
+<body>
+
+<div class="app">
+  <aside class="sidebar">
+    <div class="logo-row">
+      <div class="logo-box" id="logoBox">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 5v14M5 12h14"/></svg>
+      </div>
+      <input type="file" id="logoInput" accept="image/*" style="display:none;">
+      <div class="brand-text"><h1>ADHD Planner</h1><span>FOCUS · GOALS · PROGRESS</span></div>
+    </div>
+    <nav id="navList"></nav>
+  </aside>
+  <main><div id="viewRoot"></div></main>
+</div>
+
+<script>
+const ICONS = {
+  dashboard:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>',
+  focus:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>',
+  braindump:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2a5 5 0 015 5c0 1.5-.7 2.4-1.5 3.2C14.7 11 14 11.8 14 13v1H10v-1c0-1.2-.7-2-1.5-2.8C7.7 9.4 7 8.5 7 7a5 5 0 015-5z"/><path d="M9 17h6M10 20h4"/></svg>',
+  habits:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M3 10h18M8 2v4M16 2v4"/></svg>',
+  timer:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg>',
+  meds:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="9" width="14" height="10" rx="3"/><path d="M8 9V7a4 4 0 018 0v2"/></svg>',
+  rewards:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="9" r="5"/><path d="M8.5 13.5L7 22l5-3 5 3-1.5-8.5"/></svg>',
+  goals:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg>',
+  reflection:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20a8 8 0 100-16 8 8 0 000 16z"/><path d="M12 8v4l3 2"/></svg>',
+  settings:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.34 1.87l.06.06a2 2 0 11-2.83 2.83l-.06-.06a1.7 1.7 0 00-1.87-.34 1.7 1.7 0 00-1 1.55V21a2 2 0 01-4 0v-.09a1.7 1.7 0 00-1-1.55 1.7 1.7 0 00-1.87.34l-.06.06a2 2 0 11-2.83-2.83l.06-.06a1.7 1.7 0 00.34-1.87 1.7 1.7 0 00-1.55-1H3a2 2 0 010-4h.09a1.7 1.7 0 001.55-1 1.7 1.7 0 00-.34-1.87l-.06-.06a2 2 0 112.83-2.83l.06.06a1.7 1.7 0 001.87.34H9a1.7 1.7 0 001-1.55V3a2 2 0 014 0v.09a1.7 1.7 0 001 1.55 1.7 1.7 0 001.87-.34l.06-.06a2 2 0 112.83 2.83l-.06.06a1.7 1.7 0 00-.34 1.87V9a1.7 1.7 0 001.55 1H21a2 2 0 010 4h-.09a1.7 1.7 0 00-1.55 1z"/></svg>'
+};
+const NAV = [['dashboard','Dashboard'],['focus','Daily Focus'],['braindump','Brain Dump'],['habits','Habits'],['timer','Focus Timer'],['meds','Medication'],['rewards','Rewards'],['goals','Goals'],['reflection','Reflection'],['settings','Settings']];
+
+const DEFAULT_STATE = { logo:null, dailyLogs:{}, habits:{list:[],logs:{}}, meds:{list:[],logs:{}}, rewards:[], points:0, goals:[] };
+let state = loadState();
+let currentView = 'dashboard';
+let charts = {};
+let today = todayStr();
+let dashPeriod = 'week';
+let timerSeconds = 25*60;
+let timerRunning = false;
+let timerInterval = null;
+
+function todayStr(){ return new Date().toISOString().slice(0,10); }
+function loadState(){
+  try{ const raw = __demoStore.getItem('adhdPlannerData'); if(!raw) return structuredClone(DEFAULT_STATE);
+    return {...structuredClone(DEFAULT_STATE), ...JSON.parse(raw)}; }
+  catch(e){ return structuredClone(DEFAULT_STATE); }
+}
+function saveState(){ try{ __demoStore.setItem('adhdPlannerData', JSON.stringify(state)); }catch(e){} }
+function uid(){ return Date.now().toString(36)+Math.random().toString(36).slice(2,7); }
+function esc(s){ return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function ensureDay(d){ if(!state.dailyLogs[d]) state.dailyLogs[d] = {energy:null, mood:null, priorities:['','',''], timeBlocks:{}, tasks:[], focusSessions:0, reflection:{win:'',drain:'',carry:''}}; return state.dailyLogs[d]; }
+function addPoints(n){ state.points = (state.points||0) + n; }
+
+function currentStreak(habitId){
+  let streak=0; let d=new Date();
+  while(true){ const key=habitId+'-'+d.toISOString().slice(0,10);
+    if(state.habits.logs[key]){ streak++; d.setDate(d.getDate()-1); } else break;
+    if(streak>365) break; }
+  return streak;
+}
+
+/* ---------------- NAV ---------------- */
+function renderNav(){
+  const nav = document.getElementById('navList');
+  nav.innerHTML = NAV.map(([id,label])=>`<button class="nav-item ${id===currentView?'active':''}" data-view="${id}">${ICONS[id]}<span>${label}</span></button>`).join('');
+  nav.querySelectorAll('.nav-item').forEach(b=>b.addEventListener('click',()=>{ currentView=b.dataset.view; renderAll(); }));
+  const logoBox = document.getElementById('logoBox');
+  logoBox.innerHTML = state.logo ? `<img src="${state.logo}">` : ICONS.dashboard.replace('dashboard','').replace('d="M3 11l9-7 9 7"','d="M12 5v14M5 12h14"');
+  if(!state.logo) logoBox.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 5v14M5 12h14"/></svg>';
+}
+
+/* ---------------- DASHBOARD ---------------- */
+function dayStats(d){
+  const log = state.dailyLogs[d];
+  if(!log) return {taskDone:0, taskTotal:0, habitDone:0, habitTotal:state.habits.list.length, score:null};
+  const taskDone = log.tasks.filter(t=>t.done).length;
+  const taskTotal = log.tasks.length;
+  const habitTotal = state.habits.list.length;
+  const habitDone = state.habits.list.filter(h=>state.habits.logs[h.id+'-'+d]).length;
+  let score = null;
+  if(taskTotal>0 || habitTotal>0){
+    const parts = [];
+    if(taskTotal>0) parts.push(taskDone/taskTotal);
+    if(habitTotal>0) parts.push(habitDone/habitTotal);
+    score = Math.round((parts.reduce((a,b)=>a+b,0)/parts.length)*100);
+  }
+  return {taskDone, taskTotal, habitDone, habitTotal, score};
+}
+function viewDashboard(){
+  const t = dayStats(today);
+  const bestStreak = state.habits.list.length ? Math.max(...state.habits.list.map(h=>currentStreak(h.id))) : 0;
+  const focusToday = (state.dailyLogs[today]?.focusSessions)||0;
+  return `
+    <div class="page-head"><div><h2>Good day! 👋</h2><p>${new Date().toLocaleDateString(undefined,{weekday:'long', month:'long', day:'numeric'})} — small steps, big progress</p></div></div>
+    <div class="grid grid-4" style="margin-bottom:16px;">
+      <div class="card stat"><div class="ring-wrap"><canvas id="dayRing"></canvas><div class="ring-num">${t.score===null?'—':t.score+'%'}</div></div><div class="label" style="margin-top:10px;">Today's Progress</div></div>
+      <div class="card stat"><div class="value">${t.taskDone}/${t.taskTotal||0}</div><div class="label">Tasks Done</div></div>
+      <div class="card stat"><div class="value">${bestStreak}d 🔥</div><div class="label">Best Streak</div></div>
+      <div class="card stat"><div class="value">${focusToday}</div><div class="label">Focus Sessions</div></div>
+    </div>
+    <div class="card" style="margin-bottom:16px;">
+      <div class="page-head" style="margin-bottom:14px;"><h3 style="font-size:15px;">Progress Over Time</h3>
+        <div class="period-row">
+          ${['day','week','month','year'].map(p=>`<button class="period-btn ${dashPeriod===p?'active':''}" data-period="${p}">${p[0].toUpperCase()+p.slice(1)}</button>`).join('')}
+        </div>
+      </div>
+      <div class="chart-wrap"><canvas id="periodChart"></canvas></div>
+    </div>
+    <div class="grid grid-2">
+      <div class="card"><h3>Top Habits</h3>
+        ${state.habits.list.length===0?'<div class="empty">No habits tracked yet.</div>':state.habits.list.slice(0,5).map(h=>{
+          const logs = Object.keys(state.habits.logs).filter(k=>k.startsWith(h.id+'-')&&state.habits.logs[k]).length;
+          const pct = Math.min(100, Math.round((logs/30)*100));
+          return `<div class="bar-row"><div class="bl">${esc(h.name)}</div><div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div><div class="bv">${pct}%</div></div>`;
+        }).join('')}
+      </div>
+      <div class="card"><h3>Goal Progress</h3>
+        ${state.goals.length===0?'<div class="empty">No goals set yet.</div>':state.goals.map(g=>{
+          const pct = g.target>0?Math.min(100,Math.round(g.current/g.target*100)):0;
+          return `<div class="bar-row"><div class="bl">${esc(g.name)}</div><div class="bar-track"><div class="bar-fill" style="width:${pct}%; background:var(--amber);"></div></div><div class="bv">${pct}%</div></div>`;
+        }).join('')}
+      </div>
+    </div>
+  `;
+}
+function mountDashCharts(){
+  try{
+    if(typeof Chart==='undefined') return;
+    const t = dayStats(today);
+    const ringCtx = document.getElementById('dayRing');
+    if(ringCtx){
+      if(charts.ring) charts.ring.destroy();
+      const val = t.score||0;
+      charts.ring = new Chart(ringCtx, {type:'doughnut', data:{datasets:[{data:[val,100-val], backgroundColor:['#5C7A52','#EFE0C9'], borderWidth:0}]}, options:{cutout:'75%', plugins:{tooltip:{enabled:false},legend:{display:false}}, animation:false}});
+    }
+    const pCtx = document.getElementById('periodChart');
+    if(!pCtx) return;
+    let labels=[], data=[];
+    if(dashPeriod==='day'){
+      for(let h=0;h<24;h+=3){ labels.push(h+':00'); data.push(null); }
+      const t2 = dayStats(today); labels=['Today']; data=[t2.score||0];
+    } else if(dashPeriod==='week'){
+      for(let i=6;i>=0;i--){ const d=new Date(); d.setDate(d.getDate()-i); const ds=d.toISOString().slice(0,10);
+        labels.push(d.toLocaleDateString(undefined,{weekday:'short'})); data.push(dayStats(ds).score||0); }
+    } else if(dashPeriod==='month'){
+      for(let w=3;w>=0;w--){ let sum=0,cnt=0;
+        for(let i=0;i<7;i++){ const d=new Date(); d.setDate(d.getDate()-(w*7+i)); const s=dayStats(d.toISOString().slice(0,10)).score; if(s!==null){sum+=s;cnt++;} }
+        labels.push('Wk '+(4-w)); data.push(cnt?Math.round(sum/cnt):0); }
+    } else {
+      for(let m=11;m>=0;m--){ const d=new Date(); d.setMonth(d.getMonth()-m); const ym=d.toISOString().slice(0,7);
+        let sum=0,cnt=0;
+        Object.keys(state.dailyLogs).forEach(ds=>{ if(ds.slice(0,7)===ym){ const s=dayStats(ds).score; if(s!==null){sum+=s;cnt++;} } });
+        labels.push(d.toLocaleDateString(undefined,{month:'short'})); data.push(cnt?Math.round(sum/cnt):0); }
+    }
+    if(charts.period) charts.period.destroy();
+    charts.period = new Chart(pCtx, {type:'bar', data:{labels, datasets:[{label:'Progress %', data, backgroundColor:'#4A2E1D', borderRadius:6}]}, options:{plugins:{legend:{display:false}}, animation:false, scales:{y:{beginAtZero:true, max:100}}}});
+  }catch(e){ console.warn('Dashboard chart failed:', e); }
+}
+
+/* ---------------- DAILY FOCUS ---------------- */
+const HOURS = ['7 AM','8 AM','9 AM','10 AM','11 AM','12 PM','1 PM','2 PM','3 PM','4 PM','5 PM','6 PM','7 PM','8 PM'];
+function viewFocus(){
+  const d = ensureDay(today);
+  return `
+    <div class="page-head"><div><h2>Daily Focus</h2><p>One task, one priority, one win at a time</p></div></div>
+    <div class="card" style="margin-bottom:16px;">
+      <div class="form-row" style="align-items:center;">
+        <div style="flex:1;"><label style="font-size:12.5px; font-weight:700; display:block; margin-bottom:6px;">Energy</label><div class="dial-row">${[1,2,3].map(n=>`<div class="dial ${d.energy==n?'active':''}" data-energy="${n}">${'🔋'.repeat(n)}</div>`).join('')}</div></div>
+        <div style="flex:1;"><label style="font-size:12.5px; font-weight:700; display:block; margin-bottom:6px;">Mood</label><div class="dial-row">${['😊','😐','😣','😴','🤯'].map(m=>`<div class="dial ${d.mood===m?'active':''}" data-mood="${m}" style="font-size:18px;">${m}</div>`).join('')}</div></div>
+      </div>
+    </div>
+    <div class="card" style="margin-bottom:16px;">
+      <h3>Top 3 Priorities</h3>
+      ${[0,1,2].map(i=>`<div class="form-row"><span style="width:20px; font-weight:700; color:var(--brown);">${i+1}.</span><input data-priority="${i}" value="${esc(d.priorities[i]||'')}" placeholder="Priority ${i+1}"></div>`).join('')}
+    </div>
+    <div class="grid grid-2">
+      <div class="card"><h3>Time Blocks</h3>${HOURS.map(h=>`<div class="hour-row"><span class="h">${h}</span><input data-hour="${h}" value="${esc(d.timeBlocks[h]||'')}" placeholder="What's planned…"></div>`).join('')}</div>
+      <div class="card"><h3>Tasks</h3>
+        <div class="form-row">
+          <input type="text" id="taskInput" placeholder="Add a task…">
+          <select id="taskPriority"><option value="high">High</option><option value="medium" selected>Medium</option><option value="low">Low</option></select>
+          <button class="btn" id="taskAddBtn">Add</button>
+        </div>
+        ${d.tasks.length===0?'<div class="empty">No tasks yet.</div>':d.tasks.map(t=>`<div class="task-row ${t.done?'done':''}"><input type="checkbox" data-task-toggle="${t.id}" ${t.done?'checked':''}><span class="txt">${esc(t.text)}</span><span class="tag ${t.priority}">${t.priority}</span><button class="del-btn" data-task-del="${t.id}">✕</button></div>`).join('')}
+      </div>
+    </div>
+  `;
+}
+
+/* ---------------- BRAIN DUMP ---------------- */
+function viewBrainDump(){
+  const d = ensureDay(today);
+  if(!d.brainDump) d.brainDump = [];
+  return `
+    <div class="page-head"><div><h2>Brain Dump</h2><p>Get it out of your head the second it pops up — you don't have to act on it yet</p></div></div>
+    <div class="card">
+      <div class="form-row"><input type="text" id="dumpInput" placeholder="What's on your mind?"><button class="btn" id="dumpAddBtn">Add</button></div>
+      ${d.brainDump.length===0?'<div class="empty">Nothing captured yet — that\'s a good sign, or a good time to start.</div>':d.brainDump.map((item,idx)=>`<div class="task-row"><span class="txt">${esc(item)}</span><button class="del-btn" data-dump-del="${idx}">✕</button></div>`).join('')}
+    </div>
+  `;
+}
+
+/* ---------------- HABITS ---------------- */
+function daysInMonth(ym){ const [y,m]=ym.split('-').map(Number); return new Date(y,m,0).getDate(); }
+let habitsMonth = today.slice(0,7);
+function viewHabits(){
+  const dim = daysInMonth(habitsMonth);
+  const dayNums = Array.from({length:dim},(_,i)=>i+1);
+  return `
+    <div class="page-head"><div><h2>Habit Tracker</h2><p>Mark a day complete — streaks build automatically</p></div><input type="month" id="habitsMonthInput" value="${habitsMonth}"></div>
+    <div class="card" style="margin-bottom:16px;"><div class="form-row"><input type="text" id="habitName" placeholder="New habit"><button class="btn" id="habitAdd">Add habit</button></div></div>
+    ${state.habits.list.length===0?'<div class="card empty">No habits yet.</div>':`
+    <div class="card habit-grid"><table><thead><tr><th>Habit</th>${dayNums.map(n=>`<th style="text-align:center">${n}</th>`).join('')}<th>Streak</th><th></th></tr></thead><tbody>
+    ${state.habits.list.map(h=>`<tr><td style="white-space:nowrap; font-weight:700;">${esc(h.name)}</td>${dayNums.map(n=>{const dateStr=`${habitsMonth}-${String(n).padStart(2,'0')}`;const key=h.id+'-'+dateStr;const on=!!state.habits.logs[key];return `<td style="text-align:center"><div class="hcell ${on?'on':''}" data-habit-toggle="${key}"></div></td>`;}).join('')}<td class="streak-badge">🔥 ${currentStreak(h.id)}d</td><td><button class="del-btn" data-habit-del="${h.id}">✕</button></td></tr>`).join('')}
+    </tbody></table></div>`}
+  `;
+}
+
+/* ---------------- FOCUS TIMER ---------------- */
+function viewTimer(){
+  const mins = String(Math.floor(timerSeconds/60)).padStart(2,'0');
+  const secs = String(timerSeconds%60).padStart(2,'0');
+  return `
+    <div class="page-head"><div><h2>Focus Timer</h2><p>25 minutes of focus, then a break — each finished session earns points</p></div></div>
+    <div class="card" style="max-width:420px; margin:0 auto; text-align:center;">
+      <div class="timer-display" id="timerDisplay">${mins}:${secs}</div>
+      <div class="timer-controls">
+        <button class="btn" id="timerStartBtn">${timerRunning?'Pause':'Start'}</button>
+        <button class="btn secondary" id="timerResetBtn">Reset</button>
+      </div>
+      <p style="color:var(--ink-soft); margin-top:18px; font-size:13px;">Sessions completed today: <strong>${(state.dailyLogs[today]?.focusSessions)||0}</strong></p>
+    </div>
+  `;
+}
+
+/* ---------------- MEDICATION ---------------- */
+function viewMeds(){
+  return `
+    <div class="page-head"><div><h2>Medication Tracker</h2><p>Simple daily check-off</p></div></div>
+    <div class="card" style="margin-bottom:16px;"><div class="form-row"><input type="text" id="medName" placeholder="Medication name"><input type="text" id="medTime" placeholder="Time (e.g. 8:00 AM)"><button class="btn" id="medAdd">Add</button></div></div>
+    ${state.meds.list.length===0?'<div class="card empty">No medications added yet.</div>':state.meds.list.map(m=>{
+      const key = m.id+'-'+today; const taken = !!state.meds.logs[key];
+      return `<div class="task-row card" style="margin-bottom:8px;"><input type="checkbox" data-med-toggle="${key}" ${taken?'checked':''}><span class="txt"><strong>${esc(m.name)}</strong> — ${esc(m.time||'')}</span><button class="del-btn" data-med-del="${m.id}">✕</button></div>`;
+    }).join('')}
+  `;
+}
+
+/* ---------------- REWARDS ---------------- */
+function viewRewards(){
+  return `
+    <div class="page-head"><div><h2>Rewards</h2><p>Earn points from tasks, habits, and focus sessions — redeem them for real rewards you set</p></div><div class="points-badge">⭐ ${state.points||0} pts</div></div>
+    <div class="card" style="margin-bottom:16px;"><div class="form-row"><input type="text" id="rewardName" placeholder="Reward (e.g. Watch a movie)"><input type="number" id="rewardCost" placeholder="Point cost" min="1"><button class="btn" id="rewardAdd">Add reward</button></div></div>
+    ${state.rewards.length===0?'<div class="card empty">No rewards set up yet — add something you\'ll actually enjoy.</div>':state.rewards.map(r=>`
+      <div class="card reward-card"><div><strong>${esc(r.name)}</strong><div style="color:var(--ink-soft); font-size:12.5px;">${r.cost} points · redeemed ${r.timesRedeemed||0}x</div></div>
+      <div style="display:flex; gap:8px;"><button class="btn secondary" data-reward-redeem="${r.id}" ${state.points<r.cost?'disabled':''}>Redeem</button><button class="del-btn" data-reward-del="${r.id}">✕</button></div></div>
+    `).join('')}
+  `;
+}
+
+/* ---------------- GOALS ---------------- */
+function viewGoals(){
+  return `
+    <div class="page-head"><div><h2>Goals</h2><p>Track progress toward what matters</p></div></div>
+    <div class="card" style="margin-bottom:16px;"><div class="form-row"><input type="text" id="goalName" placeholder="Goal"><input type="number" id="goalTarget" placeholder="Target" min="1"><input type="number" id="goalCurrent" placeholder="Current" min="0" value="0"><button class="btn" id="goalAdd">Add goal</button></div></div>
+    ${state.goals.length===0?'<div class="card empty">No goals yet.</div>':state.goals.map(g=>{
+      const pct = g.target>0?Math.min(100,Math.round(g.current/g.target*100)):0;
+      return `<div class="card goal-card"><div class="goal-top"><span class="name">${esc(g.name)}</span><span class="pct">${pct}%</span></div>
+      <div class="bar-track"><div class="bar-fill" style="width:${pct}%; background:var(--amber);"></div></div>
+      <div style="display:flex; justify-content:space-between; margin-top:8px; font-size:12.5px; color:var(--ink-soft);"><span>${g.current} of ${g.target}</span></div>
+      <div class="form-row" style="margin-top:12px; margin-bottom:0;"><input type="number" placeholder="Add progress" style="max-width:140px;" id="goalAddTo-${g.id}"><button class="btn secondary" data-goal-add="${g.id}">Add</button><button class="btn danger" data-goal-del="${g.id}">Delete</button></div></div>`;
+    }).join('')}
+  `;
+}
+
+/* ---------------- REFLECTION ---------------- */
+function viewReflection(){
+  const d = ensureDay(today);
+  return `
+    <div class="page-head"><div><h2>End of Day Reflection</h2><p>Notice what went right, not just what's unfinished</p></div></div>
+    <div class="card">
+      <label style="font-weight:700; font-size:13px; display:block; margin-bottom:6px;">✨ One win from today</label>
+      <textarea id="refWin" style="width:100%; min-height:60px; margin-bottom:16px;">${esc(d.reflection.win)}</textarea>
+      <label style="font-weight:700; font-size:13px; display:block; margin-bottom:6px;">🔋 What drained my energy</label>
+      <textarea id="refDrain" style="width:100%; min-height:60px; margin-bottom:16px;">${esc(d.reflection.drain)}</textarea>
+      <label style="font-weight:700; font-size:13px; display:block; margin-bottom:6px;">➡️ What I'll carry over to tomorrow</label>
+      <textarea id="refCarry" style="width:100%; min-height:60px;">${esc(d.reflection.carry)}</textarea>
+    </div>
+  `;
+}
+
+/* ---------------- SETTINGS ---------------- */
+function viewSettings(){
+  return `
+    <div class="page-head"><div><h2>Settings</h2><p>Your logo, your data</p></div></div>
+    <div class="card" style="margin-bottom:16px;"><h3>Your Logo</h3><p style="color:var(--ink-soft); font-size:13px; margin-bottom:12px;">Click the icon in the top-left corner of the sidebar to upload your own logo.</p></div>
+    <div class="card" style="margin-bottom:16px;"><h3>Export your data</h3><button class="btn secondary" id="exportJson">Export JSON backup</button></div>
+    <div class="card"><h3>Reset</h3><p style="color:var(--ink-soft); font-size:13px; margin-bottom:14px;">Permanently clears all data in this browser.</p><button class="btn danger" id="resetData">Clear all data</button></div>
+  `;
+}
+
+/* ---------------- RENDER DISPATCH ---------------- */
+function renderAll(){
+  renderNav();
+  const root = document.getElementById('viewRoot');
+  const views = { dashboard:viewDashboard, focus:viewFocus, braindump:viewBrainDump, habits:viewHabits, timer:viewTimer, meds:viewMeds, rewards:viewRewards, goals:viewGoals, reflection:viewReflection, settings:viewSettings };
+  root.innerHTML = views[currentView]();
+  attachHandlers();
+  try{ if(currentView==='dashboard') mountDashCharts(); }catch(e){ console.warn(e); }
+}
+
+function attachHandlers(){
+  const logoBox = document.getElementById('logoBox');
+  const logoInput = document.getElementById('logoInput');
+  if(logoBox) logoBox.addEventListener('click', ()=>logoInput.click());
+  if(logoInput) logoInput.addEventListener('change', e=>{
+    const file = e.target.files[0]; if(!file) return;
+    const reader = new FileReader();
+    reader.onload = ev=>{ state.logo = ev.target.result; saveState(); renderNav(); };
+    reader.readAsDataURL(file);
+  });
+
+  function ensureToday(){ return ensureDay(today); }
+  document.querySelectorAll('[data-energy]').forEach(el=>el.addEventListener('click', ()=>{ ensureToday().energy=Number(el.dataset.energy); saveState(); renderAll(); }));
+  document.querySelectorAll('[data-mood]').forEach(el=>el.addEventListener('click', ()=>{ ensureToday().mood=el.dataset.mood; saveState(); renderAll(); }));
+  document.querySelectorAll('[data-priority]').forEach(inp=>inp.addEventListener('change', e=>{ ensureToday().priorities[Number(inp.dataset.priority)]=e.target.value; saveState(); }));
+  document.querySelectorAll('[data-hour]').forEach(inp=>inp.addEventListener('change', e=>{ ensureToday().timeBlocks[inp.dataset.hour]=e.target.value; saveState(); }));
+
+  const taskAddBtn = document.getElementById('taskAddBtn');
+  if(taskAddBtn) taskAddBtn.addEventListener('click', ()=>{
+    const val = document.getElementById('taskInput').value.trim(); if(!val) return;
+    ensureToday().tasks.push({id:uid(), text:val, priority:document.getElementById('taskPriority').value, done:false});
+    saveState(); renderAll();
+  });
+  document.querySelectorAll('[data-task-toggle]').forEach(cb=>cb.addEventListener('change', e=>{
+    const t = ensureToday().tasks.find(t=>t.id===cb.dataset.taskToggle); t.done=e.target.checked; if(e.target.checked) addPoints(2); saveState(); renderAll();
+  }));
+  document.querySelectorAll('[data-task-del]').forEach(b=>b.addEventListener('click', ()=>{
+    const d=ensureToday(); d.tasks = d.tasks.filter(t=>t.id!==b.dataset.taskDel); saveState(); renderAll();
+  }));
+
+  const dumpAddBtn = document.getElementById('dumpAddBtn');
+  if(dumpAddBtn) dumpAddBtn.addEventListener('click', ()=>{
+    const val = document.getElementById('dumpInput').value.trim(); if(!val) return;
+    const d = ensureToday(); if(!d.brainDump) d.brainDump=[]; d.brainDump.push(val); saveState(); renderAll();
+  });
+  document.querySelectorAll('[data-dump-del]').forEach(b=>b.addEventListener('click', ()=>{
+    const d=ensureToday(); d.brainDump.splice(Number(b.dataset.dumpDel),1); saveState(); renderAll();
+  }));
+
+  const habitsMonthInput = document.getElementById('habitsMonthInput');
+  if(habitsMonthInput) habitsMonthInput.addEventListener('change', e=>{ habitsMonth=e.target.value; renderAll(); });
+  const habitAdd = document.getElementById('habitAdd');
+  if(habitAdd) habitAdd.addEventListener('click', ()=>{ const v=document.getElementById('habitName').value.trim(); if(!v) return; state.habits.list.push({id:uid(),name:v}); saveState(); renderAll(); });
+  document.querySelectorAll('[data-habit-toggle]').forEach(c=>c.addEventListener('click', ()=>{ const k=c.dataset.habitToggle; const turningOn=!state.habits.logs[k]; state.habits.logs[k]=turningOn; if(turningOn) addPoints(3); saveState(); renderAll(); }));
+  document.querySelectorAll('[data-habit-del]').forEach(b=>b.addEventListener('click', ()=>{ state.habits.list=state.habits.list.filter(h=>h.id!==b.dataset.habitDel); saveState(); renderAll(); }));
+
+  document.querySelectorAll('[data-period]').forEach(b=>b.addEventListener('click', ()=>{ dashPeriod=b.dataset.period; renderAll(); }));
+
+  const timerStartBtn = document.getElementById('timerStartBtn');
+  if(timerStartBtn) timerStartBtn.addEventListener('click', ()=>{
+    timerRunning = !timerRunning;
+    if(timerRunning){
+      timerInterval = setInterval(()=>{
+        timerSeconds--;
+        const disp = document.getElementById('timerDisplay');
+        if(disp){ const m=String(Math.floor(timerSeconds/60)).padStart(2,'0'); const s=String(timerSeconds%60).padStart(2,'0'); disp.textContent=`${m}:${s}`; }
+        if(timerSeconds<=0){
+          clearInterval(timerInterval); timerRunning=false;
+          const d=ensureToday(); d.focusSessions=(d.focusSessions||0)+1; addPoints(5); timerSeconds=25*60; saveState(); renderAll();
+        }
+      },1000);
+    } else { clearInterval(timerInterval); }
+    renderAll();
+  });
+  const timerResetBtn = document.getElementById('timerResetBtn');
+  if(timerResetBtn) timerResetBtn.addEventListener('click', ()=>{ clearInterval(timerInterval); timerRunning=false; timerSeconds=25*60; renderAll(); });
+
+  const medAdd = document.getElementById('medAdd');
+  if(medAdd) medAdd.addEventListener('click', ()=>{
+    const name=document.getElementById('medName').value.trim(); if(!name) return;
+    state.meds.list.push({id:uid(), name, time:document.getElementById('medTime').value}); saveState(); renderAll();
+  });
+  document.querySelectorAll('[data-med-toggle]').forEach(cb=>cb.addEventListener('change', e=>{ state.meds.logs[cb.dataset.medToggle]=e.target.checked; saveState(); }));
+  document.querySelectorAll('[data-med-del]').forEach(b=>b.addEventListener('click', ()=>{ state.meds.list=state.meds.list.filter(m=>m.id!==b.dataset.medDel); saveState(); renderAll(); }));
+
+  const rewardAdd = document.getElementById('rewardAdd');
+  if(rewardAdd) rewardAdd.addEventListener('click', ()=>{
+    const name=document.getElementById('rewardName').value.trim(); const cost=parseInt(document.getElementById('rewardCost').value); if(!name||!cost) return;
+    state.rewards.push({id:uid(), name, cost, timesRedeemed:0}); saveState(); renderAll();
+  });
+  document.querySelectorAll('[data-reward-redeem]').forEach(b=>b.addEventListener('click', ()=>{
+    const r = state.rewards.find(r=>r.id===b.dataset.rewardRedeem); if(state.points<r.cost) return;
+    state.points-=r.cost; r.timesRedeemed=(r.timesRedeemed||0)+1; saveState(); renderAll();
+  }));
+  document.querySelectorAll('[data-reward-del]').forEach(b=>b.addEventListener('click', ()=>{ state.rewards=state.rewards.filter(r=>r.id!==b.dataset.rewardDel); saveState(); renderAll(); }));
+
+  const goalAdd = document.getElementById('goalAdd');
+  if(goalAdd) goalAdd.addEventListener('click', ()=>{
+    const name=document.getElementById('goalName').value.trim(); const target=parseFloat(document.getElementById('goalTarget').value); if(!name||!target) return;
+    state.goals.push({id:uid(), name, target, current:parseFloat(document.getElementById('goalCurrent').value)||0}); saveState(); renderAll();
+  });
+  document.querySelectorAll('[data-goal-add]').forEach(b=>b.addEventListener('click', ()=>{
+    const input=document.getElementById('goalAddTo-'+b.dataset.goalAdd); const amt=parseFloat(input.value); if(!amt) return;
+    const g=state.goals.find(g=>g.id===b.dataset.goalAdd); g.current+=amt; saveState(); renderAll();
+  }));
+  document.querySelectorAll('[data-goal-del]').forEach(b=>b.addEventListener('click', ()=>{ state.goals=state.goals.filter(g=>g.id!==b.dataset.goalDel); saveState(); renderAll(); }));
+
+  const refWin = document.getElementById('refWin'), refDrain=document.getElementById('refDrain'), refCarry=document.getElementById('refCarry');
+  if(refWin) refWin.addEventListener('change', e=>{ ensureToday().reflection.win=e.target.value; saveState(); });
+  if(refDrain) refDrain.addEventListener('change', e=>{ ensureToday().reflection.drain=e.target.value; saveState(); });
+  if(refCarry) refCarry.addEventListener('change', e=>{ ensureToday().reflection.carry=e.target.value; saveState(); });
+
+  const exportJson = document.getElementById('exportJson');
+  if(exportJson) exportJson.addEventListener('click', ()=>{
+    const blob = new Blob([JSON.stringify(state,null,2)], {type:'application/json'});
+    const url = URL.createObjectURL(blob); const a=document.createElement('a'); a.href=url; a.download='adhd-planner-backup.json'; a.click(); URL.revokeObjectURL(url);
+  });
+  const resetData = document.getElementById('resetData');
+  if(resetData) resetData.addEventListener('click', ()=>{ if(confirm('This permanently deletes all data. Continue?')){ state=structuredClone(DEFAULT_STATE); saveState(); renderAll(); } });
+}
+
+renderAll();
+</script>
+<div id="pvDemo" style="position:fixed;right:14px;bottom:14px;z-index:2147483000;max-width:330px;background:#0F4D2E;color:#FFF6DD;border:2px solid #D4AD5A;border-radius:16px;padding:12px 38px 12px 16px;font:14px/1.45 Segoe UI,Arial,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.25)">
+<b style="color:#F6DE9A">Example build · sample data</b><br>Every custom planner is made around what you track. Nothing you type is saved here.<br><a href="https://www.etsy.com/listing/4573785185" target="_blank" rel="noopener" style="color:#F6DE9A;font-weight:700">Order yours on Etsy →</a>
+<button type="button" aria-label="Hide" onclick="this.parentNode.style.display='none'" style="position:absolute;right:8px;top:6px;background:none;border:0;color:#FFF6DD;font-size:20px;cursor:pointer">×</button></div>
+</body>
+</html>

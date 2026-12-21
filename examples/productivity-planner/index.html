@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex"><script>/* Live demo: nothing is saved. Every reload starts again from the sample numbers. */
+var __demoMem={};var __demoStore={getItem:function(k){return Object.prototype.hasOwnProperty.call(__demoMem,k)?__demoMem[k]:null},setItem:function(k,v){__demoMem[k]=String(v)},removeItem:function(k){delete __demoMem[k]},clear:function(){__demoMem={}},key:function(i){return Object.keys(__demoMem)[i]||null},get length(){return Object.keys(__demoMem).length}};</script><script>(function(){
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const day=n=>{const d=new Date();d.setDate(d.getDate()+n);return iso(d)};const T=day(0);let n=0;const id=()=>'s'+(n++);
+const seed=((T, day, id) => {
+  const habitDays = (p) => Object.fromEntries(p.map((v, i) => [day(i - 6), !!v]).filter(([, v]) => v));
+  return {
+    userName: 'Sarah',
+    tasks: [['Send client proposal', 'High', 1, 0], ['Team check-in call', 'Medium', 1, 0], ['Review budget sheet', 'High', 0, 0], ['Reply to emails', 'Low', 0, 0], ['Gym session', 'Medium', 1, 0], ['Plan next week', 'Medium', 0, 1], ['Dentist appointment', 'High', 0, 2]]
+      .map(([text, priority, done, d]) => ({ id: id(), text, date: day(d), priority, done: !!done })),
+    notes: [{ id: id(), text: 'Ideas for the Q1 launch', date: T }],
+    dailyLogs: {},
+    habits: [{ id: 'h1', name: 'Drink 8 glasses of water', target: 7, days: habitDays([1, 1, 1, 0, 1, 1, 1]) }, { id: 'h2', name: 'Workout - 30 min', target: 5, days: habitDays([1, 0, 1, 1, 0, 1, 0]) },
+      { id: 'h3', name: 'Read 10 pages', target: 5, days: habitDays([0, 1, 1, 1, 0, 1, 1]) }, { id: 'h4', name: 'Healthy eating', target: 7, days: habitDays([1, 1, 0, 1, 1, 1, 1]) }],
+    goals: [{ id: 'g1', name: 'Finish big project', progress: 75 }, { id: 'g2', name: 'Save money', progress: 55 }, { id: 'g3', name: 'Be more active', progress: 60 }],
+  };
+})(T,day,id);
+__demoStore.setItem("digitalPlannerTemplateData",JSON.stringify(seed));
+// #Label in the URL opens that section once the planner has drawn
+addEventListener('load',()=>setTimeout(()=>{const want=decodeURIComponent(location.hash.slice(1));if(!want)return;
+ const el=[...document.querySelectorAll('button,a,[data-view],[data-page],.nav-item')].filter(e=>e.offsetParent!==null||e.getClientRects().length)
+  .find(e=>e.innerText&&e.innerText.trim().split('\n').pop().trim()===want);const byAttr=document.querySelector('[data-page="'+want+'"],[data-go="'+want+'"],[data-view="'+want+'"]');const t=byAttr||el;if(t)t.click();},250));
+})();</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Productivity planner · Example Build · PlannovateStudio</title>
+<style>
+:root{
+  --cream:#F6F1E7;--surface:#FFFDF8;--surface2:#FBF8F2;--ink:#292B25;--muted:#756E62;
+  --border:#E5DDCB;--sage:#344536;--sage2:#60725A;--sageLight:#E7ECE3;
+  --gold:#C99B4A;--goldLight:#F2E5CF;--red:#B96550;--redLight:#F5E2DC;
+  --orange:#D59B43;--radius:16px;--shadow:0 8px 24px rgba(53,48,38,.06);
+}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:Inter,Arial,sans-serif;font-size:14px}
+button,input,select,textarea{font:inherit}button{cursor:pointer}
+.app{display:flex;min-height:100vh}.sidebar{width:230px;background:var(--sage);color:#fff;padding:24px 15px;position:sticky;top:0;height:100vh;overflow:auto;flex-shrink:0}
+.brand{padding:2px 12px 20px}.brand h1{font:italic 600 22px Georgia,serif;margin:0}.brand small{color:#C8D0C4;letter-spacing:.8px}
+nav{display:grid;gap:4px}.nav{border:0;background:transparent;color:#D9DED5;text-align:left;padding:11px 12px;border-radius:10px;display:flex;gap:11px;align-items:center}.nav:hover{background:#ffffff12;color:#fff}.nav.active{background:var(--gold);color:var(--ink);font-weight:700}
+main{flex:1;max-width:1260px;padding:28px 34px 60px}.head{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:20px;flex-wrap:wrap}.head h2{font:600 25px Georgia,serif;margin:0}.head p{margin:5px 0 0;color:var(--muted)}
+.grid{display:grid;gap:15px}.g4{grid-template-columns:repeat(4,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:1.35fr 1fr}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:19px;box-shadow:var(--shadow)}.card h3{font:600 16px Georgia,serif;margin:0 0 13px}.stat{min-height:112px}.label{font-size:12px;color:var(--muted)}.value{font:600 27px Georgia,serif;margin-top:9px}.sub{font-size:11px;color:var(--muted);margin-top:4px}
+.btn{border:0;border-radius:10px;background:var(--sage);color:#fff;font-weight:700;padding:10px 16px}.btn.gold{background:var(--gold);color:var(--ink)}.btn.secondary{background:var(--surface2);color:var(--ink);border:1px solid var(--border)}.btn.danger{background:var(--redLight);color:var(--red)}
+input,select,textarea{border:1px solid var(--border);background:#fffdf9;border-radius:10px;padding:10px 11px;color:var(--ink);outline:none}input:focus,select:focus,textarea:focus{border-color:var(--gold)}textarea{resize:vertical}
+.form{display:flex;gap:9px;flex-wrap:wrap}.form>*{flex:1;min-width:130px}.form .btn{flex:0 0 auto}
+.task{display:flex;align-items:center;gap:10px;padding:10px 4px;border-bottom:1px solid var(--border)}.task:last-child{border:0}.task input[type=checkbox]{width:17px;height:17px;accent-color:var(--sage)}.task .text{flex:1}.task.done .text{text-decoration:line-through;color:#AAA395}.tiny{font-size:11px;color:var(--muted)}.x{border:0;background:none;color:#AAA395}.x:hover{color:var(--red)}
+.tag{display:inline-block;border-radius:999px;padding:4px 9px;font-size:10px;font-weight:800}.high{background:var(--redLight);color:var(--red)}.medium{background:var(--goldLight);color:#8B681E}.low{background:var(--sageLight);color:var(--sage)}
+.ring{width:108px;height:108px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--gold) var(--pct),#E8E1D4 0);position:relative}.ring:after{content:"";position:absolute;width:78px;height:78px;border-radius:50%;background:var(--surface)}.ring span{position:relative;z-index:1;font:700 21px Georgia,serif}
+.progressRow{display:flex;gap:22px;align-items:center}.miniBar{height:8px;background:#ECE6DA;border-radius:99px;overflow:hidden}.miniBar i{display:block;height:100%;background:var(--sage2);border-radius:99px}
+.chart{height:160px;display:flex;align-items:end;gap:14px;padding:15px 8px 4px;border-bottom:1px solid var(--border)}.bar{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:end}.bar i{width:100%;max-width:36px;background:linear-gradient(to top,var(--sage2),#9DAA8D);border-radius:8px 8px 2px 2px}.bar span{font-size:10px;color:var(--muted)}
+.quick{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.quick button{background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:12px;text-align:left}.quick b{display:block;margin-bottom:3px}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:9px}.day{background:var(--surface);border:1px solid var(--border);border-radius:13px;padding:12px;min-height:185px}.day.today{border:2px solid var(--gold)}.day h4{margin:0;font-size:13px}.day .date{color:var(--muted);font-size:11px;margin:4px 0 10px}.wtask{font-size:11.5px;padding:6px 0;border-bottom:1px solid var(--border);display:flex;gap:5px}.wtask:last-child{border:0}
+.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}.dow{text-align:center;font-size:10px;font-weight:800;color:var(--muted);padding:5px}.cell{min-height:82px;border:1px solid var(--border);border-radius:10px;padding:7px;background:var(--surface);cursor:pointer}.cell:hover{border-color:var(--gold)}.cell.today{background:var(--goldLight);border-color:var(--gold)}.cell .num{font-weight:800}.dots{display:flex;gap:3px;flex-wrap:wrap;margin-top:7px}.dot{width:6px;height:6px;border-radius:50%;background:var(--sage2)}
+.habitGrid{overflow:auto}.habitTable{width:100%;border-collapse:collapse;min-width:680px}.habitTable th,.habitTable td{padding:9px 6px;border-bottom:1px solid var(--border);text-align:center}.habitTable th:first-child,.habitTable td:first-child{text-align:left}.habitCheck{width:18px;height:18px;accent-color:var(--sage)}
+.goal{padding:13px 0;border-bottom:1px solid var(--border)}.goal:last-child{border:0}.goalTop{display:flex;justify-content:space-between;gap:8px;margin-bottom:7px}.goalTop strong{font-size:13px}
+.note{padding:13px;border:1px solid var(--border);border-radius:12px;margin-bottom:10px;background:var(--surface2)}.note small{color:var(--muted)}
+.table{width:100%;border-collapse:collapse}.table th,.table td{text-align:left;padding:10px;border-bottom:1px solid var(--border);font-size:12px}.table th{color:var(--muted);text-transform:uppercase;font-size:10px}
+.muted{color:var(--muted)}.empty{padding:25px;text-align:center;color:#A9A193}
+@media(max-width:1050px){.g4{grid-template-columns:repeat(2,1fr)}.g2{grid-template-columns:1fr}.week{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:760px){.app{display:block}.sidebar{width:100%;height:auto;position:sticky;z-index:20;padding:10px}.brand{padding:4px 8px 10px}.brand h1{font-size:18px}nav{display:flex;overflow:auto}.nav{white-space:nowrap;padding:8px 10px;font-size:11px;flex-direction:column;gap:3px}.nav svg{width:17px}main{padding:18px 14px 45px}.g4,.g3{grid-template-columns:1fr}.quick{grid-template-columns:1fr}.week{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+  <div class="brand"><h1>My Planner</h1><small>DAILY · WEEKLY · MONTHLY</small></div>
+  <nav id="nav"></nav>
+</aside>
+<main id="root"></main>
+</div>
+<script>
+const KEY='digitalPlannerTemplateData';
+const NAV=[
+ ['dashboard','⌂','Dashboard'],['daily','◷','Daily Planner'],['weekly','▦','Weekly Planner'],
+ ['monthly','▤','Monthly Planner'],['habits','✓','Habits'],['goals','◎','Goals'],['tasks','☑','Task Tracker'],['notes','▤','Journal'],['settings','⚙','Settings']
+];
+const DEFAULT={userName:'',tasks:[],notes:[],dailyLogs:{},habits:[
+ {id:'h1',name:'Drink 8 glasses of water',target:7,days:{}},
+ {id:'h2',name:'Workout - 30 min',target:5,days:{}},
+ {id:'h3',name:'Read 10 pages',target:5,days:{}},
+ {id:'h4',name:'Healthy eating',target:7,days:{}}
+],goals:[
+ {id:'g1',name:'Finish big project',progress:75},
+ {id:'g2',name:'Save money',progress:55},
+ {id:'g3',name:'Be more active',progress:60}
+]};
+let state=load(); let view='dashboard'; let daily=today(); let week=monday(today()); let month=today().slice(0,7);
+
+function load(){try{let x=JSON.parse(__demoStore.getItem(KEY));return {...structuredClone(DEFAULT),...x};}catch{return structuredClone(DEFAULT)}}
+function save(){__demoStore.setItem(KEY,JSON.stringify(state))}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2)}
+function today(){return iso(new Date())}
+function iso(d){return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
+function addDays(s,n){let d=new Date(s+'T00:00:00');d.setDate(d.getDate()+n);return iso(d)}
+function monday(s){let d=new Date(s+'T00:00:00'),x=d.getDay();d.setDate(d.getDate()+((x===0?-6:1)-x));return iso(d)}
+function fmt(s,opts={weekday:'long',month:'long',day:'numeric'}){return new Date(s+'T00:00:00').toLocaleDateString(undefined,opts)}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function tasks(d){return state.tasks.filter(x=>x.date===d)}
+function weekTasks(){let ds=Array.from({length:7},(_,i)=>addDays(week,i));return state.tasks.filter(t=>ds.includes(t.date))}
+function pct(n,d){return d?Math.round(n/d*100):0}
+function priority(t){return `<span class="tag ${(t.priority||'Medium').toLowerCase()}">${esc(t.priority||'Medium')}</span>`}
+function renderNav(){nav.innerHTML=NAV.map(([id,ic,label])=>`<button class="nav ${view===id?'active':''}" data-v="${id}"><span>${ic}</span>${label}</button>`).join('');document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{view=b.dataset.v;render()})}
+function head(title,sub,extra=''){return `<div class="head"><div><h2>${title}</h2><p>${sub}</p></div>${extra}</div>`}
+
+function greeting(){
+ let h=new Date().getHours();
+ if(h>=5 && h<12) return 'Good Morning';
+ if(h>=12 && h<17) return 'Good Afternoon';
+ if(h>=17 && h<21) return 'Good Evening';
+ return 'Good Night';
+}
+function dashboard(){
+ let td=tasks(today()), wd=weekTasks(), done=td.filter(t=>t.done).length, wdone=wd.filter(t=>t.done).length;
+ let open=state.tasks.filter(t=>!t.done).length, overdue=state.tasks.filter(t=>!t.done&&t.date<today()).length;
+ let upcoming=state.tasks.filter(t=>!t.done&&t.date>=today()).sort((a,b)=>a.date.localeCompare(b.date)).slice(0,5);
+ let weekDays=Array.from({length:7},(_,i)=>addDays(monday(today()),i));
+ let vals=weekDays.map(d=>{let a=tasks(d);return pct(a.filter(t=>t.done).length,a.length)});
+ let dailyPct=pct(done,td.length);
+ let habitDone=state.habits.reduce((n,h)=>n+Object.values(h.days).filter(Boolean).length,0);
+ return head(`${greeting()}, ${esc(state.userName||'Planner')} ☀️`,'Small steps make big progress.')+
+ `<div class="grid g4" style="margin-bottom:15px">
+  <div class="card stat"><div class="label">Daily Progress</div><div class="progressRow"><div class="ring" style="--pct:${dailyPct}%"><span>${dailyPct}%</span></div><div><div class="value">${done}</div><div class="sub">Tasks completed</div></div></div></div>
+  <div class="card stat"><div class="label">Tasks Completed</div><div class="value">${wdone}</div><div class="sub">this week</div></div>
+  <div class="card stat"><div class="label">Day Streak</div><div class="value">${streak()}</div><div class="sub">days active</div></div>
+  <div class="card stat"><div class="label">Habits Done</div><div class="value">${habitDone}</div><div class="sub">check-ins recorded</div></div>
+ </div>
+ <div class="grid g2">
+  <div class="card"><h3>Today's Tasks <button class="btn gold" style="float:right;padding:7px 11px" data-action="quick-task">+ Add Task</button></h3>
+   ${td.length?td.map(taskHTML).join(''):'<div class="empty">No tasks yet. Add your first priority.</div>'}
+  </div>
+  <div class="card"><h3>Weekly Overview</h3>${chart(vals)}</div>
+ </div>
+ <div class="grid g3" style="margin-top:15px">
+  <div class="card"><h3>Top Habits</h3>${state.habits.slice(0,3).map(habitSummary).join('')}</div>
+  <div class="card"><h3>Goals Progress</h3>${state.goals.map(g=>goalHTML(g)).join('')}</div>
+  <div class="card"><h3>Focus Snapshot</h3><div class="quick">
+    <button data-action="goto-daily"><b>Daily Plan</b><span class="tiny">Plan today</span></button>
+    <button data-action="goto-weekly"><b>Weekly View</b><span class="tiny">See your week</span></button>
+    <button data-action="goto-monthly"><b>Monthly Goals</b><span class="tiny">Big picture</span></button>
+  </div><p class="tiny" style="margin-top:13px">Open tasks: ${open} · Overdue: ${overdue}</p></div>
+ </div>`;
+}
+function taskHTML(t){return `<div class="task ${t.done?'done':''}"><input type="checkbox" data-toggle="${t.id}" ${t.done?'checked':''}><span class="text">${esc(t.text)}</span>${priority(t)}<span class="tiny">${t.date||''}</span><button class="x" data-del="${t.id}">×</button></div>`}
+function chart(vals){return `<div class="chart">${vals.map((v,i)=>`<div class="bar"><i style="height:${Math.max(v,4)}%"></i><span>${['M','T','W','T','F','S','S'][i]}</span></div>`).join('')}</div>`}
+function streak(){let s=0,d=today();for(let i=0;i<365;i++){let active=tasks(d).some(t=>t.done)||state.habits.some(h=>h.days[d]);if(!active)break;s++;d=addDays(d,-1)}return s}
+function habitSummary(h){let n=Object.values(h.days).filter(Boolean).length;return `<div class="goal"><div class="goalTop"><strong>${esc(h.name)}</strong><span class="tiny">${n} check-ins</span></div><div class="miniBar"><i style="width:${Math.min(100,n/Math.max(h.target,1)*100)}%"></i></div></div>`}
+function goalHTML(g){return `<div class="goal"><div class="goalTop"><strong>${esc(g.name)}</strong><span>${g.progress}%</span></div><div class="miniBar"><i style="width:${g.progress}%"></i></div></div>`}
+
+function dailyView(){
+ let a=state.dailyLogs[daily]||{timeBlocks:{}}, ts=tasks(daily);
+ return head('Daily Planner',fmt(daily),`<input type="date" id="dailyDate" value="${daily}">`)+
+ `<div class="grid g2"><div class="card"><h3>Schedule</h3>${['7 AM','8 AM','9 AM','10 AM','11 AM','12 PM','1 PM','2 PM','3 PM','4 PM','5 PM','6 PM','7 PM','8 PM'].map(h=>`<div class="task"><span class="tiny" style="width:52px">${h}</span><input style="flex:1;background:transparent" data-hour="${h}" value="${esc(a.timeBlocks?.[h]||'')}" placeholder="What's planned…"></div>`).join('')}</div>
+ <div><div class="card" style="margin-bottom:15px"><h3>Today's Focus</h3><div class="form"><input id="taskText" placeholder="Add a task…"><select id="taskPri"><option>High</option><option selected>Medium</option><option>Low</option></select><button class="btn" data-action="add-daily">Add Task</button></div></div>
+ <div class="card"><h3>Tasks</h3>${ts.length?ts.map(taskHTML).join(''):'<div class="empty">Your task list is clear.</div>'}</div></div></div>`;
+}
+function weeklyView(){
+ let ds=Array.from({length:7},(_,i)=>addDays(week,i));
+ return head('Weekly Planner','Break down your week',`<input type="date" id="weekDate" value="${week}">`)+
+ `<div class="week">${ds.map((d,i)=>`<div class="day ${d===today()?'today':''}"><h4>${fmt(d,{weekday:'short'})}</h4><div class="date">${d}</div>${tasks(d).length?tasks(d).map(taskHTML).join(''):'<span class="tiny">No tasks</span>'}</div>`).join('')}</div>
+ <div class="grid g2" style="margin-top:15px"><div class="card"><h3>Weekly Goals</h3>${state.goals.map(goalHTML).join('')}</div><div class="card"><h3>Weekly Overview</h3>${chart(ds.map(d=>pct(tasks(d).filter(t=>t.done).length,tasks(d).length)))}</div></div>`;
+}
+function monthlyView(){
+ let [y,m]=month.split('-').map(Number), first=new Date(y,m-1,1), offset=(first.getDay()+6)%7, days=new Date(y,m,0).getDate();
+ let cells=['M','T','W','T','F','S','S'].map(x=>`<div class="dow">${x}</div>`).join('');
+ for(let i=0;i<offset;i++)cells+='<div></div>';
+ for(let d=1;d<=days;d++){let s=`${month}-${String(d).padStart(2,'0')}`,ts=tasks(s);cells+=`<div class="cell ${s===today()?'today':''}" data-jump="${s}"><div class="num">${d}</div>${ts.length?`<div class="dots">${'●'.repeat(Math.min(3,ts.length))}</div>`:''}<div class="tiny">${ts.filter(t=>t.done).length?ts.filter(t=>t.done).length+' done':''}</div></div>`}
+ return head('Monthly Planner',new Date(y,m-1,1).toLocaleDateString(undefined,{month:'long',year:'numeric'}),`<input type="month" id="monthDate" value="${month}">`)+
+ `<div class="card"><div class="calendar">${cells}</div></div><div class="grid g2" style="margin-top:15px"><div class="card"><h3>Monthly Goals</h3>${state.goals.map(goalHTML).join('')}</div><div class="card"><h3>Month at a Glance</h3><div class="value">${state.tasks.filter(t=>t.date?.startsWith(month)&&t.done).length}</div><div class="muted">tasks completed this month</div></div></div>`;
+}
+function habitsView(){
+ let ds=Array.from({length:7},(_,i)=>addDays(monday(today()),i));
+ return head('Habit Tracker','Build better habits with simple daily check-ins')+
+ `<div class="card"><div class="habitGrid"><table class="habitTable"><thead><tr><th>Habit</th>${ds.map(d=>`<th>${fmt(d,{weekday:'short'}).slice(0,3)}<br><span class="tiny">${d.slice(8)}</span></th>`).join('')}<th>Progress</th></tr></thead><tbody>
+ ${state.habits.map(h=>`<tr><td><strong>${esc(h.name)}</strong><br><span class="tiny">Target ${h.target}/week</span></td>${ds.map(d=>`<td><input class="habitCheck" type="checkbox" data-habit="${h.id}" data-day="${d}" ${h.days[d]?'checked':''}></td>`).join('')}<td>${Object.values(h.days).filter(Boolean).length}</td></tr>`).join('')}</tbody></table></div></div>
+ <div class="card" style="margin-top:15px"><h3>Add Habit</h3><div class="form"><input id="habitName" placeholder="e.g. Meditation"><input id="habitTarget" type="number" min="1" max="7" value="5"><button class="btn" data-action="add-habit">Add Habit</button></div></div>`;
+}
+function goalsView(){return head('Goals','Turn bigger goals into visible progress')+
+ `<div class="card"><h3>Your Goals</h3>${state.goals.map(g=>`<div class="goal"><div class="goalTop"><input style="flex:1" data-goal-name="${g.id}" value="${esc(g.name)}"><strong>${g.progress}%</strong></div><input type="range" min="0" max="100" value="${g.progress}" data-goal="${g.id}" style="width:100%;accent-color:var(--gold)"><div class="miniBar" style="margin-top:8px"><i style="width:${g.progress}%"></i></div></div>`).join('')}</div>
+ <div class="card" style="margin-top:15px"><h3>Add Goal</h3><div class="form"><input id="goalName" placeholder="e.g. Launch my project"><button class="btn" data-action="add-goal">Add Goal</button></div></div>`}
+function tasksView(){let s=[...state.tasks].sort((a,b)=>(a.date||'').localeCompare(b.date||''));return head('Task Tracker','Every task, across every day')+
+ `<div class="card" style="margin-bottom:15px"><h3>Add Task</h3><div class="form"><input id="globalTask" placeholder="Task"><input id="globalDate" type="date" value="${today()}"><select id="globalPri"><option>High</option><option selected>Medium</option><option>Low</option></select><button class="btn" data-action="add-global">Add Task</button></div></div>
+ <div class="card">${s.length?`<table class="table"><thead><tr><th>Task</th><th>Date</th><th>Priority</th><th>Status</th><th></th></tr></thead><tbody>${s.map(t=>`<tr><td>${esc(t.text)}</td><td>${t.date}</td><td>${priority(t)}</td><td><input type="checkbox" data-toggle="${t.id}" ${t.done?'checked':''}> ${t.done?'Done':'Open'}</td><td><button class="x" data-del="${t.id}">×</button></td></tr>`).join('')}</tbody></table>`:'<div class="empty">No tasks yet.</div>'}</div>`}
+function notesView(){return head('Journal','Capture notes, reflections and ideas')+
+ `<div class="card" style="margin-bottom:15px"><textarea id="noteText" rows="3" placeholder="Write a note, reflection or idea…"></textarea><button class="btn" style="margin-top:9px" data-action="add-note">Save Note</button></div>${[...state.notes].sort((a,b)=>b.date.localeCompare(a.date)).map(n=>`<div class="note"><div>${esc(n.text)}</div><small>${n.date}</small> <button class="x" style="float:right" data-note-del="${n.id}">×</button></div>`).join('')||'<div class="card empty">Your journal is ready.</div>'}`}
+function settingsView(){return head('Settings','Personalize your planner')+
+ `<div class="grid g2">
+   <div class="card"><h3>Personal Greeting</h3>
+     <p class="muted">Enter your name once and your planner will greet you automatically based on the time of day.</p>
+     <div class="form"><input id="userName" value="${esc(state.userName||'')}" placeholder="Enter your name"><button class="btn" data-action="save-name">Save Name</button></div>
+     <p class="tiny" style="margin-top:10px">Example: ${greeting()}, ${esc(state.userName||'Your Name')}.</p>
+   </div>
+   <div class="card"><h3>Backup</h3><p class="muted">Download your tasks, habits, goals, notes and schedules.</p><button class="btn secondary" data-action="export">Export JSON Backup</button></div>
+   <div class="card"><h3>Reset Planner</h3><p class="muted">Clear all data stored in this browser.</p><button class="btn danger" data-action="reset">Clear All Data</button></div>
+ </div>`}
+
+function render(){renderNav();let f={dashboard:dashboard,daily:dailyView,weekly:weeklyView,monthly:monthlyView,habits:habitsView,goals:goalsView,tasks:tasksView,notes:notesView,settings:settingsView};root.innerHTML=f[view]();bind()}
+function bind(){
+ document.querySelectorAll('[data-toggle]').forEach(x=>x.onchange=()=>{let t=state.tasks.find(t=>t.id===x.dataset.toggle);if(t){t.done=x.checked;save();render()}})
+ document.querySelectorAll('[data-del]').forEach(x=>x.onclick=()=>{state.tasks=state.tasks.filter(t=>t.id!==x.dataset.del);save();render()})
+ document.querySelectorAll('[data-note-del]').forEach(x=>x.onclick=()=>{state.notes=state.notes.filter(n=>n.id!==x.dataset.noteDel);save();render()})
+ document.querySelectorAll('[data-jump]').forEach(x=>x.onclick=()=>{daily=x.dataset.jump;view='daily';render()})
+ document.querySelectorAll('[data-hour]').forEach(x=>x.onchange=()=>{state.dailyLogs[daily] ||= {timeBlocks:{}};state.dailyLogs[daily].timeBlocks ||= {};state.dailyLogs[daily].timeBlocks[x.dataset.hour]=x.value;save()})
+ let dd=document.getElementById('dailyDate');if(dd)dd.onchange=()=>{daily=dd.value;render()}
+ let wd=document.getElementById('weekDate');if(wd)wd.onchange=()=>{week=monday(wd.value);render()}
+ let md=document.getElementById('monthDate');if(md)md.onchange=()=>{month=md.value;render()}
+ document.querySelectorAll('[data-action]').forEach(x=>x.onclick=()=>action(x.dataset.action))
+ document.querySelectorAll('[data-habit]').forEach(x=>x.onchange=()=>{let h=state.habits.find(h=>h.id===x.dataset.habit);if(h){h.days[x.dataset.day]=x.checked;save();render()}})
+ document.querySelectorAll('[data-goal]').forEach(x=>x.oninput=()=>{let g=state.goals.find(g=>g.id===x.dataset.goal);g.progress=+x.value;save();render()})
+ document.querySelectorAll('[data-goal-name]').forEach(x=>x.onchange=()=>{let g=state.goals.find(g=>g.id===x.dataset.goalName);g.name=x.value;save()})
+}
+function addTask(text,date,pri='Medium'){if(!text.trim())return;state.tasks.push({id:uid(),text:text.trim(),date,priority:pri,done:false});save();render()}
+function action(a){
+ if(a==='quick-task'||a==='goto-daily'){view='daily';render();setTimeout(()=>document.getElementById('taskText')?.focus(),50)}
+ if(a==='goto-weekly'){view='weekly';render()} if(a==='goto-monthly'){view='monthly';render()}
+ if(a==='add-daily'){addTask(document.getElementById('taskText').value,daily,document.getElementById('taskPri').value)}
+ if(a==='add-global'){addTask(document.getElementById('globalTask').value,document.getElementById('globalDate').value,document.getElementById('globalPri').value)}
+ if(a==='add-habit'){let n=document.getElementById('habitName').value.trim();if(n){state.habits.push({id:uid(),name:n,target:+document.getElementById('habitTarget').value||5,days:{}});save();render()}}
+ if(a==='add-goal'){let n=document.getElementById('goalName').value.trim();if(n){state.goals.push({id:uid(),name:n,progress:0});save();render()}}
+ if(a==='add-note'){let n=document.getElementById('noteText').value.trim();if(n){state.notes.push({id:uid(),text:n,date:today()});save();render()}}
+ if(a==='save-name'){state.userName=document.getElementById('userName').value.trim();save();render()}
+ if(a==='export'){let b=new Blob([JSON.stringify(state,null,2)],{type:'application/json'}),u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download='digital-planner-backup.json';a.click();URL.revokeObjectURL(u)}
+ if(a==='reset'&&confirm('Clear all planner data from this browser?')){state=structuredClone(DEFAULT);save();render()}
+}
+render();
+</script>
+<div id="pvDemo" style="position:fixed;right:14px;bottom:14px;z-index:2147483000;max-width:330px;background:#0F4D2E;color:#FFF6DD;border:2px solid #D4AD5A;border-radius:16px;padding:12px 38px 12px 16px;font:14px/1.45 Segoe UI,Arial,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.25)">
+<b style="color:#F6DE9A">Example build · sample data</b><br>Every custom planner is made around what you track. Nothing you type is saved here.<br><a href="https://www.etsy.com/listing/4573785185" target="_blank" rel="noopener" style="color:#F6DE9A;font-weight:700">Order yours on Etsy →</a>
+<button type="button" aria-label="Hide" onclick="this.parentNode.style.display='none'" style="position:absolute;right:8px;top:6px;background:none;border:0;color:#FFF6DD;font-size:20px;cursor:pointer">×</button></div>
+</body>
+</html>

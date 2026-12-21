@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex"><script>/* Live demo: nothing is saved. Every reload starts again from the sample numbers. */
+var __demoMem={};var __demoStore={getItem:function(k){return Object.prototype.hasOwnProperty.call(__demoMem,k)?__demoMem[k]:null},setItem:function(k,v){__demoMem[k]=String(v)},removeItem:function(k){delete __demoMem[k]},clear:function(){__demoMem={}},key:function(i){return Object.keys(__demoMem)[i]||null},get length(){return Object.keys(__demoMem).length}};</script><script>(function(){
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const day=n=>{const d=new Date();d.setDate(d.getDate()+n);return iso(d)};const T=day(0);let n=0;const id=()=>'s'+(n++);
+const seed=((T, day, id) => {
+  const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+  const dow = (new Date().getDay() + 6) % 7; const wk = (i) => day(i - dow);
+  return { setup: true, mom: 'Sarah', family: 'The Millers', cur: '$', income: 4200,
+    tasks: [['School pickup at 3:15', 0, 1], ['Book dentist for Emma', 0, 0], ['Pay the water bill', 0, 1], ['Order birthday gift for Liam', 0, 0], ['Meal prep for the week', 1, 0], ['Call Grandma', 2, 0], ['Library books due', 3, 0], ['Family movie night', 4, 0]]
+      .map(([text, d, done]) => ({ id: id(), text, date: day(d), done: !!done })),
+    events: [['Soccer practice', 0, '16:30', 'Liam'], ['Piano lesson', 1, '15:45', 'Emma'], ['Parent-teacher meeting', 2, '18:00', 'Mom & Dad'], ['Swim class', 3, '17:00', 'Emma'], ['Birthday party', 5, '13:00', 'Liam'], ['Farmers market', 5, '09:30', 'Everyone'], ['Sunday brunch at Grandma\'s', 6, '11:00', 'Everyone']]
+      .map(([title, d, time, who]) => ({ id: id(), title, date: wk(d), time, who })),
+    meals: Object.fromEntries(DAYS.map((d, i) => [d, [{ Breakfast: 'Oatmeal and berries', Lunch: 'Turkey wraps', Dinner: 'Chicken tacos' }, { Breakfast: 'Yogurt parfaits', Lunch: 'Pasta salad', Dinner: 'Salmon and rice' }, { Breakfast: 'Pancakes', Lunch: 'Leftovers', Dinner: 'Veggie stir fry' }, { Breakfast: 'Smoothies', Lunch: 'Grilled cheese', Dinner: 'Spaghetti night' }][i % 4]])),
+    grocery: [['Milk', 'Dairy', 0], ['Bananas', 'Produce', 1], ['Chicken breasts', 'Meat', 0], ['Tortillas', 'Pantry', 0], ['Granola bars', 'Snacks', 0], ['Dish soap', 'Household', 1], ['Spinach', 'Produce', 0]]
+      .map(([item, cat, done]) => ({ id: id(), item, cat, done: !!done })),
+    kids: [{ id: id(), name: 'Emma', age: 9, school: 'Lincoln Elementary, Grade 4', act: 'Piano (Tue), Swim (Thu)', notes: 'Field trip form due Friday' }, { id: id(), name: 'Liam', age: 6, school: 'Lincoln Elementary, Grade 1', act: 'Soccer (Mon)', notes: 'Loves dinosaurs; birthday next month' }],
+    chores: [['Unload dishwasher', 'Emma', 'Daily', 1], ['Feed the dog', 'Liam', 'Daily', 1], ['Tidy living room', 'Everyone', 'Daily', 0], ['Laundry', 'Mom', 'Weekly', 1], ['Take out recycling', 'Dad', 'Weekly', 0], ['Vacuum', 'Dad', 'Weekly', 0], ['Change bed sheets', 'Mom', 'Weekly', 0], ['Clean the fridge', 'Mom', 'Monthly', 0], ['Wash the car', 'Dad', 'Monthly', 0]]
+      .map(([text, who, freq, done]) => ({ id: id(), text, who, freq, done: !!done })),
+    spend: [['Weekly groceries', 186, 'Groceries'], ['Soccer fees', 60, 'Kids'], ['Electric bill', 112, 'Bills'], ['School supplies', 34, 'Kids'], ['New towels', 48, 'Home'], ['Zoo trip', 72, 'Fun'], ['Groceries top-up', 54, 'Groceries']]
+      .map(([item, amount, cat]) => ({ id: id(), item, amount, cat })),
+    goals: [{ id: id(), text: 'Walk 3 times a week', prog: 60 }, { id: id(), text: 'Read 1 book a month', prog: 40 }, { id: id(), text: 'Save for a family trip', prog: 35 }],
+    selfcare: { [T]: { 'Drink water': true, 'Quiet time': true } },
+    notes: 'Gift ideas: Liam - dinosaur puzzle, Emma - art set.\nAsk the school about the winter concert date.',
+    lists: [{ id: id(), text: 'Birthday party: balloons', done: true }, { id: id(), text: 'Birthday party: cake order', done: false }, { id: id(), text: 'Winter coats for kids', done: false }] };
+})(T,day,id);
+__demoStore.setItem("familyPlannerExample",JSON.stringify(seed));
+// #Label in the URL opens that section once the planner has drawn
+addEventListener('load',()=>setTimeout(()=>{const want=decodeURIComponent(location.hash.slice(1));if(!want)return;
+ const el=[...document.querySelectorAll('button,a,[data-view],[data-page],.nav-item')].filter(e=>e.offsetParent!==null||e.getClientRects().length)
+  .find(e=>e.innerText&&e.innerText.trim().split('\n').pop().trim()===want);const byAttr=document.querySelector('[data-page="'+want+'"],[data-go="'+want+'"],[data-view="'+want+'"]');const t=byAttr||el;if(t)t.click();},250));
+})();</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Family planner · Example Build · PlannovateStudio</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FBF6F3;--surface:#FFFFFF;--surface2:#F6EEEA;--border:#EADDD6;--ink:#3A2E2E;--soft:#7A6A68;--faint:#B3A3A0;
+ --rose:#B5656B;--rose-dark:#8E4A50;--blush:#F4E1DF;--sage:#7E9C84;--sage-soft:#E6EFE7;--gold:#B08D3C;--radius:14px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,sans-serif;font-size:14.5px}
+h1,h2,h3{font-family:'Playfair Display',serif;margin:0}
+button{font-family:inherit;cursor:pointer}
+input,select,textarea{font-family:inherit;font-size:14px;color:var(--ink);background:#fff;border:1px solid var(--border);border-radius:9px;padding:9px 12px}
+textarea{width:100%;min-height:110px;resize:vertical}
+.app{display:flex;min-height:100vh}
+.side{width:236px;flex-shrink:0;background:linear-gradient(180deg,var(--rose) 0%,var(--rose-dark) 100%);padding:24px 14px;display:flex;flex-direction:column;gap:18px;position:sticky;top:0;height:100vh;overflow-y:auto}
+.brand{padding:0 8px;color:#fff}.brand h1{font-size:20px}.brand span{display:block;font-size:10.5px;letter-spacing:1.4px;color:#F9DCD8;margin-top:3px;font-weight:600}
+nav{display:flex;flex-direction:column;gap:2px}
+.nav{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;border:0;background:none;color:#FBE7E4;text-align:left;width:100%;font-size:13.5px;font-weight:500}
+.nav:hover{background:rgba(255,255,255,.1);color:#fff}.nav.active{background:#FBF6F3;color:var(--rose-dark);font-weight:700}
+main{flex:1;padding:30px 38px 60px;max-width:1220px;margin:0 auto;width:100%}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+.head h2{font-size:27px;color:var(--rose-dark)}.head p{margin:4px 0 0;color:var(--soft);font-size:13.5px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px}
+.card h3{font-size:15px;margin-bottom:12px;color:var(--rose-dark)}
+.grid{display:grid;gap:16px}.g4{grid-template-columns:repeat(4,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:1fr 1fr}
+@media(max-width:1050px){.g4{grid-template-columns:repeat(2,1fr)}.g3,.g2{grid-template-columns:1fr}}
+.hero{background:linear-gradient(120deg,var(--blush),#FFF 70%);border:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;padding:24px 28px}
+.hero h2{font-size:28px;color:var(--rose-dark)}.hero p{color:var(--soft);margin:6px 0 0}
+.hero .big{font:700 46px 'Playfair Display',serif;color:var(--rose)}
+.stat .l{font-size:12px;color:var(--soft);margin-bottom:6px}.stat .v{font:700 28px 'Playfair Display',serif}.stat .s{font-size:12px;color:var(--faint);margin-top:4px}
+.btn{border:0;background:var(--rose);color:#fff;font-weight:700;height:38px;padding:0 16px;border-radius:10px;font-size:13.5px}
+.btn.ghost{background:#fff;color:var(--rose-dark);border:1px solid var(--border)}.btn.danger{background:#F8E4E2;color:#A23B3B}
+.row{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin-bottom:14px}.row input,.row select{flex:1;min-width:110px}.row .sm{max-width:110px;flex:0 0 auto}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.6px;color:var(--faint);padding:8px 10px;border-bottom:1px solid var(--border)}
+td{padding:9px 10px;border-bottom:1px solid var(--border)}tr:last-child td{border-bottom:0}
+.del{border:0;background:none;color:var(--faint);font-size:15px}.del:hover{color:#A23B3B}
+.item{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--border)}.item:last-child{border-bottom:0}
+.item .t{flex:1}.item.done .t{text-decoration:line-through;color:var(--faint)}
+input[type=checkbox]{width:18px;height:18px;accent-color:var(--rose)}
+.tag{display:inline-block;padding:3px 10px;border-radius:999px;font-size:11.5px;font-weight:700;background:var(--sage-soft);color:#4E6B55}
+.tag.r{background:var(--blush);color:var(--rose-dark)}
+.empty{text-align:center;color:var(--faint);padding:20px 0}
+.bar{height:9px;background:var(--surface2);border-radius:6px;overflow:hidden;margin:8px 0 4px}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--sage),var(--rose))}
+.kid{display:flex;align-items:center;gap:12px}.av{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:700 18px 'Playfair Display',serif;color:#fff}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}.day{background:var(--surface2);border-radius:10px;padding:10px;min-height:120px}.day b{font-size:12px;color:var(--rose-dark)}
+.day div{font-size:12px;margin-top:6px;background:#fff;border-radius:7px;padding:5px 7px;border-left:3px solid var(--sage)}
+.setup{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:30px}
+.setup .card{max-width:520px;width:100%;border-top:6px solid var(--rose);padding:36px}.setup label{display:block;font-size:12.5px;font-weight:600;color:var(--soft);margin:14px 0 6px}.setup input{width:100%}
+@media(max-width:760px){.app{flex-direction:column}.side{width:100%;height:auto;flex-direction:row;align-items:center;padding:10px 12px;overflow-x:auto;position:sticky;top:0;z-index:10}
+ .brand span{display:none}.brand h1{font-size:15px;white-space:nowrap}nav{flex-direction:row}.nav{white-space:nowrap;font-size:11px;padding:7px 10px}
+ main{padding:18px 14px 50px}.card{padding:15px;overflow-x:auto}.row input,.row select{min-width:100%}table{min-width:480px}.week{grid-template-columns:repeat(2,1fr)}.hero{flex-direction:column;align-items:flex-start}}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+const KEY = 'familyPlannerExample';
+const NAV = [['dashboard', '⌂', 'Mom Dashboard'], ['daily', '◷', 'Daily & Weekly'], ['schedule', '▦', 'Family Schedule'], ['meals', '◫', 'Meals & Grocery'], ['kids', '☺', 'Kids & Family'], ['home', '⌂', 'Home & Chores'], ['budget', '$', 'Family Budget'], ['self', '♡', 'Goals & Self-Care'], ['notes', '▤', 'Notes & Lists'], ['settings', '⚙', 'Settings']];
+const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+const DEFAULT = { setup: false, mom: '', family: '', cur: '$', income: 0, tasks: [], events: [], meals: {}, grocery: [], kids: [], chores: [], spend: [], goals: [], selfcare: {}, notes: '', lists: [] };
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+const iso = (d) => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+const today = () => iso(new Date());
+const money = (n) => S.cur + Number(n || 0).toLocaleString(undefined, { maximumFractionDigits: 2 });
+let S; try { S = Object.assign(JSON.parse(JSON.stringify(DEFAULT)), JSON.parse(__demoStore.getItem(KEY) || 'null') || {}); } catch (e) { S = JSON.parse(JSON.stringify(DEFAULT)); }
+let view = 'dashboard';
+const save = () => { try { __demoStore.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+const greet = () => { const h = new Date().getHours(); return h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening'; };
+const spent = () => S.spend.reduce((a, x) => a + (+x.amount || 0), 0);
+
+const V = {
+  setup: () => `<div class="setup"><div class="card"><div style="font-size:32px">♡</div><h2 style="font-size:30px;color:var(--rose-dark)">Your Family Planner</h2><p style="color:var(--soft)">Set up in 30 seconds. Everything saves on this device.</p>
+    <label>Your name</label><input id="sMom" placeholder="e.g. Sarah"><label>Family name</label><input id="sFam" placeholder="e.g. The Millers"><label>Monthly household budget</label><input id="sInc" type="number" placeholder="e.g. 4000">
+    <button class="btn" id="go" style="width:100%;height:46px;margin-top:20px">Create my planner</button></div></div>`,
+  dashboard: () => {
+    const t = S.tasks.filter((x) => x.date === today()); const done = t.filter((x) => x.done).length;
+    const up = [...S.events].filter((e) => e.date >= today()).sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time)).slice(0, 4);
+    const dn = DAYS[(new Date().getDay() + 6) % 7]; const m = S.meals[dn] || {};
+    const left = (+S.income || 0) - spent(); const ch = S.chores.filter((c) => c.done).length;
+    return `<div class="card hero"><div><h2>${greet()}, ${esc(S.mom)} ♡</h2><p>${esc(S.family)} · ${new Date().toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' })}</p></div><div style="text-align:right"><div class="big">${done}/${t.length}</div><div style="color:var(--soft);font-size:12px">TODAY'S TASKS DONE</div></div></div>
+    <div class="grid g4" style="margin-bottom:16px">
+      <div class="card stat"><div class="l">Budget left this month</div><div class="v" style="color:${left < 0 ? '#A23B3B' : 'var(--sage)'}">${money(left)}</div><div class="s">${money(spent())} of ${money(S.income)} spent</div></div>
+      <div class="card stat"><div class="l">Chores done</div><div class="v">${ch}/${S.chores.length}</div><div class="s">this week</div></div>
+      <div class="card stat"><div class="l">Family events</div><div class="v">${up.length}</div><div class="s">coming up</div></div>
+      <div class="card stat"><div class="l">Grocery list</div><div class="v">${S.grocery.filter((g) => !g.done).length}</div><div class="s">items to buy</div></div></div>
+    <div class="grid g3">
+      <div class="card"><h3>Today's priorities</h3>${t.length ? t.map((x) => `<div class="item ${x.done ? 'done' : ''}"><input type="checkbox" data-task="${x.id}" ${x.done ? 'checked' : ''}><span class="t">${esc(x.text)}</span></div>`).join('') : '<div class="empty">No tasks for today.</div>'}</div>
+      <div class="card"><h3>Coming up</h3>${up.length ? up.map((e) => `<div class="item"><span class="tag r">${new Date(e.date + 'T00:00').toLocaleDateString(undefined, { weekday: 'short', day: 'numeric' })}</span><span class="t">${esc(e.title)}</span><span style="color:var(--faint);font-size:12px">${esc(e.who)}</span></div>`).join('') : '<div class="empty">Nothing scheduled.</div>'}</div>
+      <div class="card"><h3>Tonight's dinner</h3><div style="font:600 22px 'Playfair Display',serif;margin:6px 0 10px">${esc(m.Dinner || 'Not planned yet')}</div><div style="color:var(--soft);font-size:13px">Lunch: ${esc(m.Lunch || '-')}<br>Breakfast: ${esc(m.Breakfast || '-')}</div></div></div>`;
+  },
+  daily: () => {
+    const t = S.tasks.filter((x) => x.date === today());
+    return `<div class="head"><div><h2>Daily & Weekly</h2><p>Today's priorities and the whole week at a glance</p></div></div>
+    <div class="card" style="margin-bottom:16px"><div class="row" style="margin-bottom:0"><input id="tText" placeholder="Add a task"><input id="tDate" type="date" class="sm" style="max-width:170px" value="${today()}"><button class="btn" id="tAdd">Add</button></div></div>
+    <div class="grid g2"><div class="card"><h3>Today</h3>${t.length ? t.map((x) => `<div class="item ${x.done ? 'done' : ''}"><input type="checkbox" data-task="${x.id}" ${x.done ? 'checked' : ''}><span class="t">${esc(x.text)}</span><button class="del" data-tdel="${x.id}">✕</button></div>`).join('') : '<div class="empty">Nothing yet.</div>'}</div>
+    <div class="card"><h3>This week</h3>${[0, 1, 2, 3, 4, 5, 6].map((i) => { const d = new Date(); d.setDate(d.getDate() - ((d.getDay() + 6) % 7) + i); const ds = iso(d); const n = S.tasks.filter((x) => x.date === ds); return `<div class="item"><b style="width:44px;color:var(--rose-dark)">${DAYS[i]}</b><span class="t">${n.length ? n.map((x) => esc(x.text)).join(' · ') : '<span style="color:var(--faint)">Free</span>'}</span></div>`; }).join('')}</div></div>`;
+  },
+  schedule: () => {
+    const w = DAYS.map((d, i) => { const dt = new Date(); dt.setDate(dt.getDate() - ((dt.getDay() + 6) % 7) + i); return [d, iso(dt)]; });
+    return `<div class="head"><div><h2>Family Schedule</h2><p>Activities, appointments and plans for everyone</p></div></div>
+    <div class="card" style="margin-bottom:16px"><div class="row" style="margin-bottom:0"><input id="eTitle" placeholder="Event (e.g. Soccer practice)"><input id="eDate" type="date" style="max-width:170px;flex:0 0 auto" value="${today()}"><input id="eTime" type="time" style="max-width:130px;flex:0 0 auto"><input id="eWho" placeholder="Who"><button class="btn" id="eAdd">Add</button></div></div>
+    <div class="card"><h3>This week</h3><div class="week">${w.map(([d, ds]) => `<div class="day"><b>${d} ${ds.slice(8)}</b>${S.events.filter((e) => e.date === ds).sort((a, b) => a.time.localeCompare(b.time)).map((e) => `<div>${esc(e.time)} ${esc(e.title)}<br><span style="color:var(--soft)">${esc(e.who)}</span></div>`).join('')}</div>`).join('')}</div></div>`;
+  },
+  meals: () => `<div class="head"><div><h2>Meals & Grocery</h2><p>Plan the week, shop once</p></div></div>
+    <div class="grid g2"><div class="card"><h3>Weekly meal plan</h3><table><thead><tr><th>Day</th><th>Breakfast</th><th>Lunch</th><th>Dinner</th></tr></thead><tbody>${DAYS.map((d) => `<tr><td><b>${d}</b></td>${['Breakfast', 'Lunch', 'Dinner'].map((m) => `<td><input data-meal="${d}|${m}" value="${esc((S.meals[d] || {})[m] || '')}" style="width:100%;padding:6px 8px" placeholder="-"></td>`).join('')}</tr>`).join('')}</tbody></table></div>
+    <div class="card"><h3>Grocery list</h3><div class="row"><input id="gItem" placeholder="Item"><select id="gCat" class="sm" style="max-width:140px"><option>Produce</option><option>Dairy</option><option>Pantry</option><option>Meat</option><option>Snacks</option><option>Household</option></select><button class="btn" id="gAdd">Add</button></div>
+    ${S.grocery.length ? S.grocery.map((g) => `<div class="item ${g.done ? 'done' : ''}"><input type="checkbox" data-gro="${g.id}" ${g.done ? 'checked' : ''}><span class="t">${esc(g.item)}</span><span class="tag">${esc(g.cat)}</span><button class="del" data-gdel="${g.id}">✕</button></div>`).join('') : '<div class="empty">List is empty.</div>'}</div></div>`,
+  kids: () => `<div class="head"><div><h2>Kids & Family</h2><p>School, activities and important notes for each child</p></div></div>
+    <div class="card" style="margin-bottom:16px"><div class="row" style="margin-bottom:0"><input id="kName" placeholder="Name"><input id="kAge" class="sm" type="number" placeholder="Age"><input id="kSchool" placeholder="School / grade"><input id="kAct" placeholder="Activities"><button class="btn" id="kAdd">Add child</button></div></div>
+    <div class="grid g3">${S.kids.length ? S.kids.map((k, i) => `<div class="card"><div class="kid"><div class="av" style="background:${['#B5656B', '#7E9C84', '#B08D3C', '#8E7AB5'][i % 4]}">${esc(k.name[0] || '?')}</div><div><b style="font-size:16px">${esc(k.name)}</b><div style="color:var(--soft);font-size:13px">Age ${esc(k.age)} · ${esc(k.school)}</div></div></div>
+      <div style="margin-top:14px"><div class="l" style="font-size:12px;color:var(--soft)">Activities</div><div style="margin-top:4px">${esc(k.act) || '-'}</div></div><div style="margin-top:10px"><div style="font-size:12px;color:var(--soft)">Notes</div><div style="margin-top:4px">${esc(k.notes) || '-'}</div></div>
+      <button class="del" data-kdel="${k.id}" style="margin-top:10px">Remove</button></div>`).join('') : '<div class="card empty">Add your kids above.</div>'}</div>`,
+  home: () => { const d = S.chores.filter((c) => c.done).length, p = S.chores.length ? Math.round(d / S.chores.length * 100) : 0;
+    return `<div class="head"><div><h2>Home & Chores</h2><p>${d} of ${S.chores.length} done this week</p></div><button class="btn ghost" id="cReset">New week: clear ticks</button></div>
+    <div class="card" style="margin-bottom:16px"><div class="bar"><i style="width:${p}%"></i></div><div class="row" style="margin:12px 0 0"><input id="cText" placeholder="Chore"><select id="cWho" class="sm" style="max-width:150px">${['Mom', 'Dad', ...S.kids.map((k) => k.name), 'Everyone'].map((w) => `<option>${esc(w)}</option>`).join('')}</select><select id="cFreq" class="sm" style="max-width:130px"><option>Daily</option><option>Weekly</option><option>Monthly</option></select><button class="btn" id="cAdd">Add</button></div></div>
+    <div class="grid g3">${['Daily', 'Weekly', 'Monthly'].map((f) => `<div class="card"><h3>${f}</h3>${S.chores.filter((c) => c.freq === f).map((c) => `<div class="item ${c.done ? 'done' : ''}"><input type="checkbox" data-chore="${c.id}" ${c.done ? 'checked' : ''}><span class="t">${esc(c.text)}</span><span class="tag r">${esc(c.who)}</span><button class="del" data-cdel="${c.id}">✕</button></div>`).join('') || '<div class="empty">None yet.</div>'}</div>`).join('')}</div>`; },
+  budget: () => { const left = (+S.income || 0) - spent(); const cats = {}; S.spend.forEach((x) => { cats[x.cat] = (cats[x.cat] || 0) + (+x.amount || 0); });
+    const max = Math.max(1, ...Object.values(cats));
+    return `<div class="head"><div><h2>Family Budget</h2><p>Household money for this month</p></div></div>
+    <div class="grid g3" style="margin-bottom:16px"><div class="card stat"><div class="l">Monthly budget</div><div class="v">${money(S.income)}</div></div><div class="card stat"><div class="l">Spent</div><div class="v" style="color:var(--rose)">${money(spent())}</div></div><div class="card stat"><div class="l">Left</div><div class="v" style="color:${left < 0 ? '#A23B3B' : 'var(--sage)'}">${money(left)}</div></div></div>
+    <div class="grid g2"><div class="card"><h3>Add spending</h3><div class="row"><input id="bItem" placeholder="What for"><input id="bAmt" class="sm" type="number" placeholder="Amount"><select id="bCat" class="sm" style="max-width:140px"><option>Groceries</option><option>Kids</option><option>Bills</option><option>Home</option><option>Fun</option><option>Other</option></select><button class="btn" id="bAdd">Add</button></div>
+      <table><thead><tr><th>Item</th><th>Category</th><th>Amount</th><th></th></tr></thead><tbody>${S.spend.map((x) => `<tr><td>${esc(x.item)}</td><td><span class="tag">${esc(x.cat)}</span></td><td>${money(x.amount)}</td><td><button class="del" data-bdel="${x.id}">✕</button></td></tr>`).join('')}</tbody></table></div>
+    <div class="card"><h3>By category</h3>${Object.entries(cats).map(([c, v]) => `<div style="margin-bottom:10px"><div style="display:flex;justify-content:space-between"><span>${esc(c)}</span><b>${money(v)}</b></div><div class="bar"><i style="width:${Math.round(v / max * 100)}%"></i></div></div>`).join('') || '<div class="empty">No spending yet.</div>'}</div></div>`; },
+  self: () => { const ds = today(); const sc = S.selfcare[ds] || {};
+    return `<div class="head"><div><h2>Goals & Self-Care</h2><p>Room for you, too ♡</p></div></div>
+    <div class="grid g2"><div class="card"><h3>My goals</h3><div class="row"><input id="glText" placeholder="Goal"><button class="btn" id="glAdd">Add</button></div>
+      ${S.goals.map((g) => `<div style="margin-bottom:12px"><div style="display:flex;justify-content:space-between"><span>${esc(g.text)}</span><span><input type="number" min="0" max="100" data-gprog="${g.id}" value="${g.prog}" style="width:64px;padding:4px 6px">%</span></div><div class="bar"><i style="width:${g.prog}%"></i></div></div>`).join('') || '<div class="empty">Add a goal.</div>'}</div>
+    <div class="card"><h3>Today's self-care</h3>${['Drink water', 'Move 20 minutes', 'Quiet time', 'Early night'].map((h) => `<div class="item ${sc[h] ? 'done' : ''}"><input type="checkbox" data-sc="${h}" ${sc[h] ? 'checked' : ''}><span class="t">${h}</span></div>`).join('')}</div></div>`; },
+  notes: () => `<div class="head"><div><h2>Notes & Lists</h2><p>Ideas, reminders and anything else</p></div></div>
+    <div class="grid g2"><div class="card"><h3>Notes</h3><textarea id="nText" placeholder="Write anything...">${esc(S.notes)}</textarea><button class="btn" id="nSave" style="margin-top:10px">Save notes</button></div>
+    <div class="card"><h3>Quick lists</h3><div class="row"><input id="lText" placeholder="List item"><button class="btn" id="lAdd">Add</button></div>${S.lists.map((l) => `<div class="item ${l.done ? 'done' : ''}"><input type="checkbox" data-list="${l.id}" ${l.done ? 'checked' : ''}><span class="t">${esc(l.text)}</span><button class="del" data-ldel="${l.id}">✕</button></div>`).join('') || '<div class="empty">Nothing yet.</div>'}</div></div>`,
+  settings: () => `<div class="head"><div><h2>Settings</h2><p>Your details and backups</p></div></div>
+    <div class="card" style="margin-bottom:16px"><h3>Your details</h3><div class="row"><input id="stMom" value="${esc(S.mom)}" placeholder="Your name"><input id="stFam" value="${esc(S.family)}" placeholder="Family name"><input id="stInc" type="number" class="sm" value="${esc(S.income)}"></div><button class="btn" id="stSave">Save</button></div>
+    <div class="card" style="margin-bottom:16px"><h3>Backup</h3><p style="color:var(--soft);margin-top:0">Your planner saves in this browser. Export a backup now and then.</p><button class="btn ghost" id="exp">Export backup</button></div>
+    <div class="card"><h3>Reset</h3><button class="btn danger" id="reset">Clear all data</button></div>`,
+};
+
+function render() {
+  const r = document.getElementById('root');
+  if (!S.setup) { r.innerHTML = V.setup(); bind(); return; }
+  r.innerHTML = `<div class="app"><aside class="side"><div class="brand"><h1>${esc(S.family || 'Family')} Planner</h1><span>PLAN · ORGANIZE · BREATHE</span></div>
+    <nav>${NAV.map(([k, i, l]) => `<button class="nav ${k === view ? 'active' : ''}" data-view="${k}"><span>${i}</span>${l}</button>`).join('')}</nav></aside><main>${V[view]()}</main></div>`;
+  bind();
+}
+const $ = (id) => document.getElementById(id);
+const on = (id, f) => { const e = $(id); if (e) e.onclick = f; };
+const each = (sel, ev, f) => document.querySelectorAll(sel).forEach((e) => e.addEventListener(ev, (x) => f(e, x)));
+const commit = () => { save(); render(); };
+function bind() {
+  each('.nav', 'click', (b) => { view = b.dataset.view; render(); scrollTo(0, 0); });
+  on('go', () => { S.mom = $('sMom').value.trim() || 'Mom'; S.family = $('sFam').value.trim() || 'Our Family'; S.income = +$('sInc').value || 0; S.setup = true; commit(); });
+  each('[data-task]', 'change', (c) => { S.tasks.find((x) => x.id === c.dataset.task).done = c.checked; commit(); });
+  each('[data-tdel]', 'click', (b) => { S.tasks = S.tasks.filter((x) => x.id !== b.dataset.tdel); commit(); });
+  on('tAdd', () => { const t = $('tText').value.trim(); if (!t) return; S.tasks.push({ id: uid(), text: t, date: $('tDate').value || today(), done: false }); commit(); });
+  on('eAdd', () => { const t = $('eTitle').value.trim(); if (!t) return; S.events.push({ id: uid(), title: t, date: $('eDate').value || today(), time: $('eTime').value, who: $('eWho').value.trim() }); commit(); });
+  each('[data-meal]', 'change', (i) => { const [d, m] = i.dataset.meal.split('|'); S.meals[d] = S.meals[d] || {}; S.meals[d][m] = i.value; save(); });
+  on('gAdd', () => { const t = $('gItem').value.trim(); if (!t) return; S.grocery.push({ id: uid(), item: t, cat: $('gCat').value, done: false }); commit(); });
+  each('[data-gro]', 'change', (c) => { S.grocery.find((x) => x.id === c.dataset.gro).done = c.checked; commit(); });
+  each('[data-gdel]', 'click', (b) => { S.grocery = S.grocery.filter((x) => x.id !== b.dataset.gdel); commit(); });
+  on('kAdd', () => { const n = $('kName').value.trim(); if (!n) return; S.kids.push({ id: uid(), name: n, age: $('kAge').value, school: $('kSchool').value.trim(), act: $('kAct').value.trim(), notes: '' }); commit(); });
+  each('[data-kdel]', 'click', (b) => { S.kids = S.kids.filter((x) => x.id !== b.dataset.kdel); commit(); });
+  on('cAdd', () => { const t = $('cText').value.trim(); if (!t) return; S.chores.push({ id: uid(), text: t, who: $('cWho').value, freq: $('cFreq').value, done: false }); commit(); });
+  each('[data-chore]', 'change', (c) => { S.chores.find((x) => x.id === c.dataset.chore).done = c.checked; commit(); });
+  each('[data-cdel]', 'click', (b) => { S.chores = S.chores.filter((x) => x.id !== b.dataset.cdel); commit(); });
+  on('cReset', () => { S.chores.forEach((c) => (c.done = false)); commit(); });
+  on('bAdd', () => { const t = $('bItem').value.trim(), a = +$('bAmt').value; if (!t || !a) return; S.spend.push({ id: uid(), item: t, amount: a, cat: $('bCat').value }); commit(); });
+  each('[data-bdel]', 'click', (b) => { S.spend = S.spend.filter((x) => x.id !== b.dataset.bdel); commit(); });
+  on('glAdd', () => { const t = $('glText').value.trim(); if (!t) return; S.goals.push({ id: uid(), text: t, prog: 0 }); commit(); });
+  each('[data-gprog]', 'change', (i) => { S.goals.find((x) => x.id === i.dataset.gprog).prog = Math.max(0, Math.min(100, +i.value || 0)); commit(); });
+  each('[data-sc]', 'change', (c) => { const d = today(); S.selfcare[d] = S.selfcare[d] || {}; S.selfcare[d][c.dataset.sc] = c.checked; commit(); });
+  on('nSave', () => { S.notes = $('nText').value; save(); });
+  on('lAdd', () => { const t = $('lText').value.trim(); if (!t) return; S.lists.push({ id: uid(), text: t, done: false }); commit(); });
+  each('[data-list]', 'change', (c) => { S.lists.find((x) => x.id === c.dataset.list).done = c.checked; commit(); });
+  each('[data-ldel]', 'click', (b) => { S.lists = S.lists.filter((x) => x.id !== b.dataset.ldel); commit(); });
+  on('stSave', () => { S.mom = $('stMom').value.trim(); S.family = $('stFam').value.trim(); S.income = +$('stInc').value || 0; commit(); });
+  on('exp', () => { const u = URL.createObjectURL(new Blob([JSON.stringify(S, null, 2)], { type: 'application/json' })); const a = document.createElement('a'); a.href = u; a.download = 'family-planner-backup.json'; a.click(); URL.revokeObjectURL(u); });
+  on('reset', () => { if (confirm('Clear all planner data?')) { S = JSON.parse(JSON.stringify(DEFAULT)); view = 'dashboard'; commit(); } });
+}
+render();
+</script>
+<div id="pvDemo" style="position:fixed;right:14px;bottom:14px;z-index:2147483000;max-width:330px;background:#0F4D2E;color:#FFF6DD;border:2px solid #D4AD5A;border-radius:16px;padding:12px 38px 12px 16px;font:14px/1.45 Segoe UI,Arial,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.25)">
+<b style="color:#F6DE9A">Example build · sample data</b><br>Every custom family planner is made around your family. Nothing you type is saved here.<br><a href="https://www.etsy.com/listing/4581136183" target="_blank" rel="noopener" style="color:#F6DE9A;font-weight:700">Order yours on Etsy →</a>
+<button type="button" aria-label="Hide" onclick="this.parentNode.style.display='none'" style="position:absolute;right:8px;top:6px;background:none;border:0;color:#FFF6DD;font-size:20px;cursor:pointer">×</button></div>
+</body>
+</html>
