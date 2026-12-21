@@ -1,0 +1,2471 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Velvet Budget · Live Demo</title>
+<style>
+:root{
+  --ivory:#FBF8F1; --paper:#FFFFFF; --sage:#8FA58B; --sage-dark:#3F5D46; --sage-soft:#E7EFE1;
+  --emerald:#0F5132; --emerald-2:#14532D; --emerald-deep:#0A3A24; --on-emerald:#FFFFFF;
+  --heading:#0A3A24;
+  --gold:#C6A15B; --gold-text:#7E5A1C; --gold-soft:#F3E8CF; --beige:#E8E0CC; --ink:#232323; --muted:#5A6157;
+  --mint:#DDEEE0; --peach:#FBE7D2; --lilac:#E7E1F3; --gold-tint:#F5EAD0;
+  --line:#DED6C2; --red:#A83232; --red-soft:#F9E9E7; --amber:#8A5F0E; --amber-soft:#FAF0D7;
+  --shadow:0 10px 28px rgba(15,81,50,.08); --radius:18px;
+}
+body.dark{
+  --ivory:#101713; --paper:#1B2620; --sage:#A8C0A4; --sage-dark:#BCD8B4; --sage-soft:#24362A;
+  --emerald:#1B6B44; --emerald-2:#14532D; --emerald-deep:#0F5132; --on-emerald:#FFFFFF;
+  --heading:#F0E4C8;
+  --gold:#D2B071; --gold-text:#E4C98E; --gold-soft:#3A3320; --beige:#2C3A31; --ink:#F2EFE6; --muted:#BCC4B8;
+  --mint:#22392C; --peach:#3D3023; --lilac:#302C42; --gold-tint:#3A3320;
+  --line:#334239; --red:#F0A3A3; --red-soft:#422B2B; --amber:#EBCB8B; --amber-soft:#403822;
+  --shadow:0 10px 28px rgba(0,0,0,.38);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ivory);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  line-height:1.5;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
+h1,h2,h3,.serif{font-family:Georgia,"Times New Roman","Playfair Display",serif;font-weight:600;line-height:1.15;margin:0;color:var(--heading)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{min-height:42px;cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px 90px}
+
+/* Header + navigation */
+header.top{border-bottom:2px solid var(--gold);background:linear-gradient(92deg,var(--sage-soft),var(--paper) 55%,var(--gold-tint))}
+.brand{max-width:1180px;margin:0 auto;padding:26px 20px 6px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.monogram{width:54px;height:54px;border-radius:50%;background:linear-gradient(145deg,var(--emerald),var(--emerald-2));color:#fff;display:grid;place-items:center;
+  font-family:Georgia,serif;font-size:21px;letter-spacing:1px;border:2px solid var(--gold);flex:none}
+.brand h1{font-size:34px;letter-spacing:.2px}
+.brand .tag{color:var(--gold-text);font-family:Georgia,serif;font-style:italic;font-size:16px}
+/* Left side icon navigation (desktop / tablet) */
+nav.sidenav{position:fixed;left:0;top:0;bottom:0;width:96px;z-index:50;
+  background:linear-gradient(180deg,var(--sage-soft),var(--paper) 45%,var(--gold-tint));
+  border-right:1px solid var(--gold);display:flex;flex-direction:column;align-items:center;
+  padding:12px 8px calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.side-brand{width:50px;height:50px;border-radius:50%;background:linear-gradient(145deg,var(--emerald),var(--emerald-2));color:#fff;display:grid;place-items:center;
+  font-family:Georgia,serif;font-size:19px;letter-spacing:1px;border:2px solid var(--gold);flex:none;margin-bottom:10px}
+.side-list{display:flex;flex-direction:column;gap:3px;width:100%;overflow-y:auto;overflow-x:hidden;
+  scrollbar-width:none;padding-bottom:4px}
+.side-list::-webkit-scrollbar{display:none}
+nav.sidenav button{position:relative;border:1px solid transparent;background:none;border-radius:16px;width:100%;
+  min-height:57px;padding:5px 2px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:2px;color:var(--ink);font-size:10.5px;line-height:1.15;text-align:center;flex:none}
+.side-list button:nth-child(4n+1){background:var(--mint)}
+.side-list button:nth-child(4n+2){background:var(--gold-tint)}
+.side-list button:nth-child(4n+3){background:var(--peach)}
+.side-list button:nth-child(4n+4){background:var(--lilac)}
+.side-list button:nth-child(4n+1) svg{color:var(--emerald)}
+.side-list button:nth-child(4n+2) svg{color:var(--gold-text)}
+.side-list button:nth-child(4n+3) svg{color:#9A5A24}
+.side-list button:nth-child(4n+4) svg{color:#5F4B8B}
+body.dark .side-list button:nth-child(4n+1) svg{color:#9FD3AE}
+body.dark .side-list button:nth-child(4n+3) svg{color:#F0BE8A}
+body.dark .side-list button:nth-child(4n+4) svg{color:#C4B2EC}
+nav.sidenav button svg{width:22px;height:22px;flex:none}
+nav.sidenav button:hover{border-color:var(--gold);color:var(--ink)}
+nav.sidenav button.active{background:var(--emerald);border-color:var(--gold);color:var(--on-emerald);font-weight:700;
+  box-shadow:0 6px 16px rgba(15,81,50,.30)}
+nav.sidenav button.active svg{color:var(--on-emerald)}
+nav.sidenav button.active::before{content:"";position:absolute;left:-8px;top:22%;height:56%;width:3px;
+  border-radius:3px;background:var(--gold)}
+@media (min-width:721px){
+  body{padding-left:96px}
+  .brand .monogram{display:none}
+  .brand{padding-top:30px;padding-bottom:14px}
+}
+.demo-banner{max-width:1180px;margin:18px auto 0;padding:0 20px}
+.demo-banner .inner{background:linear-gradient(92deg,var(--emerald),var(--emerald-2));border:1px solid var(--gold);color:#fff;box-shadow:var(--shadow);border-radius:var(--radius);
+  padding:14px 18px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.demo-banner p{margin:0;flex:1;min-width:220px}
+
+/* Layout + cards */
+main{padding-top:26px}
+.page-head{margin-bottom:20px}
+.page-head h2{font-size:36px}
+.page-head p{color:var(--muted);margin:6px 0 0;max-width:640px}
+.grid{display:grid;gap:16px}
+.grid.cols2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.grid.cols3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid.cols4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px;min-width:0}
+.grid>.stat:nth-child(4n+1){background:var(--mint)}
+.grid>.stat:nth-child(4n+2){background:var(--gold-tint)}
+.grid>.stat:nth-child(4n+3){background:var(--lilac)}
+.grid>.stat:nth-child(4n+4){background:var(--peach)}
+.card h3{font-size:21px;margin-bottom:10px}
+.stat .label{color:var(--muted);font-size:13px;letter-spacing:.1em;text-transform:uppercase}
+.stat .value{font-family:Georgia,serif;font-size:32px;margin:4px 0 2px;color:var(--heading);overflow-wrap:anywhere}
+.stat .sub{color:var(--muted);font-size:14px}
+.grid>.stat.hero{background:linear-gradient(140deg,var(--emerald),var(--emerald-2));border:1px solid var(--gold);color:#fff}
+.stat.hero .label{color:#CBE3D2}.stat.hero .value{color:#fff}.stat.hero .sub{color:#DDEEE0}
+.hero .value{font-size:46px}
+.neg{color:var(--red)!important}
+.warn-text{color:var(--amber)!important}
+.good-text{color:var(--sage-dark)!important}
+.mt{margin-top:16px}.mb{margin-bottom:16px}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.spread{justify-content:space-between}
+.muted{color:var(--muted)} .small{font-size:13.5px}
+.empty{text-align:center;color:var(--muted);padding:26px 16px;border:1px dashed var(--line);border-radius:var(--radius);background:var(--paper)}
+.alert{border-radius:14px;padding:13px 16px;margin-bottom:16px;border:1px solid}
+.alert.red{background:var(--red-soft);border-color:var(--red);color:var(--red)}
+.alert.amber{background:var(--amber-soft);border-color:var(--amber);color:var(--amber)}
+.alert.sage{background:var(--mint);border-color:var(--sage);color:var(--sage-dark)}
+
+/* Buttons + forms */
+.btn{border:1px solid var(--sage);background:var(--paper);border-radius:999px;padding:9px 18px;font-size:14.5px}
+.btn:hover{background:var(--sage-soft);border-color:var(--emerald)}
+.btn.primary{background:var(--emerald);border-color:var(--emerald);color:var(--on-emerald)}
+.btn.primary:hover{background:var(--emerald-deep);color:var(--on-emerald)}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:#3D2C0E}
+.btn.gold:hover{background:var(--gold-tint)}
+.btn.danger{border-color:var(--red);color:var(--red)}
+.btn.danger:hover{background:var(--red-soft)}
+.btn.small-btn{min-height:38px;padding:6px 13px;font-size:13.5px}
+form .fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+label{display:block;font-size:13.5px;color:var(--muted)}
+label span{display:block;margin-bottom:5px;letter-spacing:.04em}
+input,select,textarea{width:100%;min-height:44px;border:1px solid var(--line);border-radius:12px;
+  background:var(--paper);padding:9px 12px;font-size:15.5px}
+textarea{min-height:110px;resize:vertical}
+input[type="checkbox"]{width:22px;height:22px;min-height:22px;accent-color:var(--emerald);flex:none}
+.check-label{display:flex;align-items:center;gap:10px;color:var(--ink);font-size:15px;min-height:44px}
+.check-label span{margin:0}
+.form-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+
+/* Lists + tables */
+.list{display:flex;flex-direction:column}
+.item{display:flex;gap:12px;align-items:center;padding:13px 2px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.item:last-child{border-bottom:none}
+.item .main{flex:1;min-width:160px}
+.item .name{font-weight:600}
+.item .meta{color:var(--muted);font-size:13.5px}
+.item .amt{font-family:Georgia,serif;font-size:19px;white-space:nowrap}
+.badge{display:inline-block;border:1px solid var(--gold);color:var(--gold-text);border-radius:999px;
+  padding:1px 9px;font-size:12px;margin-left:6px;vertical-align:2px}
+.badge.sage{border-color:var(--sage);color:var(--sage-dark)}
+.badge.red{border-color:var(--red);color:var(--red)}
+.badge.amber{border-color:var(--amber);color:var(--amber)}
+.bar{height:10px;background:var(--beige);border-radius:999px;overflow:hidden;margin:8px 0 4px}
+.bar>i{display:block;height:100%;background:linear-gradient(90deg,var(--emerald),var(--sage));border-radius:999px;transition:width .35s ease}
+.bar>i.amber{background:var(--gold)} .bar>i.red{background:var(--red)}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th{text-align:left;color:var(--sage-dark);font-weight:600;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;
+  padding:8px 8px;border-bottom:1px solid var(--gold)}
+td{padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.plan-input{max-width:130px;margin-left:auto;text-align:right}
+.month-switch{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.month-switch .serif{font-size:22px;min-width:180px;text-align:center}
+.month-switch input[type="month"]{width:auto}
+
+/* Calendar */
+.cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px}
+.cal-dow{text-align:center;color:var(--muted);font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;padding:4px 0}
+.cal-day{min-height:78px;min-width:0;overflow:hidden;border:1px solid var(--line);border-radius:14px;background:var(--paper);
+  padding:8px;text-align:left;display:flex;flex-direction:column;gap:3px;align-items:flex-start}
+.cal-day:hover{border-color:var(--gold)}
+.cal-day.other{opacity:.38}
+.cal-day.today{border-color:var(--emerald);border-width:2px}
+.cal-day.selected{background:var(--gold-tint);border-color:var(--gold)}
+.cal-day.nospend{background:var(--mint)}
+.cal-day .dnum{font-family:Georgia,serif;font-size:17px}
+.cal-day .mark{font-size:11.5px;line-height:1.35;color:var(--muted)}
+.cal-day .mark.pay{color:var(--sage-dark);font-weight:700}
+.cal-day .mark.bill{color:var(--amber)}
+.legend{display:flex;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:13.5px;margin-top:12px}
+
+/* 52-week challenge */
+.weeks{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:8px}
+.week{border:1px solid var(--line);border-radius:12px;padding:8px 6px;text-align:center;background:var(--paper)}
+.week.done{background:var(--mint);border-color:var(--sage)}
+.week label{display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--ink);cursor:pointer;min-height:44px;justify-content:center}
+.week .wnum{font-size:12px;color:var(--muted)}
+.week .wamt{font-family:Georgia,serif;font-size:15px}
+
+/* Modal + toast */
+.overlay{position:fixed;inset:0;background:rgba(35,32,25,.5);display:none;place-items:center;z-index:60;padding:18px}
+.overlay.open{display:grid}
+.modal{background:var(--paper);border:1px solid var(--gold);border-radius:20px;max-width:460px;width:100%;padding:24px;box-shadow:var(--shadow)}
+.modal h3{font-size:23px;margin-bottom:8px}
+.modal p{color:var(--muted)}
+#toast{position:fixed;left:50%;bottom:calc(96px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  transform:translateX(-50%) translateY(20px);background:var(--emerald);color:var(--on-emerald);border-radius:999px;
+  padding:11px 22px;opacity:0;pointer-events:none;transition:.3s;z-index:70;max-width:92vw;text-align:center}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* Mobile layout + bottom navigation */
+nav.bottomnav{display:none}
+nav.bottomnav button svg{width:22px;height:22px;flex:none}
+@media (max-width:860px){
+  .grid.cols3,.grid.cols4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .grid.cols2{grid-template-columns:minmax(0,1fr)}
+  .brand{padding-top:18px}.brand h1{font-size:27px}
+  .page-head h2{font-size:30px}.hero .value{font-size:34px}.stat .value{font-size:25px}
+  .wrap{padding:0 14px 120px}
+  .cal-day{min-height:62px;padding:6px}.cal-day .mark{font-size:10.5px}
+  table.plan-table thead{display:none}
+  table.plan-table tr{display:block;border-bottom:1px solid var(--line);padding:10px 0}
+  table.plan-table td{display:flex;justify-content:space-between;align-items:center;border:none;padding:5px 2px;gap:12px}
+  table.plan-table td::before{content:attr(data-label);color:var(--muted);font-size:12.5px;letter-spacing:.06em;text-transform:uppercase}
+  table.plan-table td.cat-cell{font-size:17px}
+  table.plan-table td.cat-cell::before{content:""}
+  table.year-table{font-size:13px}
+  table.year-table th,table.year-table td{padding:7px 4px}
+}
+@media (max-width:720px){
+  nav.sidenav{display:none}
+  nav.bottomnav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:50;
+    background:linear-gradient(90deg,var(--sage-soft),var(--paper) 50%,var(--gold-tint));
+    border-top:1px solid var(--gold);overflow-x:auto;overflow-y:hidden;scrollbar-width:none;
+    -webkit-overflow-scrolling:touch;
+    padding:6px 6px calc(6px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  nav.bottomnav::-webkit-scrollbar{display:none}
+  nav.bottomnav button{flex:0 0 66px;border:1px solid transparent;background:none;border-radius:14px;
+    padding:6px 2px 5px;min-height:58px;color:var(--ink);font-size:10px;line-height:1.15;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-align:center}
+  nav.bottomnav button:nth-child(4n+1){background:var(--mint)}
+  nav.bottomnav button:nth-child(4n+2){background:var(--gold-tint)}
+  nav.bottomnav button:nth-child(4n+3){background:var(--peach)}
+  nav.bottomnav button:nth-child(4n+4){background:var(--lilac)}
+  nav.bottomnav button.active{background:var(--emerald);border-color:var(--gold);color:var(--on-emerald);font-weight:700}
+}
+
+/* Professional polish */
+::selection{background:var(--gold-soft)}
+.page-head h2::after{content:"";display:block;width:56px;height:3px;border-radius:3px;background:var(--gold);margin-top:10px}
+.card{border-color:var(--line)}
+input:focus,select:focus,textarea:focus{border-color:var(--emerald);outline:2px solid var(--sage-soft);outline-offset:1px}
+tbody tr:hover{background:var(--sage-soft)}
+.chart-row:nth-child(5n+2) .bar>i{background:var(--gold)}
+.chart-row:nth-child(5n+3) .bar>i{background:#D99A5B}
+.chart-row:nth-child(5n+4) .bar>i{background:#9B8AC4}
+.chart-row:nth-child(5n+5) .bar>i{background:var(--sage)}
+.chart-out .bar>i{background:var(--gold)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media print{
+  nav.sidenav,nav.bottomnav,.demo-banner,.no-print,form,.form-actions,#toast{display:none!important}
+  :root,body,body.dark{color-scheme:light;
+    --ivory:#FFFFFF; --paper:#FFFFFF; --sage:#8FA58B; --sage-dark:#3F5D46; --sage-soft:#E7EFE1;
+    --emerald:#0F5132; --emerald-2:#14532D; --emerald-deep:#0A3A24; --on-emerald:#FFFFFF;
+    --heading:#0A3A24; --gold:#C6A15B; --gold-text:#7E5A1C; --gold-soft:#F3E8CF; --beige:#E8E0CC;
+    --ink:#000000; --muted:#444444; --mint:#DDEEE0; --peach:#FBE7D2; --lilac:#E7E1F3;
+    --gold-tint:#F5EAD0; --line:#DED6C2; --red:#A83232; --red-soft:#F9E9E7;
+    --amber:#8A5F0E; --amber-soft:#FAF0D7; --shadow:none}
+  body,body.dark{background:#fff!important;color:#000!important;padding:0}
+  .card,header.top{background:#fff!important;color:#000!important}
+  .wrap{max-width:none;padding:0}
+  .card{box-shadow:none;break-inside:avoid}
+  header.top{border-bottom:2px solid #C6A15B}
+}
+
+/* Money Map */
+.mm-chart{width:100%;height:auto;display:block}
+.mm-grid-line{stroke:var(--line);stroke-width:1}
+.mm-area{fill:var(--gold);opacity:.32}
+.mm-line{fill:none;stroke:var(--emerald);stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
+body.dark .mm-line{stroke:#7FC79B}
+.mm-buffer-line{stroke:var(--amber);stroke-width:1.6;stroke-dasharray:6 5}
+.mm-zero-line{stroke:var(--red);stroke-width:1.4;stroke-dasharray:3 4}
+.mm-danger-dot{fill:var(--red);stroke:var(--paper);stroke-width:1}
+body.dark .mm-danger-dot{fill:#F0A3A3}
+.mm-axis{fill:var(--muted);font-size:12.5px;font-family:inherit}
+.mm-axis-strong{fill:var(--heading);font-size:12.5px;font-weight:700;font-family:inherit}
+.mm-legend{display:flex;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:13.5px;margin-top:10px}
+.mm-legend .sw{display:inline-block;width:22px;height:4px;border-radius:3px;vertical-align:middle;margin-right:6px;background:var(--emerald)}
+body.dark .mm-legend .sw{background:#7FC79B}
+.mm-legend .sw.gold{background:var(--gold);height:10px}
+.mm-legend .sw.dash{background:none;border-top:2px dashed var(--amber);height:0}
+.mm-legend .sw.dot{width:10px;height:10px;border-radius:50%;background:var(--red)}
+.item.mm-danger{background:var(--red-soft);border-radius:12px;padding-left:10px;padding-right:10px}
+.mm-event-amt{font-family:Georgia,serif;font-size:19px;white-space:nowrap;text-align:right}
+.mm-balance-after{color:var(--muted);font-size:13px;white-space:nowrap;text-align:right}
+@media (max-width:560px){
+  .mm-event-amt{font-size:17px}
+  .mm-axis,.mm-axis-strong{font-size:13px}
+}
+
+/* 2027 + Bonus */
+.edition-badge{display:inline-block;border:1px solid var(--gold);color:var(--gold-text);
+  background:var(--gold-tint);border-radius:999px;padding:2px 11px;font-size:12.5px;
+  letter-spacing:.06em;text-transform:uppercase;margin-left:10px;vertical-align:3px}
+.jump-chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.jump-chips button{border:1px solid var(--line);background:var(--paper);border-radius:999px;
+  padding:7px 14px;font-size:13.5px;min-height:40px}
+.jump-chips button:hover{border-color:var(--gold);background:var(--gold-tint)}
+.month-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:12px}
+.month-card{text-align:left;border:1px solid var(--line);border-radius:16px;padding:14px;
+  background:var(--paper);color:var(--ink);min-height:44px;width:100%}
+.month-cards .month-card:nth-child(4n+1){background:var(--mint)}
+.month-cards .month-card:nth-child(4n+2){background:var(--gold-tint)}
+.month-cards .month-card:nth-child(4n+3){background:var(--peach)}
+.month-cards .month-card:nth-child(4n+4){background:var(--lilac)}
+.month-card:hover{border-color:var(--gold)}
+.month-card.selected{border:2px solid var(--emerald);box-shadow:0 6px 16px rgba(15,81,50,.22)}
+.month-card .mname{font-family:Georgia,serif;font-size:19px;color:var(--heading);margin-bottom:7px}
+.month-card .mrow{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--muted);padding:1.5px 0}
+.month-card .mrow strong{color:var(--ink);font-variant-numeric:tabular-nums}
+.month-card .mrow.net{border-top:1px solid var(--line);margin-top:6px;padding-top:6px}
+.mini-cal .cal-day{min-height:58px;cursor:default}
+.mini-cal .cal-day:hover{border-color:var(--line)}
+.env-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(48px,1fr));gap:8px}
+.env{border:1px solid var(--line);background:var(--paper);border-radius:12px;min-height:48px;
+  font-family:Georgia,serif;font-size:16px;color:var(--ink);padding:6px 2px}
+.env:hover{border-color:var(--gold)}
+.env.done{background:linear-gradient(145deg,var(--emerald),var(--emerald-2));color:#fff;border-color:var(--gold);font-weight:700}
+.item.due-soon{background:var(--amber-soft);border-radius:12px;padding-left:10px;padding-right:10px}
+.bonus-print{display:none}
+@media (max-width:480px){
+  .month-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .month-card{padding:11px}.month-card .mrow{font-size:12px}
+  .env-grid{grid-template-columns:repeat(auto-fill,minmax(44px,1fr))}
+  .edition-badge{margin-left:0;margin-top:6px}
+}
+@media print{
+  body.printing-bonus header.top,body.printing-bonus nav.sidenav,body.printing-bonus nav.bottomnav,
+  body.printing-bonus .demo-banner,body.printing-bonus footer,body.printing-bonus #toast{display:none!important}
+  body.printing-bonus main>*:not(.bonus-print){display:none!important}
+  body.printing-bonus .bonus-print{display:block;color:#000}
+  .bonus-print h2{font-size:26px;margin:0 0 4px}
+  .bonus-print h3{font-size:19px;margin:22px 0 8px;color:#0A3A24}
+  .bonus-print table{width:100%;border-collapse:collapse;font-size:13px}
+  .bonus-print th,.bonus-print td{border:1px solid #C9BFA3;padding:6px 8px;text-align:left}
+  .bonus-print td.num,.bonus-print th.num{text-align:right}
+  .bonus-print .env-print{display:grid;grid-template-columns:repeat(10,1fr);gap:5px}
+  .bonus-print .env-print span{border:1px solid #C9BFA3;border-radius:8px;text-align:center;padding:8px 2px;font-size:13px}
+  .bonus-print .env-print span.done{background:#DDEEE0;font-weight:700}
+  .bonus-print .sheet{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<nav class="sidenav" aria-label="Planner sections">
+  <div class="side-brand" aria-hidden="true">VB</div>
+  <div class="side-list" id="sideNav"></div>
+</nav>
+<header class="top">
+  <div class="brand">
+    <div class="monogram" aria-hidden="true">VB</div>
+    <div>
+      <h1>Velvet Budget</h1>
+      <div class="tag">Plan softly. Spend beautifully.<span class="edition-badge">2027 Edition</span></div>
+    </div>
+  </div>
+</header>
+<div class="demo-banner" id="demoBanner" hidden>
+  <div class="inner">
+    <p><strong>Live demo with sample numbers.</strong> Click around and try everything. Nothing is saved here: reload the page to start again. The full planner opens blank and saves your own numbers. <a href="https://www.etsy.com/shop/PlannovateStudio" target="_blank" rel="noopener" style="color:#F3E8CF;font-weight:700;text-decoration:underline">Get the full planner on Etsy</a></p>
+    <button class="btn gold" type="button" onclick="confirmClearDemo()">Clear demo &amp; start fresh</button>
+  </div>
+</div>
+<div class="wrap"><main id="view" aria-live="polite"></main>
+<footer class="muted small" style="margin-top:34px;text-align:center">
+  Velvet Budget · Live demo by PlannovateStudio. Nothing you type here is saved. This planner is for organizing your money — it is not financial advice.
+</footer></div>
+<nav class="bottomnav" id="bottomNav" aria-label="Planner sections"></nav>
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <h3 id="modalTitle">Are you sure?</h3>
+    <p id="modalText"></p>
+    <div class="row" style="justify-content:flex-end;margin-top:18px">
+      <button class="btn" type="button" onclick="closeModal()">Cancel</button>
+      <button class="btn danger" type="button" id="modalYes">Yes, continue</button>
+    </div>
+  </div>
+</div>
+<div id="toast" role="status"></div>
+
+<script>
+/* Live demo: nothing is saved. Every reload starts again from the sample numbers. */
+var __demoMem={};var __demoStore={getItem:function(k){return Object.prototype.hasOwnProperty.call(__demoMem,k)?__demoMem[k]:null;},setItem:function(k,v){__demoMem[k]=String(v);},removeItem:function(k){delete __demoMem[k];},clear:function(){__demoMem={};}};
+
+"use strict";
+/* Velvet Budget — original planner.
+   Single file, works offline. Data is saved in this browser (localStorage). */
+var KEY = "velvetBudget2027";
+var OLD_KEY = "velvetBudgetV1";
+var saveWarned = false;
+var SECTIONS = [
+  ["today","Today"],["money","Money In"],["bills","Bills Due"],["spending","Spending"],
+  ["plan","Monthly Plan"],["payday","Payday Plan"],["goals","Goals"],["debt","Debt Free"],
+  ["calendar","Calendar"],["review","Monthly Review"],["moneymap","Money Map"],["bonus","2027 + Bonus"],["settings","Settings"]
+];
+var DEFAULT_CATEGORIES = ["Home","Food","Transport","Health","Family","Personal","Fun","Giving","Savings","Debt","Other"];
+var route = "today", editing = {type:null,id:null};
+var spendSearch = "", spendCat = "All", spendMonth = "";
+var planMonth = "", calMonth = "", reviewMonth = "", selectedDay = "";
+var debtMethod = "snowball", modalAction = null, toastTimer = null;
+var bonusMonth = "2027-01";
+
+/* ---------- date helpers ---------- */
+function pad(n){ return (n<10?"0":"")+n; }
+function dstr(d){ return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate()); }
+function todayStr(){ return dstr(new Date()); }
+function parseD(s){ if(!s) return new Date(); var p=s.split("-"); return new Date(+p[0],(+p[1])-1,+p[2]); }
+function ymOf(s){ return (s||"").slice(0,7); }
+function curYM(){ return todayStr().slice(0,7); }
+function monthLabel(ym){ var p=ym.split("-"); return new Date(+p[0],(+p[1])-1,1)
+  .toLocaleDateString(undefined,{month:"long",year:"numeric"}); }
+function fmtDate(s){ if(!s) return "—"; return parseD(s).toLocaleDateString(undefined,{month:"short",day:"numeric",year:"numeric"}); }
+function addDays(s,n){ var d=parseD(s); d.setDate(d.getDate()+n); return dstr(d); }
+function addMonthsYM(ym,n){ var p=ym.split("-"); var d=new Date(+p[0],(+p[1])-1+n,1); return d.getFullYear()+"-"+pad(d.getMonth()+1); }
+function daysInMonth(ym){ var p=ym.split("-"); return new Date(+p[0],+p[1],0).getDate(); }
+function daysBetween(a,b){ return Math.round((parseD(b)-parseD(a))/86400000); }
+function thisMonthDay(day){ var t=new Date(); var last=new Date(t.getFullYear(),t.getMonth()+1,0).getDate();
+  return dstr(new Date(t.getFullYear(),t.getMonth(),Math.min(day,last))); }
+function uid(){ return "id"+Date.now().toString(36)+Math.random().toString(36).slice(2,8); }
+function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,function(c){
+  return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+function num(v){ var n=parseFloat(v); return isFinite(n)?n:0; }
+
+/* ---------- state ---------- */
+function emptyState(){
+  var budgets={}; DEFAULT_CATEGORIES.forEach(function(c){ budgets[c]=0; });
+  return { demo:false,
+    settings:{name:"",currency:"$",weekStart:0,dark:false},
+    categories:DEFAULT_CATEGORIES.slice(), budgets:budgets,
+    incomes:[], bills:[], expenses:[], goals:[], debts:[], noSpend:[],
+    payday:{frequency:"biweekly",nextDate:addDays(todayStr(),14),amount:0,anchorDay:0,
+      split:{bills:45,spending:30,savings:15,debt:10}},
+    challenge:{weeks:[]}, extraDebt:0, reviewNotes:"", bonus:emptyBonus(),
+    moneyMap:emptyMoneyMap() };
+}
+
+function emptyMoneyMap(){
+  return { startingBalance:0, buffer:0, dailySpend:null,
+    whatIfMode:"none", whatIfAmount:0, whatIfDate:"" };
+}
+function emptyBonus(){
+  var ym=curYM();
+  return {
+    goals2027:{target:0,saved:0,debtFreeDate:"",
+      startMonth:(ym.slice(0,4)==="2027"?ym:"2027-01")},
+    subscriptions:[], assets:[], liabilities:[], netWorthSnapshot:null,
+    wishlist:[], gifts:[], envelopes:[],
+    emergency:{essentials:0,months:6,saved:0,overMonths:12}
+  };
+}
+function demoState(){
+  var s=emptyState(); s.demo=true;
+  s.settings.name=""; s.budgets={Home:1100,Food:500,Transport:220,Health:140,Family:170,
+    Personal:140,Fun:150,Giving:60,Savings:260,Debt:220,Other:80};
+  s.incomes=[
+    {id:uid(),date:thisMonthDay(4),source:"Main salary",amount:2790,frequency:"monthly"},
+    {id:uid(),date:thisMonthDay(16),source:"Weekend tutoring",amount:420,frequency:"monthly"}];
+  s.bills=[
+    {id:uid(),name:"Rent share",amount:940,dueDate:thisMonthDay(6),category:"Home",frequency:"monthly",autopay:true,paid:true},
+    {id:uid(),name:"Electricity",amount:86.40,dueDate:addDays(todayStr(),3),category:"Home",frequency:"monthly",autopay:true,paid:false},
+    {id:uid(),name:"Internet",amount:59.99,dueDate:addDays(todayStr(),6),category:"Home",frequency:"monthly",autopay:true,paid:false},
+    {id:uid(),name:"Cell phone",amount:44.50,dueDate:addDays(todayStr(),9),category:"Personal",frequency:"monthly",autopay:false,paid:false},
+    {id:uid(),name:"Car insurance",amount:132,dueDate:addDays(todayStr(),13),category:"Transport",frequency:"monthly",autopay:true,paid:false},
+    {id:uid(),name:"Gym membership",amount:38,dueDate:addDays(todayStr(),17),category:"Health",frequency:"monthly",autopay:true,paid:false}];
+  s.expenses=[
+    {id:uid(),date:thisMonthDay(3),category:"Food",amount:112.35,note:"Weekly groceries",method:"Debit card"},
+    {id:uid(),date:thisMonthDay(5),category:"Transport",amount:41.20,note:"Fuel",method:"Debit card"},
+    {id:uid(),date:thisMonthDay(8),category:"Food",amount:26.80,note:"Coffee with a friend",method:"Cash"},
+    {id:uid(),date:thisMonthDay(9),category:"Personal",amount:58.00,note:"Skincare refill",method:"Credit card"},
+    {id:uid(),date:thisMonthDay(11),category:"Family",amount:74.60,note:"Gift for Mom",method:"Debit card"},
+    {id:uid(),date:thisMonthDay(12),category:"Food",amount:93.15,note:"Groceries and pantry staples",method:"Debit card"},
+    {id:uid(),date:thisMonthDay(14),category:"Fun",amount:32.00,note:"Movie tickets",method:"Credit card"},
+    {id:uid(),date:thisMonthDay(15),category:"Health",amount:24.75,note:"Pharmacy",method:"Debit card"}];
+  s.goals=[
+    {id:uid(),name:"Emergency cushion",target:3500,saved:1420,targetDate:addDays(todayStr(),240)},
+    {id:uid(),name:"Weekend in the mountains",target:950,saved:410,targetDate:addDays(todayStr(),120)},
+    {id:uid(),name:"New laptop",target:1450,saved:565,targetDate:addDays(todayStr(),180)}];
+  s.debts=[
+    {id:uid(),name:"Store card",balance:742,original:1150,apr:24.99,minimum:32},
+    {id:uid(),name:"Everyday credit card",balance:1865,original:2500,apr:19.99,minimum:54},
+    {id:uid(),name:"Personal loan",balance:3280,original:5000,apr:11.50,minimum:96}];
+  s.noSpend=[thisMonthDay(2),thisMonthDay(7),thisMonthDay(10),thisMonthDay(13)];
+  s.payday={frequency:"biweekly",nextDate:addDays(todayStr(),11),amount:1740,
+    split:{bills:45,spending:30,savings:15,debt:10}};
+  s.challenge={weeks:[1,2,3,4,5,6,7,8,9,10,11,12]};
+  s.extraDebt=150;
+  s.reviewNotes="Demo note: groceries stayed calmer this month. Next month, move a little more to the emergency cushion.";
+  s.bonus={
+    goals2027:{target:6000,saved:850,debtFreeDate:addDays(todayStr(),330),startMonth:"2027-01"},
+    subscriptions:[
+      {id:uid(),name:"Music streaming",amount:11.99,renewalDate:addDays(todayStr(),9),frequency:"monthly",reminder:true},
+      {id:uid(),name:"Cloud photo storage",amount:29.99,renewalDate:addDays(todayStr(),40),frequency:"yearly",reminder:true}],
+    assets:[
+      {id:uid(),name:"Everyday bank account",amount:2140},
+      {id:uid(),name:"Savings account",amount:1420}],
+    liabilities:[{id:uid(),name:"Buy-now-pay-later balance",amount:180}],
+    netWorthSnapshot:null,
+    wishlist:[{id:uid(),name:"Ceramic dinner set",price:89,waitUntil:addDays(todayStr(),21),bought:false}],
+    gifts:[{id:uid(),person:"Mom",occasion:"Birthday",budget:75,spent:24.60,date:addDays(todayStr(),45)}],
+    envelopes:[5,10,15,20,25],
+    emergency:{essentials:1850,months:6,saved:1420,overMonths:12}
+  };
+  s.moneyMap={ startingBalance:1850, buffer:600, dailySpend:42,
+    whatIfMode:"none", whatIfAmount:0, whatIfDate:"" };
+  return s;
+}
+var state;
+function load(){
+  try{
+    var raw=__demoStore.getItem(KEY);
+    if(!raw){
+      var oldRaw=__demoStore.getItem(OLD_KEY);
+      if(oldRaw){ raw=oldRaw; }
+    }
+    if(raw){ state=normalize(JSON.parse(raw)); advancePayday(); save(); return; }
+  }catch(e){ saveWarned=true;
+    setTimeout(function(){ toast("Warning: this browser could not load saved data. Your changes may not be saved here — please download a backup from Settings.",9000); },600); }
+  state=demoState(); advancePayday(); save();
+}
+function normalize(s){
+  var base=emptyState(); if(!s||typeof s!=="object") return base;
+  Object.keys(base).forEach(function(k){ if(s[k]!==undefined) base[k]=s[k]; });
+  base.settings=Object.assign(emptyState().settings,s.settings||{});
+  base.payday=Object.assign(emptyState().payday,s.payday||{});
+  base.payday.split=Object.assign({bills:45,spending:30,savings:15,debt:10},(s.payday||{}).split||{});
+  var anchorDay=parseInt(base.payday.anchorDay,10);
+  base.payday.anchorDay=(anchorDay>=1&&anchorDay<=31)?anchorDay
+    :(base.payday.nextDate?parseD(base.payday.nextDate).getDate():1);
+  if(!Array.isArray(base.categories)||!base.categories.length) base.categories=DEFAULT_CATEGORIES.slice();
+  ["incomes","bills","expenses","goals","debts","noSpend"].forEach(function(k){
+    if(!Array.isArray(base[k])) base[k]=[]; });
+  base.bills.forEach(function(b){
+    if(!Array.isArray(b.paidHistory)) b.paidHistory=[];
+    if(b.paid&&b.dueDate&&b.paidHistory.indexOf(b.dueDate)===-1) b.paidHistory.push(b.dueDate);
+  });
+  if(!base.challenge||!Array.isArray(base.challenge.weeks)) base.challenge={weeks:[]};
+  var emm=emptyMoneyMap();
+  if(!base.moneyMap||typeof base.moneyMap!=="object") base.moneyMap=emm;
+  else{
+    base.moneyMap=Object.assign(emm,base.moneyMap);
+    base.moneyMap.startingBalance=num(base.moneyMap.startingBalance);
+    base.moneyMap.buffer=Math.max(0,num(base.moneyMap.buffer));
+    base.moneyMap.dailySpend=(base.moneyMap.dailySpend===null||
+      base.moneyMap.dailySpend===""||base.moneyMap.dailySpend===undefined)
+      ?null:Math.max(0,num(base.moneyMap.dailySpend));
+    if(["none","saving","expense"].indexOf(base.moneyMap.whatIfMode)===-1)
+      base.moneyMap.whatIfMode="none";
+    base.moneyMap.whatIfAmount=Math.max(0,num(base.moneyMap.whatIfAmount));
+    if(typeof base.moneyMap.whatIfDate!=="string") base.moneyMap.whatIfDate="";
+  }
+  var eb=emptyBonus();
+  if(!base.bonus||typeof base.bonus!=="object") base.bonus=eb;
+  else{
+    base.bonus.goals2027=Object.assign(eb.goals2027,base.bonus.goals2027||{});
+    base.bonus.emergency=Object.assign(eb.emergency,base.bonus.emergency||{});
+    ["subscriptions","assets","liabilities","wishlist","gifts","envelopes"].forEach(function(k){
+      if(!Array.isArray(base.bonus[k])) base.bonus[k]=[]; });
+    if(base.bonus.netWorthSnapshot!==null&&
+       (typeof base.bonus.netWorthSnapshot!=="object"||!base.bonus.netWorthSnapshot.date))
+      base.bonus.netWorthSnapshot=null;
+  }
+  return base;
+}
+function save(){
+  try{ __demoStore.setItem(KEY,JSON.stringify(state)); saveWarned=false; return true; }
+  catch(e){
+    if(!saveWarned){ saveWarned=true;
+      toast("Warning: this browser could not save your data (storage may be full or blocked). Please download a backup from Settings now so you do not lose your numbers.",9000); }
+    return false;
+  }
+}
+function update(msg){ save(); render(); if(msg) toast(msg); }
+function currencyPrefix(){
+  var cur=String(state.settings.currency||"$").trim()||"$";
+  /* Multi-letter symbols read as words, so they take a space: "Rs 1,234.50".
+     Single-character symbols stay attached: "$1,234.50". */
+  return cur.length>1?cur+" ":cur;
+}
+function fmt(n){
+  var sign=n<0?"-":""; var abs=Math.abs(n);
+  return sign+currencyPrefix()+abs.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2});
+}
+function sum(list,fn){ return list.reduce(function(a,x){ return a+num(fn?fn(x):x); },0); }
+function inMonth(dateStr,ym){ return ymOf(dateStr)===ym; }
+function occurrencesInMonth(anchor,frequency,ym){
+  if(!anchor||!ym) return [];
+  if(frequency==="one-time"||!frequency) return inMonth(anchor,ym)?[anchor]:[];
+  if(ym<ymOf(anchor)) return [];
+  var out=[],d,guard=0;
+  if(frequency==="weekly"||frequency==="biweekly"){
+    var step=frequency==="weekly"?7:14; d=anchor;
+    while(d<ym+"-01"&&guard<3000){ d=addDays(d,step); guard++; }
+    while(ymOf(d)===ym&&guard<3200){ out.push(d); d=addDays(d,step); guard++; }
+    return out;
+  }
+  if(frequency==="semi-monthly"){
+    [15,daysInMonth(ym)].forEach(function(day){
+      var ds=ym+"-"+pad(day); if(ds>=anchor) out.push(ds); });
+    return out;
+  }
+  var stepM=frequency==="quarterly"?3:(frequency==="yearly"?12:1);
+  var diff=monthDiff(ymOf(anchor),ym);
+  if(diff<0||diff%stepM!==0) return [];
+  var day=Math.min(parseD(anchor).getDate(),daysInMonth(ym));
+  return [ym+"-"+pad(day)];
+}
+function incomeOccurrences(ym){
+  var out=[];
+  state.incomes.forEach(function(i){
+    occurrencesInMonth(i.date,i.frequency,ym).forEach(function(ds){
+      var c=Object.assign({},i); c.date=ds; c.occurrenceDate=ds; out.push(c); });
+  });
+  return out.sort(function(a,b){ return a.date.localeCompare(b.date); });
+}
+function isBillPaid(b,ds){
+  return (Array.isArray(b.paidHistory)&&b.paidHistory.indexOf(ds)!==-1)||(!!b.paid&&ds===b.dueDate);
+}
+/* One shared overdue rule for Bills Due, Today, Payday Plan and Money Map, so
+   they can never disagree: a bill counts as overdue only when an unpaid
+   occurrence falls earlier in the current month. Older unpaid occurrences
+   (for example a rent date first entered months ago and never ticked Paid)
+   are not counted as overdue anywhere. */
+function isOverdueBill(ds,paid){
+  var today=todayStr();
+  return !paid&&ds<today&&ymOf(ds)===ymOf(today);
+}
+function billOccurrencesIn(ym){
+  var out=[];
+  state.bills.forEach(function(b){
+    occurrencesInMonth(b.dueDate,b.frequency,ym).forEach(function(ds){
+      var c=Object.assign({},b); c.dueDate=ds; c.occurrenceDate=ds; c.paid=isBillPaid(b,ds);
+      out.push(c); });
+  });
+  return out.sort(function(a,b){ return a.dueDate.localeCompare(b.dueDate); });
+}
+function nextBillOccurrence(b){
+  var today=todayStr();
+  if(b.frequency==="one-time"||!b.frequency)
+    return {dueDate:b.dueDate,paid:isBillPaid(b,b.dueDate)};
+  var ym=ymOf(today)<ymOf(b.dueDate)?ymOf(b.dueDate):ymOf(today);
+  for(var k=0;k<36;k++){
+    var dates=occurrencesInMonth(b.dueDate,b.frequency,addMonthsYM(ym,k));
+    for(var j=0;j<dates.length;j++){
+      var ds=dates[j];
+      if(!isBillPaid(b,ds)) return {dueDate:ds,paid:false};
+      if(ds>=today&&k>0) return {dueDate:ds,paid:true};
+    }
+  }
+  return {dueDate:b.dueDate,paid:isBillPaid(b,b.dueDate)};
+}
+function incomeIn(ym){ return sum(incomeOccurrences(ym),function(i){return i.amount;}); }
+function spentIn(ym){ return sum(state.expenses.filter(function(e){return inMonth(e.date,ym);}),function(e){return e.amount;}); }
+function billsIn(ym){ return billOccurrencesIn(ym); }
+function toast(msg,duration){
+  var t=document.getElementById("toast"); t.textContent=msg; t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(function(){ t.classList.remove("show"); },duration||2600);
+}
+function showConfirm(title,text,action){
+  document.getElementById("modalTitle").textContent=title;
+  document.getElementById("modalText").textContent=text;
+  modalAction=action;
+  document.getElementById("overlay").classList.add("open");
+  document.getElementById("modalYes").focus();
+}
+function closeModal(){ document.getElementById("overlay").classList.remove("open"); modalAction=null; }
+document.getElementById("modalYes").addEventListener("click",function(){
+  var a=modalAction; closeModal(); if(a) a();
+});
+document.getElementById("overlay").addEventListener("click",function(e){ if(e.target===this) closeModal(); });
+
+/* ---------- shared UI helpers ---------- */
+function go(r){ route=r; editing={type:null,id:null}; render(); window.scrollTo(0,0); }
+function head(title,sub){ return '<div class="page-head"><h2>'+title+'</h2>'+(sub?'<p>'+sub+'</p>':'')+'</div>'; }
+function statCard(label,value,sub,cls){ return '<div class="card stat '+(cls||'')+'"><div class="label">'+label+
+  '</div><div class="value">'+value+'</div><div class="sub">'+(sub||'')+'</div></div>'; }
+function pctBar(used,planned){
+  var p=planned>0?Math.min(100,(used/planned)*100):(used>0?100:0);
+  var cls=planned>0&&used>planned?"red":(planned>0&&used/planned>=0.85?"amber":"");
+  return '<div class="bar" role="progressbar" aria-valuenow="'+Math.round(p)+'" aria-valuemin="0" aria-valuemax="100"><i class="'+cls+'" style="width:'+p+'%"></i></div>';
+}
+function catOptions(selected){
+  return state.categories.map(function(c){
+    return '<option value="'+esc(c)+'"'+(c===selected?" selected":"")+'>'+esc(c)+'</option>'; }).join("");
+}
+function freqOptions(selected,list){
+  return list.map(function(f){ return '<option value="'+f+'"'+(f===selected?" selected":"")+'>'+
+    f.charAt(0).toUpperCase()+f.slice(1)+'</option>'; }).join("");
+}
+function field(label,inner){ return '<label><span>'+label+'</span>'+inner+'</label>'; }
+function editDelete(type,id){
+  return '<button class="btn small-btn" type="button" onclick="startEdit(\''+type+'\',\''+id+'\')">Edit</button>'+
+         '<button class="btn small-btn danger" type="button" onclick="confirmDelete(\''+type+'\',\''+id+'\')">Delete</button>';
+}
+function collection(type){
+  if(state.bonus&&Array.isArray(state.bonus[type])) return state.bonus[type];
+  return state[type]||[];
+}
+function findItem(type,id){ return collection(type).filter(function(x){return x.id===id;})[0]; }
+function startEdit(type,id){ editing={type:type,id:id}; render();
+  var f=document.querySelector('form[data-type="'+type+'"]')||document.querySelector("form");
+  if(f) f.scrollIntoView({behavior:"smooth",block:"start"}); }
+function cancelEdit(){ editing={type:null,id:null}; render(); }
+function confirmDelete(type,id){
+  var item=findItem(type,id);
+  var name=item?(item.name||item.item||item.person||item.source||item.note||item.category||"this item"):"this item";
+  showConfirm("Delete this item?","“"+name+"” will be removed. This cannot be undone.",function(){
+    if(state.bonus&&Array.isArray(state.bonus[type]))
+      state.bonus[type]=state.bonus[type].filter(function(x){return x.id!==id;});
+    else state[type]=state[type].filter(function(x){return x.id!==id;});
+    editing={type:null,id:null}; update("Deleted.");
+  });
+}
+function formData(form){ var d={}; new FormData(form).forEach(function(v,k){ d[k]=v; }); return d; }
+function sortedBy(list,key,desc){ return list.slice().sort(function(a,b){
+  return desc?String(b[key]).localeCompare(String(a[key])):String(a[key]).localeCompare(String(b[key])); }); }
+
+/* ---------- Today ---------- */
+function viewToday(){
+  var ym=curYM(), inc=incomeIn(ym), spent=spentIn(ym);
+  var mb=billsIn(ym);
+  var paid=sum(mb.filter(function(b){return b.paid;}),function(b){return b.amount;});
+  var still=sum(mb.filter(function(b){return !b.paid;}),function(b){return b.amount;});
+  var available=inc-spent-paid-still;
+  var payday=state.payday.nextDate;
+  var endOfMonth=ym+"-"+pad(daysInMonth(ym));
+  var horizon=(payday&&payday>todayStr())?payday:endOfMonth;
+  var daysLeft=Math.max(1,daysBetween(todayStr(),horizon));
+  var safe=available>0?available/daysLeft:0;
+  var nextBills=billsIn(ym).concat(billsIn(addMonthsYM(ym,1))).filter(function(b){return !b.paid;}).slice(0,5);
+  var byCat={}; state.expenses.filter(function(e){return inMonth(e.date,ym);})
+    .forEach(function(e){ byCat[e.category]=(byCat[e.category]||0)+num(e.amount); });
+  var topCats=Object.keys(byCat).sort(function(a,b){return byCat[b]-byCat[a];}).slice(0,5);
+  var goalSaved=sum(state.goals,function(g){return g.saved;});
+  var goalTarget=sum(state.goals,function(g){return g.target;});
+  var debtTotal=sum(state.debts,function(d){return d.balance;});
+  var name=state.settings.name;
+  var html=head(name?"Hello, "+esc(name):"Your money, at a glance",
+    "A calm look at "+monthLabel(ym)+". Safe to spend is an estimate until "+fmtDate(horizon)+".");
+  if(available<0) html+='<div class="alert red">Your plan is over by '+fmt(Math.abs(available))+
+    ' this month. Look at Bills Due and Monthly Plan to gently rebalance.</div>';
+  html+='<div class="grid cols4">'
+    +statCard("Money available (estimate)",'<span class="'+(available<0?"neg":"")+'">'+fmt(available)+'</span>',
+      "Income minus spending and all bills due this month","hero")
+    +statCard("Safe to spend per day",fmt(safe),"For the next "+daysLeft+" day"+(daysLeft===1?"":"s"))
+    +statCard("Income this month",fmt(inc),"Next payday: "+fmtDate(payday))
+    +statCard("Bills still due",fmt(still),fmt(paid)+" already paid")
+    +'</div>';
+  html+='<div class="grid cols3 mt">'
+    +statCard("Spent this month",fmt(spent),"Across "+state.expenses.filter(function(e){return inMonth(e.date,ym);}).length+" expenses")
+    +statCard("Savings goals",fmt(goalSaved),"of "+fmt(goalTarget)+" saved so far")
+    +statCard("Debt remaining",fmt(debtTotal),state.debts.length+" debt"+(state.debts.length===1?"":"s")+" being paid down")
+    +'</div>';
+  if(goalTarget>0) html+='<div class="card mt"><h3>Savings progress</h3>'+pctBar(goalSaved,goalTarget)+
+    '<div class="muted small">'+Math.round(goalSaved/goalTarget*100)+'% of your goals reached. Keep going, softly.</div></div>';
+  html+='<div class="grid cols2 mt"><div class="card"><h3>Next bills due</h3>';
+  if(!nextBills.length) html+='<p class="muted">No unpaid bills. Lovely and clear.</p>';
+  else html+='<div class="list">'+nextBills.map(function(b){
+    var overdue=isOverdueBill(b.dueDate,b.paid);
+    return '<div class="item"><div class="main"><div class="name">'+esc(b.name)+
+      (overdue?'<span class="badge red">Overdue</span>':'')+(b.autopay?'<span class="badge sage">Autopay</span>':'')+
+      '</div><div class="meta">Due '+fmtDate(b.dueDate)+' · '+esc(b.category)+'</div></div>'+
+      '<div class="amt">'+fmt(b.amount)+'</div>'+
+      '<button class="btn small-btn" type="button" onclick="togglePaid(\''+b.id+'\',\''+b.dueDate+'\')">Mark paid</button></div>';
+  }).join("")+'</div>';
+  html+='<div class="form-actions"><button class="btn" type="button" onclick="go(\'bills\')">See all bills</button></div></div>';
+  html+='<div class="card"><h3>Top spending categories</h3>';
+  if(!topCats.length) html+='<p class="muted">No spending recorded this month yet.</p>';
+  else html+=topCats.map(function(c){
+    return '<div class="chart-row"><div class="row spread"><span>'+esc(c)+'</span><strong>'+fmt(byCat[c])+'</strong></div>'+
+      pctBar(byCat[c],Math.max(byCat[topCats[0]],1))+'</div>'; }).join("");
+  html+='</div></div>';
+  html+='<div class="card mt"><h3>Quick add expense</h3>'+
+    '<form onsubmit="return quickExpense(event)"><div class="fields">'
+    +field("Amount",'<input name="amount" type="number" min="0" step="0.01" required inputmode="decimal" placeholder="0.00">')
+    +field("Category",'<select name="category">'+catOptions("Food")+'</select>')
+    +field("Note",'<input name="note" type="text" placeholder="What was it for?">')
+    +field("Date",'<input name="date" type="date" value="'+todayStr()+'" required>')
+    +'</div><div class="form-actions"><button class="btn primary" type="submit">Add expense</button></div></form></div>';
+  return html;
+}
+function quickExpense(ev){ ev.preventDefault(); var d=formData(ev.target);
+  state.expenses.push({id:uid(),date:d.date,category:d.category,amount:num(d.amount),
+    note:d.note||"",method:"Debit card"});
+  update("Expense added."); return false; }
+function togglePaid(id,ds){ var b=findItem("bills",id); if(!b) return;
+  ds=ds||nextBillOccurrence(b).dueDate;
+  if(!Array.isArray(b.paidHistory)) b.paidHistory=[];
+  var i=b.paidHistory.indexOf(ds), nowPaid;
+  if(i===-1){ b.paidHistory.push(ds); nowPaid=true; }
+  else { b.paidHistory.splice(i,1); nowPaid=false; }
+  if(ds===b.dueDate) b.paid=nowPaid;
+  update(nowPaid?"Bill marked paid. Well done.":"Bill marked unpaid."); }
+
+/* ---------- Money In ---------- */
+function monthlyEquivalent(amount,freq){
+  var m={weekly:52/12,biweekly:26/12,"semi-monthly":2,monthly:1,"one-time":0};
+  return num(amount)*(m[freq]!==undefined?m[freq]:1);
+}
+function viewMoney(){
+  var ym=curYM(), inc=incomeIn(ym);
+  var est=sum(state.incomes,function(i){return monthlyEquivalent(i.amount,i.frequency);});
+  var ed=editing.type==="incomes"?findItem("incomes",editing.id):null;
+  var html=head("Money In","Every paycheck and payment, in one gentle list.");
+  html+='<div class="grid cols3">'
+    +statCard("Received this month",fmt(inc),monthLabel(ym))
+    +statCard("Estimated monthly income",fmt(est),"Based on how often each payment arrives")
+    +statCard("Next payday",fmtDate(state.payday.nextDate),
+      state.payday.frequency+" · "+fmt(state.payday.amount)+" expected")
+    +'</div>';
+  html+='<div class="card mt"><h3>'+(ed?"Edit income":"Add income")+'</h3>'+
+    '<form onsubmit="return saveIncome(event)"><div class="fields">'
+    +field("Source",'<input name="source" required value="'+esc(ed?ed.source:"")+'" placeholder="e.g. Salary, tutoring, shop sales">')
+    +field("Amount",'<input name="amount" type="number" min="0" step="0.01" required inputmode="decimal" value="'+(ed?ed.amount:"")+'" placeholder="0.00">')
+    +field("Date",'<input name="date" type="date" required value="'+(ed?ed.date:todayStr())+'">')
+    +field("How often",'<select name="frequency">'+freqOptions(ed?ed.frequency:"monthly",
+      ["weekly","biweekly","semi-monthly","monthly","one-time"])+'</select>')
+    +'</div><div class="form-actions"><button class="btn primary" type="submit">'+(ed?"Save changes":"Add income")+'</button>'
+    +(ed?'<button class="btn" type="button" onclick="cancelEdit()">Cancel</button>':'')+'</div></form></div>';
+  html+='<div class="card mt"><h3>Your income</h3>';
+  if(!state.incomes.length) html+='<div class="empty">No income yet. Add your first paycheck above.</div>';
+  else html+='<div class="list">'+sortedBy(state.incomes,"date",true).map(function(i){
+    return '<div class="item"><div class="main"><div class="name">'+esc(i.source)+'</div>'+
+      '<div class="meta">'+fmtDate(i.date)+' · '+esc(i.frequency)+'</div></div>'+
+      '<div class="amt">'+fmt(i.amount)+'</div>'+editDelete("incomes",i.id)+'</div>'; }).join("")+'</div>';
+  return html+'</div>';
+}
+function saveIncome(ev){ ev.preventDefault(); var d=formData(ev.target);
+  var rec={date:d.date,source:d.source.trim(),amount:num(d.amount),frequency:d.frequency};
+  if(editing.type==="incomes"){ Object.assign(findItem("incomes",editing.id),rec); editing={type:null,id:null}; update("Income updated."); }
+  else { rec.id=uid(); state.incomes.push(rec); update("Income added."); }
+  return false; }
+
+/* ---------- Bills Due ---------- */
+function viewBills(){
+  var ym=curYM(), mb=billsIn(ym);
+  var due=sum(mb,function(b){return b.amount;});
+  var paid=sum(mb.filter(function(b){return b.paid;}),function(b){return b.amount;});
+  var ed=editing.type==="bills"?findItem("bills",editing.id):null;
+  var html=head("Bills Due","Know what is coming, and when — no surprises.");
+  html+='<div class="grid cols3">'
+    +statCard("Due this month",fmt(due),mb.length+" bill"+(mb.length===1?"":"s")+" in "+monthLabel(ym))
+    +statCard("Already paid",fmt(paid),due>0?Math.round(paid/due*100)+"% of this month's bills":"")
+    +statCard("Still to pay",fmt(due-paid),"Keep this amount aside")
+    +'</div>';
+  html+='<div class="card mt"><h3>'+(ed?"Edit bill":"Add a bill")+'</h3>'+
+    '<form onsubmit="return saveBill(event)"><div class="fields">'
+    +field("Bill name",'<input name="name" required value="'+esc(ed?ed.name:"")+'" placeholder="e.g. Electricity">')
+    +field("Amount",'<input name="amount" type="number" min="0" step="0.01" required inputmode="decimal" value="'+(ed?ed.amount:"")+'" placeholder="0.00">')
+    +field("Due date",'<input name="dueDate" type="date" required value="'+(ed?ed.dueDate:addDays(todayStr(),7))+'">')
+    +field("Category",'<select name="category">'+catOptions(ed?ed.category:"Home")+'</select>')
+    +field("How often",'<select name="frequency">'+freqOptions(ed?ed.frequency:"monthly",
+      ["weekly","biweekly","monthly","quarterly","yearly","one-time"])+'</select>')
+    +'<label class="check-label"><input name="autopay" type="checkbox"'+(ed&&ed.autopay?" checked":"")+'><span>Autopay is on</span></label>'
+    +'</div><div class="form-actions"><button class="btn primary" type="submit">'+(ed?"Save changes":"Add bill")+'</button>'
+    +(ed?'<button class="btn" type="button" onclick="cancelEdit()">Cancel</button>':'')+'</div></form></div>';
+  html+='<div class="card mt"><h3>All bills</h3>';
+  if(!state.bills.length) html+='<div class="empty">No bills yet. Add your first bill above.</div>';
+  else html+='<div class="list">'+sortedBy(state.bills,"dueDate").map(function(orig){
+    var nxt=nextBillOccurrence(orig);
+    var b=Object.assign({},orig); b.dueDate=nxt.dueDate; b.paid=nxt.paid;
+    var overdue=isOverdueBill(b.dueDate,b.paid);
+    var soon=!b.paid&&!overdue&&daysBetween(todayStr(),b.dueDate)>=0&&daysBetween(todayStr(),b.dueDate)<=7;
+    return '<div class="item"><label class="check-label" style="min-height:44px">'+
+      '<input type="checkbox" '+(b.paid?"checked":"")+' onchange="togglePaid(\''+b.id+'\',\''+b.dueDate+'\')" aria-label="Mark '+esc(b.name)+' as paid"></label>'+
+      '<div class="main"><div class="name">'+esc(b.name)+
+      (b.paid?'<span class="badge sage">Paid</span>':overdue?'<span class="badge red">Overdue</span>':
+        soon?'<span class="badge amber">Due soon</span>':'')+
+      (b.autopay?'<span class="badge">Autopay</span>':'')+'</div>'+
+      '<div class="meta">Due '+fmtDate(b.dueDate)+' · '+esc(b.category)+' · '+esc(b.frequency)+'</div></div>'+
+      '<div class="amt">'+fmt(b.amount)+'</div>'+editDelete("bills",b.id)+'</div>'; }).join("")+'</div>';
+  html+='<p class="muted small mt">Repeating bills move to their next due date by themselves, and your paid history is kept for Monthly Review.</p>';
+  return html+'</div>';
+}
+function saveBill(ev){ ev.preventDefault(); var d=formData(ev.target);
+  var rec={name:d.name.trim(),amount:num(d.amount),dueDate:d.dueDate,category:d.category,
+    frequency:d.frequency,autopay:!!d.autopay};
+  if(editing.type==="bills"){ Object.assign(findItem("bills",editing.id),rec); editing={type:null,id:null}; update("Bill updated."); }
+  else { rec.id=uid(); rec.paid=false; rec.paidHistory=[]; state.bills.push(rec); update("Bill added."); }
+  return false; }
+
+/* ---------- Spending ---------- */
+function viewSpending(){
+  var list=state.expenses.filter(function(e){
+    if(spendMonth&&!inMonth(e.date,spendMonth)) return false;
+    if(spendCat!=="All"&&e.category!==spendCat) return false;
+    if(spendSearch){ var q=spendSearch.toLowerCase();
+      if((e.note+" "+e.category+" "+e.method).toLowerCase().indexOf(q)===-1) return false; }
+    return true;
+  });
+  var total=sum(list,function(e){return e.amount;});
+  var ym=spendMonth||curYM();
+  var elapsed=ym===curYM()?new Date().getDate():daysInMonth(ym);
+  var daily=total/Math.max(1,elapsed);
+  var byCat={}; list.forEach(function(e){ byCat[e.category]=(byCat[e.category]||0)+num(e.amount); });
+  var biggest=Object.keys(byCat).sort(function(a,b){return byCat[b]-byCat[a];})[0];
+  var ed=editing.type==="expenses"?findItem("expenses",editing.id):null;
+  var methods=["Debit card","Credit card","Cash","Bank transfer","Other"];
+  var html=head("Spending","Small entries, honest totals. No judgment — just clarity.");
+  html+='<div class="grid cols3">'
+    +statCard("Total shown",fmt(total),list.length+" expense"+(list.length===1?"":"s"))
+    +statCard("Daily average",fmt(daily),"Over "+elapsed+" day"+(elapsed===1?"":"s"))
+    +statCard("Biggest category",biggest?esc(biggest):"—",biggest?fmt(byCat[biggest]):"Nothing recorded yet")
+    +'</div>';
+  html+='<div class="card mt"><h3>'+(ed?"Edit expense":"Add expense")+'</h3>'+
+    '<form onsubmit="return saveExpense(event)"><div class="fields">'
+    +field("Amount",'<input name="amount" type="number" min="0" step="0.01" required inputmode="decimal" value="'+(ed?ed.amount:"")+'" placeholder="0.00">')
+    +field("Category",'<select name="category">'+catOptions(ed?ed.category:"Food")+'</select>')
+    +field("Date",'<input name="date" type="date" required value="'+(ed?ed.date:todayStr())+'">')
+    +field("Note",'<input name="note" value="'+esc(ed?ed.note:"")+'" placeholder="What was it for?">')
+    +field("Paid with",'<select name="method">'+methods.map(function(m){
+        return '<option'+(ed&&ed.method===m?" selected":"")+'>'+m+'</option>'; }).join("")+'</select>')
+    +'</div><div class="form-actions"><button class="btn primary" type="submit">'+(ed?"Save changes":"Add expense")+'</button>'
+    +(ed?'<button class="btn" type="button" onclick="cancelEdit()">Cancel</button>':'')+'</div></form></div>';
+  html+='<div class="card mt"><h3>Find expenses</h3><div class="fields" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px">'
+    +field("Search",'<input type="search" value="'+esc(spendSearch)+'" placeholder="Search notes…" oninput="spendSearch=this.value;renderListOnly()">')
+    +field("Category",'<select onchange="spendCat=this.value;render()"><option'+(spendCat==="All"?" selected":"")+'>All</option>'+catOptions(spendCat)+'</select>')
+    +field("Month (empty = all)",'<input type="month" value="'+spendMonth+'" onchange="spendMonth=this.value;render()">')
+    +'</div><div class="form-actions"><button class="btn small-btn" type="button" onclick="spendSearch=\'\';spendCat=\'All\';spendMonth=\'\';render()">Clear filters</button></div>'
+    +'<div id="spendList">'+spendListHtml(list)+'</div></div>';
+  return html;
+}
+function spendListHtml(list){
+  if(!list.length) return '<div class="empty">No expenses match. Try clearing the filters, or add one above.</div>';
+  return '<div class="list">'+sortedBy(list,"date",true).map(function(e){
+    return '<div class="item"><div class="main"><div class="name">'+esc(e.note||e.category)+'</div>'+
+      '<div class="meta">'+fmtDate(e.date)+' · '+esc(e.category)+' · '+esc(e.method)+'</div></div>'+
+      '<div class="amt">'+fmt(e.amount)+'</div>'+editDelete("expenses",e.id)+'</div>'; }).join("")+'</div>';
+}
+function renderListOnly(){
+  var el=document.getElementById("spendList"); if(!el){ render(); return; }
+  var list=state.expenses.filter(function(e){
+    if(spendMonth&&!inMonth(e.date,spendMonth)) return false;
+    if(spendCat!=="All"&&e.category!==spendCat) return false;
+    if(spendSearch&&(e.note+" "+e.category+" "+e.method).toLowerCase().indexOf(spendSearch.toLowerCase())===-1) return false;
+    return true; });
+  el.innerHTML=spendListHtml(list);
+}
+function saveExpense(ev){ ev.preventDefault(); var d=formData(ev.target);
+  var rec={date:d.date,category:d.category,amount:num(d.amount),note:d.note.trim(),method:d.method};
+  if(editing.type==="expenses"){ Object.assign(findItem("expenses",editing.id),rec); editing={type:null,id:null}; update("Expense updated."); }
+  else { rec.id=uid(); state.expenses.push(rec); update("Expense added."); }
+  return false; }
+
+/* ---------- Monthly Plan ---------- */
+function monthSwitcher(ym,fn){
+  return '<div class="month-switch no-print">'+
+    '<button class="btn small-btn" type="button" aria-label="Previous month" onclick="'+fn+'(\''+addMonthsYM(ym,-1)+'\')">&larr;</button>'+
+    '<span class="serif">'+monthLabel(ym)+'</span>'+
+    '<button class="btn small-btn" type="button" aria-label="Next month" onclick="'+fn+'(\''+addMonthsYM(ym,1)+'\')">&rarr;</button>'+
+    '<label><span class="small muted">Jump to month</span><input type="month" value="'+ym+'" onchange="'+fn+'(this.value)"></label></div>';
+}
+function setPlanMonth(v){ if(v){ planMonth=v; render(); } }
+function viewPlan(){
+  var ym=planMonth||curYM();
+  var inc=incomeIn(ym);
+  var rows=state.categories.map(function(c){
+    var planned=num(state.budgets[c]);
+    var catBills=billsIn(ym).filter(function(b){return b.category===c;});
+    var paidBills=sum(catBills.filter(function(b){return b.paid;}),function(b){return b.amount;});
+    var stillDue=sum(catBills.filter(function(b){return !b.paid;}),function(b){return b.amount;});
+    var spent=sum(state.expenses.filter(function(e){return inMonth(e.date,ym)&&e.category===c;}),
+      function(e){return e.amount;});
+    return {c:c,planned:planned,paidBills:paidBills,stillDue:stillDue,spent:spent,
+      used:paidBills+spent,left:planned-paidBills-spent};
+  });
+  var plannedTotal=sum(rows,function(r){return r.planned;});
+  var usedTotal=sum(rows,function(r){return r.used;});
+  var over=rows.filter(function(r){return r.planned>0&&r.used>r.planned;});
+  var html=head("Monthly Plan","Give each category a gentle limit. Paid bills and spending count against it.");
+  html+='<div class="row spread mb">'+monthSwitcher(ym,"setPlanMonth")+'</div>';
+  if(over.length) html+='<div class="alert amber">'+over.length+' categor'+(over.length===1?"y is":"ies are")+
+    ' over plan: '+over.map(function(r){return esc(r.c);}).join(", ")+'. Adjust the plan or ease spending there.</div>';
+  html+='<div class="grid cols4">'
+    +statCard("Income",fmt(inc),monthLabel(ym))
+    +statCard("Planned",'<span id="planPlannedTotal">'+fmt(plannedTotal)+'</span>',inc>0?Math.round(plannedTotal/inc*100)+"% of income":"")
+    +statCard("Used so far",fmt(usedTotal),"Paid bills + spending")
+    +statCard("Income not planned",'<span id="planUnplanned" class="'+(inc-plannedTotal<0?"neg":"")+'">'+fmt(inc-plannedTotal)+'</span>',
+      inc-plannedTotal<0?"Your plan is bigger than income":"Free to save or assign")
+    +'</div>';
+  html+='<div class="card mt"><table class="plan-table"><thead><tr><th>Category</th><th class="num">Planned</th>'+
+    '<th class="num">Bills paid</th><th class="num">Spent</th><th class="num">Left</th><th class="no-print"></th></tr></thead><tbody>';
+  html+=rows.map(function(r){
+    var leftCls=r.left<0?"neg":(r.planned>0&&r.used/r.planned>=0.85?"warn-text":"good-text");
+    return '<tr><td class="cat-cell" data-label=""><strong>'+esc(r.c)+'</strong>'+pctBar(r.used,r.planned)+
+      '<span class="muted small">'+(r.planned>0?Math.round(r.used/r.planned*100)+"% used":"No plan set")+
+      (r.stillDue>0?" · "+fmt(r.stillDue)+" in bills still due":"")+'</span></td>'+
+      '<td class="num" data-label="Planned"><label><span class="small muted" style="display:none">Planned for '+esc(r.c)+'</span>'+
+      '<input class="plan-input" type="number" min="0" step="0.01" inputmode="decimal" aria-label="Planned amount for '+esc(r.c)+
+      '" value="'+r.planned+'" data-cat="'+esc(r.c)+'" data-used="'+r.used+'" onchange="setBudget(this.dataset.cat,this.value,this)" onkeydown="planTab(event,this)"></label></td>'+
+      '<td class="num" data-label="Bills paid">'+fmt(r.paidBills)+'</td>'+
+      '<td class="num" data-label="Spent">'+fmt(r.spent)+'</td>'+
+      '<td class="num '+leftCls+' left-cell" data-label="Left"><strong>'+fmt(r.left)+'</strong></td>'+
+      '<td class="no-print"><button class="btn small-btn danger" type="button" aria-label="Delete category '+esc(r.c)+
+      '" data-cat="'+esc(r.c)+'" onclick="confirmDeleteCategory(this.dataset.cat)">Delete</button></td></tr>';
+  }).join("");
+  html+='</tbody></table></div>';
+  html+='<div class="card mt no-print"><h3>Add a category</h3>'+
+    '<form onsubmit="return addCategory(event)"><div class="fields">'
+    +field("Category name",'<input name="name" required placeholder="e.g. Pets, School, Travel">')
+    +field("Planned amount",'<input name="planned" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0.00">')
+    +'</div><div class="form-actions"><button class="btn primary" type="submit">Add category</button></div></form></div>';
+  return html;
+}
+function setBudget(cat,val,input){
+  state.budgets[cat]=num(val); save();
+  /* Update in place: re-rendering here would destroy the focused input,
+     close the mobile keyboard and break Tab order. */
+  if(input){
+    var tr=input.closest?input.closest("tr"):null;
+    if(tr){
+      var used=num(input.getAttribute("data-used")), planned=num(val);
+      var left=tr.querySelector(".left-cell strong");
+      if(left) left.textContent=fmt(planned-used);
+      var bar=tr.querySelector(".bar i");
+      if(bar) bar.style.width=(planned>0?Math.min(100,used/planned*100):(used>0?100:0))+"%";
+    }
+  }
+  var plannedTotal=sum(state.categories,function(c){ return num(state.budgets[c]); });
+  var pt=document.getElementById("planPlannedTotal");
+  if(pt) pt.textContent=fmt(plannedTotal);
+  var un=document.getElementById("planUnplanned");
+  if(un){ var inc=incomeIn(planMonth||curYM()); un.textContent=fmt(inc-plannedTotal);
+    un.className=inc-plannedTotal<0?"neg":""; }
+}
+function planTab(ev,input){
+  if(ev.key!=="Tab") return;
+  var inputs=Array.prototype.slice.call(document.querySelectorAll(".plan-input"));
+  var i=inputs.indexOf(input);
+  var next=inputs[ev.shiftKey?i-1:i+1];
+  if(next){ ev.preventDefault(); next.focus(); if(next.select) next.select(); }
+}
+function addCategory(ev){ ev.preventDefault(); var d=formData(ev.target); var name=d.name.trim();
+  if(!name) return false;
+  if(state.categories.indexOf(name)!==-1){ toast("That category already exists."); return false; }
+  state.categories.push(name); state.budgets[name]=num(d.planned); update("Category added."); return false; }
+function confirmDeleteCategory(cat){
+  showConfirm("Delete category?","“"+cat+"” will be removed from your plan. Past expenses and bills keep their label.",function(){
+    state.categories=state.categories.filter(function(c){return c!==cat;});
+    delete state.budgets[cat]; update("Category deleted.");
+  });
+}
+
+/* ---------- Payday Plan ---------- */
+function semiMonthlyOnOrAfter(dateStr,strict){
+  var d=parseD(dateStr), ym=ymOf(dateStr);
+  var candidates=[ym+"-15",ym+"-"+pad(daysInMonth(ym)),
+    addMonthsYM(ym,1)+"-15"];
+  for(var i=0;i<candidates.length;i++){
+    if(strict?candidates[i]>dateStr:candidates[i]>=dateStr) return candidates[i];
+  }
+  return candidates[2];
+}
+/* Monthly dates keep their intended day: a payday on the 31st clamps to
+   Feb 28/29 for February only, then returns to the 31st in March. The
+   intended day is remembered in payday.anchorDay, because the clamped
+   February date alone no longer shows it. */
+function addMonthsAnchored(dateStr,months,anchorDay){
+  var ym=addMonthsYM(ymOf(dateStr),months);
+  var day=Math.min(anchorDay||parseD(dateStr).getDate(),daysInMonth(ym));
+  return ym+"-"+pad(day);
+}
+function nextPaydayAfter(dateStr,freq,anchorDay){
+  if(freq==="semi-monthly") return semiMonthlyOnOrAfter(dateStr,true);
+  var d=parseD(dateStr);
+  if(freq==="weekly") d.setDate(d.getDate()+7);
+  else if(freq==="biweekly") d.setDate(d.getDate()+14);
+  else return addMonthsAnchored(dateStr,1,anchorDay);
+  return dstr(d);
+}
+function prevPaydayBefore(dateStr,freq,anchorDay){
+  if(freq==="semi-monthly"){
+    var ym=ymOf(dateStr);
+    var candidates=[addMonthsYM(ym,-1)+"-"+pad(daysInMonth(addMonthsYM(ym,-1))),
+      ym+"-15",ym+"-"+pad(daysInMonth(ym))];
+    for(var i=candidates.length-1;i>=0;i--)
+      if(candidates[i]<dateStr) return candidates[i];
+    return candidates[0];
+  }
+  var d=parseD(dateStr);
+  if(freq==="weekly") d.setDate(d.getDate()-7);
+  else if(freq==="biweekly") d.setDate(d.getDate()-14);
+  else return addMonthsAnchored(dateStr,-1,anchorDay);
+  return dstr(d);
+}
+function advancePayday(){
+  var p=state&&state.payday; if(!p||!p.nextDate) return;
+  if(p.frequency==="semi-monthly") p.nextDate=semiMonthlyOnOrAfter(p.nextDate,false);
+  if(p.frequency==="monthly"&&!(p.anchorDay>=1&&p.anchorDay<=31))
+    p.anchorDay=parseD(p.nextDate).getDate();
+  var guard=0;
+  while(p.nextDate<todayStr()&&guard<600){
+    p.nextDate=nextPaydayAfter(p.nextDate,p.frequency,p.anchorDay); guard++;
+  }
+}
+function viewPayday(){
+  var p=state.payday;
+  var following=nextPaydayAfter(p.nextDate,p.frequency,p.anchorDay);
+  var dueBefore=billsIn(curYM()).concat(billsIn(addMonthsYM(curYM(),1)))
+    .filter(function(b){ return !b.paid&&b.dueDate<=p.nextDate; });
+  var dueTotal=sum(dueBefore,function(b){return b.amount;});
+  var split=p.split, splitTotal=num(split.bills)+num(split.spending)+num(split.savings)+num(split.debt);
+  var html=head("Payday Plan","Decide where this paycheck goes before it arrives.");
+  if(dueTotal>p.amount&&p.amount>0) html+='<div class="alert red">Bills due before payday ('+fmt(dueTotal)+
+    ') are more than this paycheck ('+fmt(p.amount)+'). You may need savings or a smaller extra payment this cycle.</div>';
+  else if(p.amount>0) html+='<div class="alert sage">Bills due before payday total '+fmt(dueTotal)+
+    ', leaving '+fmt(p.amount-dueTotal)+' of this paycheck for spending, savings and extra debt.</div>';
+  html+='<div class="card"><h3>Your pay schedule</h3><div class="fields" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px">'
+    +field("How often are you paid?",'<select onchange="setPayday(\'frequency\',this.value)">'+
+      freqOptions(p.frequency,["weekly","biweekly","semi-monthly","monthly"])+'</select>')
+    +field("Next payday",'<input type="date" value="'+p.nextDate+'" onchange="setPayday(\'nextDate\',this.value)">')
+    +field("Paycheck amount",'<input type="number" min="0" step="0.01" inputmode="decimal" value="'+p.amount+'" onchange="setPayday(\'amount\',this.value)">')
+    +'</div><p class="muted small">Following payday after that: <strong>'+fmtDate(following)+'</strong> ('+esc(p.frequency)+').</p></div>';
+  html+='<div class="grid cols2 mt"><div class="card"><h3>Bills due before payday</h3>';
+  if(!dueBefore.length) html+='<p class="muted">No unpaid bills due on or before '+fmtDate(p.nextDate)+'.</p>';
+  else html+='<div class="list">'+dueBefore.map(function(b){
+    return '<div class="item"><div class="main"><div class="name">'+esc(b.name)+
+      (isOverdueBill(b.dueDate,b.paid)?'<span class="badge red">Overdue</span>':'')+'</div>'+
+      '<div class="meta">Due '+fmtDate(b.dueDate)+' · '+esc(b.category)+'</div></div>'+
+      '<div class="amt">'+fmt(b.amount)+'</div></div>'; }).join("")+
+    '<div class="item"><div class="main"><strong>Total to keep aside</strong></div><div class="amt">'+fmt(dueTotal)+'</div></div></div>';
+  html+='</div><div class="card"><h3>Split this paycheck</h3>';
+  if(splitTotal!==100) html+='<div class="alert amber">Your split adds up to '+splitTotal+'%. Aim for 100% so every amount is assigned.</div>';
+  var parts=[["bills","Bills & essentials"],["spending","Spending"],["savings","Savings"],["debt","Extra debt payment"]];
+  html+=parts.map(function(part){
+    var pct=num(split[part[0]]); var amt=p.amount*pct/100;
+    return '<div class="row spread" style="padding:8px 0;border-bottom:1px solid var(--line)">'+
+      '<label style="flex:1;min-width:150px"><span>'+part[1]+' (%)</span>'+
+      '<input type="number" min="0" max="100" step="1" inputmode="numeric" value="'+pct+
+      '" onchange="setSplit(\''+part[0]+'\',this.value)" aria-label="'+part[1]+' percent"></label>'+
+      '<div class="amt serif" style="font-size:21px">'+fmt(amt)+'</div></div>';
+  }).join("");
+  html+='<p class="muted small mt">The starting split is 45% bills &amp; essentials, 30% spending, 15% savings and 10% extra debt payment. Adjust it to your life.</p></div></div>';
+  return html;
+}
+function setPayday(key,val){
+  state.payday[key]=(key==="amount")?num(val):val;
+  if(key==="nextDate"&&val) state.payday.anchorDay=parseD(val).getDate();
+  if(key==="frequency"&&val==="monthly"&&state.payday.nextDate)
+    state.payday.anchorDay=parseD(state.payday.nextDate).getDate();
+  if(key==="frequency"&&val==="semi-monthly")
+    state.payday.nextDate=semiMonthlyOnOrAfter(todayStr(),false);
+  advancePayday();
+  update("Payday plan updated.");
+}
+function setSplit(key,val){ state.payday.split[key]=num(val); update("Split updated."); }
+
+/* ---------- Goals ---------- */
+function viewGoals(){
+  var ed=editing.type==="goals"?findItem("goals",editing.id):null;
+  var saved=sum(state.goals,function(g){return g.saved;});
+  var target=sum(state.goals,function(g){return g.target;});
+  var html=head("Goals","Savings goals and sinking funds — future-you says thank you.");
+  html+='<div class="grid cols3">'
+    +statCard("Saved so far",fmt(saved),"Across "+state.goals.length+" goal"+(state.goals.length===1?"":"s"))
+    +statCard("Total target",fmt(target),target>0?Math.round(saved/target*100)+"% reached":"")
+    +statCard("Still to save",fmt(Math.max(0,target-saved)),"One deposit at a time")
+    +'</div>';
+  html+='<div class="card mt"><h3>'+(ed?"Edit goal":"Add a goal")+'</h3>'+
+    '<form onsubmit="return saveGoal(event)"><div class="fields">'
+    +field("Goal name",'<input name="name" required value="'+esc(ed?ed.name:"")+'" placeholder="e.g. Emergency cushion">')
+    +field("Target amount",'<input name="target" type="number" min="0" step="0.01" required inputmode="decimal" value="'+(ed?ed.target:"")+'" placeholder="0.00">')
+    +field("Already saved",'<input name="saved" type="number" min="0" step="0.01" inputmode="decimal" value="'+(ed?ed.saved:"")+'" placeholder="0.00">')
+    +field("Target date",'<input name="targetDate" type="date" value="'+(ed?ed.targetDate:addDays(todayStr(),180))+'">')
+    +'</div><div class="form-actions"><button class="btn primary" type="submit">'+(ed?"Save changes":"Add goal")+'</button>'
+    +(ed?'<button class="btn" type="button" onclick="cancelEdit()">Cancel</button>':'')+'</div></form></div>';
+  if(!state.goals.length) html+='<div class="empty mt">No goals yet. Add your first one above — even a small one counts.</div>';
+  else html+='<div class="grid cols2 mt">'+state.goals.map(function(g){
+    var remain=Math.max(0,g.target-g.saved);
+    var months=g.targetDate?Math.max(1,Math.ceil(daysBetween(todayStr(),g.targetDate)/30.44)):0;
+    var suggested=months?remain/months:0;
+    var pct=g.target>0?Math.round(g.saved/g.target*100):0;
+    return '<div class="card"><div class="row spread"><h3 style="margin:0">'+esc(g.name)+'</h3>'+
+      '<span class="badge sage">'+pct+'%</span></div>'+pctBar(g.saved,g.target)+
+      '<p class="muted small">'+fmt(g.saved)+' of '+fmt(g.target)+' · '+fmt(remain)+' to go'+
+      (g.targetDate?' · by '+fmtDate(g.targetDate):'')+
+      (remain>0&&months?' · save about <strong>'+fmt(suggested)+'/month</strong>':'')+
+      (remain===0?' · <strong class="good-text">Goal reached. Beautiful.</strong>':'')+'</p>'+
+      '<div class="row no-print"><label style="flex:1;min-width:120px"><span>Amount</span>'+
+      '<input type="number" min="0" step="0.01" inputmode="decimal" id="goalAmt-'+g.id+'" placeholder="0.00" aria-label="Deposit or withdraw amount for '+esc(g.name)+'"></label>'+
+      '<button class="btn small-btn primary" type="button" onclick="goalMove(\''+g.id+'\',1)">Deposit</button>'+
+      '<button class="btn small-btn" type="button" onclick="goalMove(\''+g.id+'\',-1)">Withdraw</button></div>'+
+      '<div class="form-actions no-print">'+editDelete("goals",g.id)+'</div></div>';
+  }).join("")+'</div>';
+  var weeks=state.challenge.weeks||[];
+  var chalSaved=sum(weeks,function(w){return w;});
+  html+='<div class="card mt"><h3>52-week savings challenge</h3>'+
+    '<p class="muted">Save the week number each week: week 1 = '+fmt(1)+', week 52 = '+fmt(52)+
+    '. Finish all 52 and you will have <strong>'+fmt(1378)+'</strong>. Tick each week as you save it.</p>'+
+    pctBar(chalSaved,1378)+'<p class="small"><strong>'+fmt(chalSaved)+'</strong> saved · '+weeks.length+
+    ' of 52 weeks done · '+fmt(1378-chalSaved)+' to go</p><div class="weeks">';
+  for(var w=1;w<=52;w++){
+    var done=weeks.indexOf(w)!==-1;
+    html+='<div class="week'+(done?" done":"")+'"><label><span class="wnum">Week '+w+'</span>'+
+      '<input type="checkbox" '+(done?"checked":"")+' onchange="toggleWeek('+w+')" aria-label="Week '+w+', save '+w+'">'+
+      '<span class="wamt">'+fmt(w)+'</span></label></div>';
+  }
+  html+='</div></div>';
+  return html;
+}
+function saveGoal(ev){ ev.preventDefault(); var d=formData(ev.target);
+  var rec={name:d.name.trim(),target:num(d.target),saved:num(d.saved),targetDate:d.targetDate};
+  if(editing.type==="goals"){ Object.assign(findItem("goals",editing.id),rec); editing={type:null,id:null}; update("Goal updated."); }
+  else { rec.id=uid(); state.goals.push(rec); update("Goal added."); }
+  return false; }
+function goalMove(id,dir){
+  var input=document.getElementById("goalAmt-"+id); var amt=num(input?input.value:0);
+  if(amt<=0){ toast("Type an amount first."); return; }
+  var g=findItem("goals",id); g.saved=Math.max(0,num(g.saved)+dir*amt);
+  update(dir>0?"Deposit added. Lovely.":"Withdrawal recorded.");
+}
+function toggleWeek(w){
+  var weeks=state.challenge.weeks; var i=weeks.indexOf(w);
+  if(i===-1) weeks.push(w); else weeks.splice(i,1);
+  update(i===-1?"Week "+w+" saved.":"Week "+w+" unticked.");
+}
+
+/* ---------- Debt Free ---------- */
+function debtOrder(debts,method){
+  return debts.slice().sort(function(a,b){
+    return method==="avalanche"?num(b.apr)-num(a.apr):num(a.balance)-num(b.balance); });
+}
+function simulateDebt(debts,extra,method){
+  var sim=debts.map(function(d){ return {id:d.id,name:d.name,balance:num(d.balance),
+    apr:num(d.apr),minimum:num(d.minimum)}; }).filter(function(d){return d.balance>0;});
+  if(!sim.length) return {months:0,interest:0,order:[],never:false,warnings:[]};
+  var warnings=sim.filter(function(d){
+    return d.minimum<=d.balance*d.apr/100/12;
+  }).map(function(d){ return d.name; });
+  var totalPayment=sum(sim,function(d){return d.minimum;})+num(extra);
+  var totalInterest=sum(sim,function(d){return d.balance*d.apr/100/12;});
+  if(totalPayment<=0||totalPayment<=totalInterest)
+    return {months:null,interest:0,order:[],never:true,warnings:warnings};
+  var months=0,interest=0,order=[];
+  while(sim.some(function(d){return d.balance>0.005;})&&months<600){
+    months++;
+    sim.forEach(function(d){ if(d.balance>0){ var i=d.balance*d.apr/100/12; d.balance+=i; interest+=i; } });
+    /* Rollover: minimums freed by paid-off debts join the extra pool,
+       including any unused part of a minimum in the payoff month. */
+    var pool=num(extra);
+    sim.forEach(function(d){
+      if(d.balance<=0.005){ pool+=d.minimum; return; }
+      var pay=Math.min(d.minimum,d.balance);
+      d.balance-=pay; pool+=(d.minimum-pay);
+      if(d.balance<=0.005&&order.indexOf(d.name)===-1) order.push(d.name);
+    });
+    var targets=debtOrder(sim.filter(function(d){return d.balance>0.005;}),method);
+    var ti=0;
+    while(pool>0.005&&ti<targets.length){
+      var t=targets[ti]; var pay2=Math.min(pool,t.balance);
+      t.balance-=pay2; pool-=pay2;
+      if(t.balance<=0.005){ if(order.indexOf(t.name)===-1) order.push(t.name); ti++; }
+    }
+    sim.forEach(function(d){ if(d.balance<0) d.balance=0; });
+  }
+  var done=!sim.some(function(d){return d.balance>0.005;});
+  return {months:done?months:null,interest:interest,order:order,
+    never:!done,warnings:warnings};
+}
+function viewDebt(){
+  var ed=editing.type==="debts"?findItem("debts",editing.id):null;
+  var total=sum(state.debts,function(d){return d.balance;});
+  var mins=sum(state.debts,function(d){return d.minimum;});
+  var extra=num(state.extraDebt);
+  var sim=simulateDebt(state.debts,extra,debtMethod);
+  var freeDate=sim.months?addDays(todayStr(),Math.round(sim.months*30.44)):todayStr();
+  var debtWarning="";
+  if(total>0&&sim.never)
+    debtWarning='<div class="alert red">Not yet: at this pace the balance will not come down. '+
+      (sim.warnings.length?'The minimum payment is less than the monthly interest on: '+
+        sim.warnings.map(esc).join(", ")+'. ':'')+
+      'Increase the extra payment or a minimum payment to start making progress.</div>';
+  else if(total>0&&sim.warnings.length)
+    debtWarning='<div class="alert amber">Heads up: the minimum payment is less than the monthly '+
+      'interest on '+sim.warnings.map(esc).join(", ")+'. Your extra payment is covering the gap for now.</div>';
+  var ordered=debtOrder(state.debts.filter(function(d){return d.balance>0;}),debtMethod);
+  var html=head("Debt Free","A clear order, a steady extra payment, and an end date to look forward to.");
+  html+=debtWarning;
+  html+='<div class="grid cols4">'
+    +statCard("Total balance",fmt(total),state.debts.length+" debt"+(state.debts.length===1?"":"s"))
+    +statCard("Minimums per month",fmt(mins),"Always pay at least these")
+    +statCard("Estimated debt-free",total<=0?"Already there":(sim.never?"Not yet":fmtDate(freeDate)),
+      total>0?(sim.never?"Payments do not cover the interest yet":
+        "About "+sim.months+" month"+(sim.months===1?"":"s")+" at this pace"):"")
+    +statCard("Estimated interest",sim.never?"Not yet":fmt(sim.interest),"Simplified estimate, not a promise")
+    +'</div>';
+  html+='<div class="card mt"><h3>Payoff method</h3><div class="row no-print">'+
+    '<button class="btn'+(debtMethod==="snowball"?" primary":"")+'" type="button" onclick="debtMethod=\'snowball\';render()">Snowball — smallest first</button>'+
+    '<button class="btn'+(debtMethod==="avalanche"?" primary":"")+'" type="button" onclick="debtMethod=\'avalanche\';render()">Avalanche — highest APR first</button>'+
+    '<label style="min-width:180px"><span>Extra payment each month</span>'+
+    '<input type="number" min="0" step="0.01" inputmode="decimal" value="'+extra+
+    '" onchange="state.extraDebt=num(this.value);update(\'Extra payment updated.\')"></label></div>'+
+    '<p class="muted small">Snowball gives quick wins that keep you motivated. Avalanche usually costs less interest. '+
+    'Either way: pay every minimum, then put your extra money on the first debt in the order below.</p>';
+  if(ordered.length) html+='<div class="list">'+ordered.map(function(d,i){
+    return '<div class="item"><div class="main"><div class="name">'+(i+1)+'. '+esc(d.name)+
+      (i===0?'<span class="badge sage">Extra money goes here</span>':'')+'</div>'+
+      '<div class="meta">'+fmt(d.balance)+' balance · '+num(d.apr)+'% APR · '+fmt(d.minimum)+' minimum</div></div></div>';
+  }).join("")+'</div>';
+  html+='</div>';
+  html+='<div class="card mt"><h3>'+(ed?"Edit debt":"Add a debt")+'</h3>'+
+    '<form onsubmit="return saveDebt(event)"><div class="fields">'
+    +field("Debt name",'<input name="name" required value="'+esc(ed?ed.name:"")+'" placeholder="e.g. Credit card">')
+    +field("Current balance",'<input name="balance" type="number" min="0" step="0.01" required inputmode="decimal" value="'+(ed?ed.balance:"")+'" placeholder="0.00">')
+    +field("Original balance (optional)",'<input name="original" type="number" min="0" step="0.01" inputmode="decimal" value="'+(ed&&ed.original?ed.original:"")+'" placeholder="For progress">')
+    +field("APR %",'<input name="apr" type="number" min="0" step="0.01" inputmode="decimal" value="'+(ed?ed.apr:"")+'" placeholder="e.g. 19.99">')
+    +field("Minimum payment",'<input name="minimum" type="number" min="0" step="0.01" inputmode="decimal" value="'+(ed?ed.minimum:"")+'" placeholder="0.00">')
+    +'</div><div class="form-actions"><button class="btn primary" type="submit">'+(ed?"Save changes":"Add debt")+'</button>'
+    +(ed?'<button class="btn" type="button" onclick="cancelEdit()">Cancel</button>':'')+'</div></form></div>';
+  if(!state.debts.length) html+='<div class="empty mt">No debts recorded. If that is true in real life too — wonderful.</div>';
+  else html+='<div class="grid cols2 mt">'+state.debts.map(function(d){
+    var hasOrig=num(d.original)>0;
+    var paidOff=hasOrig?Math.max(0,num(d.original)-num(d.balance)):0;
+    var pct=hasOrig?Math.round(paidOff/num(d.original)*100):0;
+    return '<div class="card"><div class="row spread"><h3 style="margin:0">'+esc(d.name)+'</h3>'+
+      (hasOrig?'<span class="badge sage">'+pct+'% paid off</span>':'')+'</div>'+
+      (hasOrig?pctBar(paidOff,num(d.original)):'')+
+      '<p class="muted small">'+fmt(d.balance)+' remaining'+(hasOrig?' of '+fmt(d.original):'')+
+      ' · '+num(d.apr)+'% APR · '+fmt(d.minimum)+' minimum</p>'+
+      '<div class="form-actions no-print">'+editDelete("debts",d.id)+'</div></div>';
+  }).join("")+'</div>';
+  return html;
+}
+function saveDebt(ev){ ev.preventDefault(); var d=formData(ev.target);
+  var rec={name:d.name.trim(),balance:num(d.balance),original:num(d.original),
+    apr:num(d.apr),minimum:num(d.minimum)};
+  if(editing.type==="debts"){ Object.assign(findItem("debts",editing.id),rec); editing={type:null,id:null}; update("Debt updated."); }
+  else { rec.id=uid(); state.debts.push(rec); update("Debt added."); }
+  return false; }
+
+/* ---------- Calendar ---------- */
+function setCalMonth(v){ if(v){ calMonth=v; render(); } }
+function paydayDatesIn(ym){
+  var p=state.payday; if(!p.nextDate) return [];
+  var out=[]; var d=p.nextDate;
+  for(var i=0;i<120&&ymOf(d)<ym;i++) d=nextPaydayAfter(d,p.frequency,p.anchorDay);
+  for(var j=0;j<120&&ymOf(d)>ym;j++) d=prevPaydayBefore(d,p.frequency,p.anchorDay);
+  var guard=0;
+  while(ymOf(d)===ym&&guard<10){ out.push(d); d=nextPaydayAfter(d,p.frequency,p.anchorDay); guard++; }
+  return out;
+}
+function noSpendStreak(){
+  var set={}; state.noSpend.forEach(function(d){ set[d]=true; });
+  var cursor=todayStr(); if(!set[cursor]) cursor=addDays(cursor,-1);
+  var streak=0; while(set[cursor]){ streak++; cursor=addDays(cursor,-1); }
+  return streak;
+}
+function viewCalendar(){
+  var ym=calMonth||curYM();
+  var weekStart=num(state.settings.weekStart)===1?1:0;
+  var first=parseD(ym+"-01");
+  var startOffset=(first.getDay()-weekStart+7)%7;
+  var gridStart=addDays(ym+"-01",-startOffset);
+  var paydays=paydayDatesIn(ym);
+  var dowNames=weekStart===1?["Mon","Tue","Wed","Thu","Fri","Sat","Sun"]:["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+  var monthNoSpend=state.noSpend.filter(function(d){return inMonth(d,ym);}).length;
+  var html=head("Calendar","Paydays, bills and no-spend days — your month at a glance.");
+  html+='<div class="row spread mb">'+monthSwitcher(ym,"setCalMonth")+
+    '<div class="muted small">'+monthNoSpend+' no-spend day'+(monthNoSpend===1?"":"s")+' this month · '+
+    noSpendStreak()+'-day streak · '+state.noSpend.length+' total</div></div>';
+  html+='<div class="card"><div class="cal-grid">'+dowNames.map(function(d){
+    return '<div class="cal-dow">'+d+'</div>'; }).join("");
+  for(var i=0;i<42;i++){
+    var ds=addDays(gridStart,i); var d=parseD(ds);
+    var dayBills=billOccurrencesIn(ymOf(ds)).filter(function(b){return b.dueDate===ds;});
+    var isPay=paydays.indexOf(ds)!==-1;
+    var isNo=state.noSpend.indexOf(ds)!==-1;
+    var cls="cal-day"+(ymOf(ds)!==ym?" other":"")+(ds===todayStr()?" today":"")+
+      (ds===selectedDay?" selected":"")+(isNo?" nospend":"");
+    html+='<button type="button" class="'+cls+'" onclick="selectedDay=\''+ds+'\';render()" aria-label="'+fmtDate(ds)+'">'+
+      '<span class="dnum">'+d.getDate()+'</span>'+
+      (isPay?'<span class="mark pay">Payday</span>':'')+
+      (dayBills.length?'<span class="mark bill">'+dayBills.length+' bill'+(dayBills.length===1?"":"s")+' · '+
+        fmt(sum(dayBills,function(b){return b.amount;}))+'</span>':'')+
+      (isNo?'<span class="mark">No-spend</span>':'')+'</button>';
+  }
+  html+='</div><div class="legend"><span><strong class="good-text">Payday</strong> = money arrives</span>'+
+    '<span><strong class="warn-text">Bills</strong> = due that day</span>'+
+    '<span>Sage day = no-spend day</span><span>Emerald outline = today</span></div></div>';
+  var sel=selectedDay||todayStr();
+  var selBills=billOccurrencesIn(ymOf(sel)).filter(function(b){return b.dueDate===sel;});
+  var selIncome=incomeOccurrences(ymOf(sel)).filter(function(x){return x.date===sel;});
+  var selSpend=state.expenses.filter(function(x){return x.date===sel;});
+  var selNo=state.noSpend.indexOf(sel)!==-1;
+  html+='<div class="card mt"><div class="row spread"><h3 style="margin:0">'+fmtDate(sel)+'</h3>'+
+    '<button class="btn small-btn'+(selNo?" primary":"")+'" type="button" onclick="toggleNoSpend(\''+sel+'\')">'+
+    (selNo?"No-spend day ✓ (tap to undo)":"Mark as no-spend day")+'</button></div>';
+  if(paydayDatesIn(ymOf(sel)).indexOf(sel)!==-1)
+    html+='<p class="good-text"><strong>Payday</strong> — '+fmt(state.payday.amount)+' expected.</p>';
+  if(selIncome.length) html+='<p><strong>Money in:</strong> '+selIncome.map(function(x){
+    return esc(x.source)+" "+fmt(x.amount); }).join(" · ")+'</p>';
+  if(selBills.length) html+='<div class="list">'+selBills.map(function(b){
+    return '<div class="item"><div class="main"><div class="name">'+esc(b.name)+
+      (b.paid?'<span class="badge sage">Paid</span>':'')+'</div><div class="meta">'+esc(b.category)+'</div></div>'+
+      '<div class="amt">'+fmt(b.amount)+'</div></div>'; }).join("")+'</div>';
+  if(selSpend.length) html+='<p><strong>Spent:</strong> '+fmt(sum(selSpend,function(x){return x.amount;}))+
+    ' ('+selSpend.map(function(x){return esc(x.note||x.category);}).join(", ")+')</p>';
+  if(!selBills.length&&!selIncome.length&&!selSpend.length)
+    html+='<p class="muted">Nothing scheduled this day. A quiet day is a good day.</p>';
+  html+='</div>';
+  return html;
+}
+function toggleNoSpend(ds){
+  var i=state.noSpend.indexOf(ds);
+  if(i===-1){ state.noSpend.push(ds); update("No-spend day marked. Small win, real money."); }
+  else { state.noSpend.splice(i,1); update("No-spend mark removed."); }
+}
+
+/* ---------- Monthly Review ---------- */
+function setReviewMonth(v){ if(v){ reviewMonth=v; render(); } }
+function viewReview(){
+  var ym=reviewMonth||curYM();
+  var inc=incomeIn(ym), spent=spentIn(ym);
+  var paidBills=sum(billsIn(ym).filter(function(b){return b.paid;}),function(b){return b.amount;});
+  var out=spent+paidBills, net=inc-out;
+  var byCat={}; state.expenses.filter(function(e){return inMonth(e.date,ym);})
+    .forEach(function(e){ byCat[e.category]=(byCat[e.category]||0)+num(e.amount); });
+  billsIn(ym).filter(function(b){return b.paid;})
+    .forEach(function(b){ byCat[b.category]=(byCat[b.category]||0)+num(b.amount); });
+  var cats=Object.keys(byCat).sort(function(a,b){return byCat[b]-byCat[a];});
+  var maxBar=Math.max(inc,out,1);
+  var year=ym.slice(0,4);
+  var html=head("Monthly Review","Look back kindly, then plan the next month a little better.");
+  html+='<div class="row spread mb">'+monthSwitcher(ym,"setReviewMonth")+'</div>';
+  html+='<div class="grid cols3">'
+    +statCard("Money in",fmt(inc),monthLabel(ym))
+    +statCard("Money out",fmt(out),"Spending "+fmt(spent)+" + paid bills "+fmt(paidBills))
+    +statCard("Left over",'<span class="'+(net<0?"neg":"good-text")+'">'+fmt(net)+'</span>',
+      net>=0?"Consider moving some to a goal":"More went out than came in")
+    +'</div>';
+  html+='<div class="grid cols2 mt"><div class="card"><h3>Income vs money out</h3>'+
+    '<div class="row spread"><span>Income</span><strong>'+fmt(inc)+'</strong></div>'+pctBar(inc,maxBar)+
+    '<div class="chart-out"><div class="row spread"><span>Money out</span><strong>'+fmt(out)+'</strong></div>'+pctBar(out,maxBar)+'</div>'+
+    '<p class="muted small">Money out counts expenses plus bills you marked paid.</p></div>';
+  html+='<div class="card"><h3>Where it went</h3>';
+  if(!cats.length) html+='<p class="muted">Nothing recorded this month yet.</p>';
+  else html+=cats.map(function(c){
+    return '<div class="chart-row"><div class="row spread"><span>'+esc(c)+'</span><strong>'+fmt(byCat[c])+'</strong></div>'+
+      pctBar(byCat[c],byCat[cats[0]])+'</div>'; }).join("");
+  html+='</div></div>';
+  html+='<div class="card mt"><h3>'+year+' at a glance</h3><table class="year-table"><thead><tr>'+
+    '<th>Month</th><th class="num">Income</th><th class="num">Bills paid</th><th class="num">Spent</th><th class="num">Left</th>'+
+    '</tr></thead><tbody>';
+  var yInc=0,yBills=0,ySpent=0;
+  for(var m=1;m<=12;m++){
+    var mym=year+"-"+pad(m);
+    var mi=incomeIn(mym), ms=spentIn(mym);
+    var mb=sum(billsIn(mym).filter(function(b){return b.paid;}),function(b){return b.amount;});
+    yInc+=mi; yBills+=mb; ySpent+=ms;
+    html+='<tr'+(mym===ym?' style="background:var(--sage-soft)"':'')+'><td>'+
+      new Date(+year,m-1,1).toLocaleDateString(undefined,{month:"short"})+'</td>'+
+      '<td class="num">'+fmt(mi)+'</td><td class="num">'+fmt(mb)+'</td><td class="num">'+fmt(ms)+'</td>'+
+      '<td class="num '+(mi-mb-ms<0?"neg":"")+'">'+fmt(mi-mb-ms)+'</td></tr>';
+  }
+  html+='<tr><td><strong>Year total</strong></td><td class="num"><strong>'+fmt(yInc)+'</strong></td>'+
+    '<td class="num"><strong>'+fmt(yBills)+'</strong></td><td class="num"><strong>'+fmt(ySpent)+'</strong></td>'+
+    '<td class="num"><strong>'+fmt(yInc-yBills-ySpent)+'</strong></td></tr></tbody></table></div>';
+  html+='<div class="card mt"><h3>Notes &amp; reflections</h3>'+
+    '<label><span>What went well? What will you change next month?</span>'+
+    '<textarea id="reviewNotes" placeholder="Write a few honest lines…">'+esc(state.reviewNotes)+'</textarea></label>'+
+    '<div class="form-actions no-print"><button class="btn primary" type="button" onclick="saveNotes()">Save notes</button></div></div>';
+  return html;
+}
+function saveNotes(){ state.reviewNotes=document.getElementById("reviewNotes").value;
+  update("Notes saved."); }
+
+/* ---------- 2027 + Bonus ---------- */
+function bonusData(){ if(!state.bonus) state.bonus=emptyBonus(); return state.bonus; }
+function monthDiff(fromYM,toYM){
+  var a=fromYM.split("-"), b=toYM.split("-");
+  return (+b[0]-+a[0])*12+(+b[1]-+a[1]);
+}
+function income2027(ym){ return incomeIn(ym); }
+function billCountsIn(b,ym){
+  var start=ymOf(b.dueDate);
+  if(b.frequency==="one-time") return start===ym;
+  if(b.frequency==="yearly") return start.slice(5)===ym.slice(5)&&start<=ym;
+  if(b.frequency==="quarterly"){ var d=monthDiff(start,ym); return d>=0&&d%3===0; }
+  return start<=ym;
+}
+function bills2027(ym){
+  return sum(billsIn(ym),function(b){ return b.amount; });
+}
+function totals2027(ym){
+  var inc=income2027(ym), bills=bills2027(ym), spent=spentIn(ym);
+  return {income:inc,bills:bills,spending:spent,net:inc-bills-spent};
+}
+function billOccurrences(ym){
+  var out=[];
+  state.bills.forEach(function(b){
+    if(b.frequency==="weekly"||b.frequency==="biweekly"){
+      var step=b.frequency==="weekly"?7:14, d=b.dueDate, guard=0;
+      while(d<ym+"-01"&&guard<400){ d=addDays(d,step); guard++; }
+      while(ymOf(d)===ym&&guard<500){
+        out.push({date:d,name:b.name,amount:num(b.amount)}); d=addDays(d,step); guard++;
+      }
+    }else if(billCountsIn(b,ym)){
+      var day=Math.min(parseD(b.dueDate).getDate(),daysInMonth(ym));
+      out.push({date:b.frequency==="one-time"?b.dueDate:ym+"-"+pad(day),
+        name:b.name,amount:num(b.amount)});
+    }
+  });
+  return out.sort(function(a,b){ return a.date.localeCompare(b.date); });
+}
+function selectBonusMonth(ym){
+  bonusMonth=ym; planMonth=ym; calMonth=ym; render();
+  var el=document.getElementById("bonusCalendar");
+  if(el) el.scrollIntoView({behavior:"smooth",block:"start"});
+}
+function setBonusMonth(ym){ if(ym){ bonusMonth=ym; planMonth=ym; calMonth=ym; render(); } }
+function openBonusMonthIn(dest){ planMonth=bonusMonth; calMonth=bonusMonth; go(dest); }
+function jumpTo(id){ var el=document.getElementById(id);
+  if(el) el.scrollIntoView({behavior:"smooth",block:"start"}); }
+function setBonusGoal(key,val){
+  var g=bonusData().goals2027;
+  g[key]=(key==="target"||key==="saved")?num(val):val;
+  update("2027 goal saved.");
+}
+function setEmergency(key,val){
+  var e=bonusData().emergency;
+  e[key]=num(val); update("Emergency fund saved.");
+}
+function saveBonusItem(ev,type,rec,addedMsg){
+  ev.preventDefault();
+  if(editing.type===type&&findItem(type,editing.id)){
+    Object.assign(findItem(type,editing.id),rec); editing={type:null,id:null};
+    update("Changes saved.");
+  }else{
+    rec.id=uid(); bonusData()[type].push(rec); update(addedMsg);
+  }
+  return false;
+}
+function subMonthly(sub){
+  if(sub.frequency==="yearly") return num(sub.amount)/12;
+  if(sub.frequency==="weekly") return num(sub.amount)*52/12;
+  return num(sub.amount);
+}
+function saveSubscription(ev){ var d=formData(ev.target);
+  return saveBonusItem(ev,"subscriptions",
+    {name:d.name.trim(),amount:num(d.amount),renewalDate:d.renewalDate,
+     frequency:d.frequency,reminder:!!d.reminder},"Subscription added."); }
+function saveAsset(ev){ var d=formData(ev.target);
+  return saveBonusItem(ev,"assets",{name:d.name.trim(),amount:num(d.amount)},"Asset added."); }
+function saveLiability(ev){ var d=formData(ev.target);
+  return saveBonusItem(ev,"liabilities",{name:d.name.trim(),amount:num(d.amount)},"Liability added."); }
+function saveWish(ev){ var d=formData(ev.target);
+  var existing=editing.type==="wishlist"?findItem("wishlist",editing.id):null;
+  return saveBonusItem(ev,"wishlist",
+    {item:d.item.trim(),price:num(d.price),waitUntil:d.waitUntil,
+     bought:existing?!!existing.bought:false},"Added to your pause list."); }
+function buyWish(id){
+  var w=findItem("wishlist",id); if(!w) return;
+  showConfirm("Buy this now?","“"+w.item+"” will be marked as bought and removed from your paused total.",function(){
+    w.bought=true; update("Marked as bought. Enjoy it — you waited for it.");
+  });
+}
+function saveGift(ev){ var d=formData(ev.target);
+  return saveBonusItem(ev,"gifts",
+    {person:d.person.trim(),occasion:d.occasion.trim(),budget:num(d.budget),
+     spent:num(d.spent),date:d.date},"Gift added."); }
+function toggleEnvelope(n){
+  var env=bonusData().envelopes, i=env.indexOf(n);
+  if(i===-1) env.push(n); else env.splice(i,1);
+  update(i===-1?"Envelope "+n+" saved. Lovely.":"Envelope "+n+" unticked.");
+}
+function resetEnvelopes(){
+  showConfirm("Reset the challenge?","All ticked envelopes will be cleared. This cannot be undone.",function(){
+    bonusData().envelopes=[]; update("Envelope challenge reset. Fresh start.");
+  });
+}
+function netWorthParts(){
+  var b=bonusData();
+  var assets=sum(b.assets,function(a){return a.amount;});
+  var debts=sum(state.debts,function(d){return d.balance;});
+  var other=sum(b.liabilities,function(l){return l.amount;});
+  return {assets:assets,debts:debts,other:other,net:assets-debts-other};
+}
+function saveSnapshot(){
+  var p=netWorthParts();
+  bonusData().netWorthSnapshot={date:todayStr(),assets:p.assets,
+    liabilities:p.debts+p.other,netWorth:p.net};
+  update("Net worth snapshot saved.");
+}
+function clearSnapshot(){
+  showConfirm("Clear last snapshot?","The saved snapshot will be removed. Your assets and debts stay.",function(){
+    bonusData().netWorthSnapshot=null; update("Snapshot cleared.");
+  });
+}
+function printBonusPack(){
+  document.body.classList.add("printing-bonus");
+  toast("Opening your Bonus Pack — choose your printer or Save as PDF. If nothing opens here, open your downloaded Velvet Budget file in a normal browser and tap Print Bonus Pack there.",9000);
+  setTimeout(function(){
+    try{ window.print(); }catch(e){}
+    setTimeout(function(){ document.body.classList.remove("printing-bonus"); },600);
+  },450);
+}
+window.addEventListener("afterprint",function(){
+  document.body.classList.remove("printing-bonus");
+});
+
+function bonusPrintHtml(){
+  var b=bonusData();
+  var html='<div class="bonus-print" aria-hidden="true"><h2>Velvet Budget — 2027 Bonus Pack</h2>'+
+    '<p>Plan softly. Spend beautifully. · Printed '+fmtDate(todayStr())+'</p>';
+  html+='<div class="sheet"><h3>2027 yearly overview</h3><table><thead><tr><th>Month</th>'+
+    '<th class="num">Income</th><th class="num">Bills</th><th class="num">Spending</th><th class="num">Net</th></tr></thead><tbody>';
+  var tI=0,tB=0,tS=0;
+  for(var m=1;m<=12;m++){
+    var ym="2027-"+pad(m), t=totals2027(ym); tI+=t.income; tB+=t.bills; tS+=t.spending;
+    html+='<tr><td>'+monthLabel(ym)+'</td><td class="num">'+fmt(t.income)+'</td><td class="num">'+
+      fmt(t.bills)+'</td><td class="num">'+fmt(t.spending)+'</td><td class="num">'+fmt(t.net)+'</td></tr>';
+  }
+  html+='<tr><td><strong>2027 total</strong></td><td class="num"><strong>'+fmt(tI)+'</strong></td>'+
+    '<td class="num"><strong>'+fmt(tB)+'</strong></td><td class="num"><strong>'+fmt(tS)+'</strong></td>'+
+    '<td class="num"><strong>'+fmt(tI-tB-tS)+'</strong></td></tr></tbody></table></div>';
+  html+='<div class="sheet"><h3>My subscriptions</h3>';
+  if(!b.subscriptions.length) html+='<p>No subscriptions added yet.</p>';
+  else{
+    html+='<table><thead><tr><th>Name</th><th class="num">Amount</th><th>How often</th>'+
+      '<th>Renews</th><th class="num">Per month</th></tr></thead><tbody>'+
+      sortedBy(b.subscriptions,"renewalDate").map(function(x){
+        return '<tr><td>'+esc(x.name)+'</td><td class="num">'+fmt(x.amount)+'</td><td>'+
+          esc(x.frequency)+'</td><td>'+fmtDate(x.renewalDate)+'</td><td class="num">'+
+          fmt(subMonthly(x))+'</td></tr>'; }).join("")+'</tbody></table>'+
+      '<p>Total per month: <strong>'+fmt(sum(b.subscriptions,subMonthly))+'</strong></p>';
+  }
+  html+='</div><div class="sheet"><h3>Gift planner</h3>';
+  if(!b.gifts.length) html+='<p>No gifts added yet.</p>';
+  else html+='<table><thead><tr><th>Person</th><th>Occasion</th><th>Date</th>'+
+    '<th class="num">Budget</th><th class="num">Spent</th><th class="num">Left</th></tr></thead><tbody>'+
+    sortedBy(b.gifts,"date").map(function(g){
+      return '<tr><td>'+esc(g.person)+'</td><td>'+esc(g.occasion)+'</td><td>'+fmtDate(g.date)+
+        '</td><td class="num">'+fmt(g.budget)+'</td><td class="num">'+fmt(g.spent)+
+        '</td><td class="num">'+fmt(num(g.budget)-num(g.spent))+'</td></tr>'; }).join("")+
+    '</tbody></table>';
+  html+='</div><div class="sheet"><h3>100 envelope challenge</h3>'+
+    '<p>Tick each envelope as you save it. Total when finished: '+fmt(5050)+'.</p><div class="env-print">';
+  for(var n=1;n<=100;n++){
+    var done=b.envelopes.indexOf(n)!==-1;
+    html+='<span class="'+(done?"done":"")+'">'+n+(done?" ✓":"")+'</span>';
+  }
+  html+='</div></div></div>';
+  return html;
+}
+
+function viewBonus(){
+  var b=bonusData();
+  var ym=bonusMonth;
+  var html=head("2027 + Bonus",
+    "2027 Edition · The yearly overview and calendar are for 2027, "+
+    "and the bonus tools work in any year.");
+  var chips=[["bonusYear","2027 year"],["bonusCalendar","2027 calendar"],["bonusGoals","2027 goals"],
+    ["bonusSubs","Subscriptions"],["bonusNetWorth","Net worth"],["bonusPause","Shopping pause"],
+    ["bonusGifts","Gifts"],["bonusEnvelopes","100 envelopes"],["bonusEmergency","Emergency fund"],
+    ["bonusPrint","Print pack"]];
+  html+='<div class="jump-chips no-print">'+chips.map(function(c){
+    return '<button type="button" onclick="jumpTo(\''+c[0]+'\')">'+c[1]+'</button>'; }).join("")+'</div>';
+
+  /* --- 2027 year at a glance --- */
+  html+='<div class="card" id="bonusYear"><h3>Your 2027, month by month</h3>'+
+    '<p class="muted small">Tap a month to see its calendar below. Income and bills that repeat '+
+    '(monthly, weekly and so on) are counted in every 2027 month they apply to, starting from their '+
+    'saved date. Spending counts expenses dated in that month.</p><div class="month-cards">';
+  for(var m=1;m<=12;m++){
+    var mym="2027-"+pad(m), t=totals2027(mym);
+    var mname=new Date(2027,m-1,1).toLocaleDateString(undefined,{month:"long"});
+    html+='<button type="button" class="month-card'+(mym===ym?" selected":"")+
+      '" aria-pressed="'+(mym===ym)+'" aria-label="Show '+mname+' 2027" '+
+      'onclick="selectBonusMonth(\''+mym+'\')">'+
+      '<div class="mname">'+mname+'</div>'+
+      '<div class="mrow"><span>Income</span><strong>'+fmt(t.income)+'</strong></div>'+
+      '<div class="mrow"><span>Bills</span><strong>'+fmt(t.bills)+'</strong></div>'+
+      '<div class="mrow"><span>Spending</span><strong>'+fmt(t.spending)+'</strong></div>'+
+      '<div class="mrow net"><span>Net / saved</span><strong class="'+(t.net<0?"neg":"good-text")+'">'+
+      fmt(t.net)+'</strong></div></button>';
+  }
+  html+='</div></div>';
+
+  /* --- 2027 mini calendar + month detail --- */
+  var weekStart=num(state.settings.weekStart)===1?1:0;
+  var first=parseD(ym+"-01");
+  var offset=(first.getDay()-weekStart+7)%7;
+  var gridStart=addDays(ym+"-01",-offset);
+  var paydays=paydayDatesIn(ym);
+  var occ=billOccurrences(ym);
+  var dow=weekStart===1?["Mon","Tue","Wed","Thu","Fri","Sat","Sun"]:["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+  var monthOptions="";
+  for(var mm=1;mm<=12;mm++){
+    var oym="2027-"+pad(mm);
+    monthOptions+='<option value="'+oym+'"'+(oym===ym?" selected":"")+'>'+monthLabel(oym)+'</option>';
+  }
+  html+='<div class="grid cols2 mt"><div class="card mini-cal" id="bonusCalendar">'+
+    '<div class="row spread"><h3 style="margin:0">'+monthLabel(ym)+'</h3>'+
+    '<label><span class="small muted">Choose month</span>'+
+    '<select aria-label="Choose a 2027 month" onchange="setBonusMonth(this.value)">'+monthOptions+'</select></label></div>'+
+    '<div class="cal-grid mt">'+dow.map(function(d){ return '<div class="cal-dow">'+d+'</div>'; }).join("");
+  for(var i=0;i<42;i++){
+    var ds=addDays(gridStart,i), d=parseD(ds);
+    var dayBills=occ.filter(function(x){ return x.date===ds; });
+    var isPay=paydays.indexOf(ds)!==-1;
+    var isNo=state.noSpend.indexOf(ds)!==-1;
+    html+='<div class="cal-day'+(ymOf(ds)!==ym?" other":"")+(ds===todayStr()?" today":"")+
+      (isNo?" nospend":"")+'" aria-label="'+fmtDate(ds)+'">'+
+      '<span class="dnum">'+d.getDate()+'</span>'+
+      (isPay?'<span class="mark pay">Payday</span>':'')+
+      (dayBills.length?'<span class="mark bill">'+dayBills.map(function(x){
+          return esc(x.name); }).join(", ")+' · '+fmt(sum(dayBills,function(x){return x.amount;}))+'</span>':'')+
+      (isNo?'<span class="mark">No-spend</span>':'')+'</div>';
+  }
+  html+='</div><div class="legend"><span><strong class="good-text">Payday</strong></span>'+
+    '<span><strong class="warn-text">Bills due</strong></span><span>Sage day = no-spend day</span></div></div>';
+
+  var sel=totals2027(ym);
+  html+='<div class="card"><h3>'+monthLabel(ym)+' in detail</h3>'+
+    '<div class="list">'+
+    '<div class="item"><div class="main">Income</div><div class="amt">'+fmt(sel.income)+'</div></div>'+
+    '<div class="item"><div class="main">Bills</div><div class="amt">'+fmt(sel.bills)+'</div></div>'+
+    '<div class="item"><div class="main">Spending</div><div class="amt">'+fmt(sel.spending)+'</div></div>'+
+    '<div class="item"><div class="main"><strong>Net / saved</strong></div><div class="amt '+
+      (sel.net<0?"neg":"good-text")+'">'+fmt(sel.net)+'</div></div></div>';
+  html+='<h3 class="mt" style="font-size:18px">Bills &amp; paydays</h3>';
+  if(!occ.length&&!paydays.length)
+    html+='<p class="muted">Nothing scheduled this month yet. Add income and bills and they will appear here.</p>';
+  else{
+    var events=occ.map(function(x){ return {date:x.date,label:x.name,amount:x.amount,kind:"bill"}; })
+      .concat(paydays.map(function(x){ return {date:x,label:"Payday",amount:num(state.payday.amount),kind:"pay"}; }))
+      .sort(function(a,b2){ return a.date.localeCompare(b2.date); });
+    html+='<div class="list">'+events.map(function(e){
+      return '<div class="item"><div class="main"><div class="name">'+esc(e.label)+
+        (e.kind==="pay"?'<span class="badge sage">Money in</span>':'<span class="badge amber">Bill</span>')+
+        '</div><div class="meta">'+fmtDate(e.date)+'</div></div>'+
+        '<div class="amt">'+fmt(e.amount)+'</div></div>'; }).join("")+'</div>';
+  }
+  html+='<div class="form-actions no-print">'+
+    '<button class="btn" type="button" onclick="openBonusMonthIn(\'plan\')">Open in Monthly Plan</button>'+
+    '<button class="btn" type="button" onclick="openBonusMonthIn(\'calendar\')">Open in Calendar</button>'+
+    '</div></div></div>';
+
+  /* --- 2027 goals --- */
+  var g=b.goals2027;
+  var gRemain=Math.max(0,num(g.target)-num(g.saved));
+  var startNum=parseInt((g.startMonth||"2027-01").slice(5),10)||1;
+  var monthsLeft=Math.max(1,13-startNum);
+  var perMonth=gRemain>0?gRemain/monthsLeft:0;
+  var gPct=num(g.target)>0?Math.min(100,Math.round(num(g.saved)/num(g.target)*100)):0;
+  var startOptions="";
+  for(var sm=1;sm<=12;sm++){
+    var sym="2027-"+pad(sm);
+    startOptions+='<option value="'+sym+'"'+(g.startMonth===sym?" selected":"")+'>'+monthLabel(sym)+'</option>';
+  }
+  html+='<div class="card mt" id="bonusGoals"><h3>My 2027 goals</h3>'+
+    '<div class="fields" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px">'
+    +field("2027 savings target",'<input type="number" min="0" step="0.01" inputmode="decimal" value="'+
+      (num(g.target)||"")+'" placeholder="0.00" onchange="setBonusGoal(\'target\',this.value)">')
+    +field("Already saved toward it",'<input type="number" min="0" step="0.01" inputmode="decimal" value="'+
+      (num(g.saved)||"")+'" placeholder="0.00" onchange="setBonusGoal(\'saved\',this.value)">')
+    +field("Start saving from",'<select onchange="setBonusGoal(\'startMonth\',this.value)">'+startOptions+'</select>')
+    +field("Debt-free target date",'<input type="date" value="'+esc(g.debtFreeDate||"")+
+      '" onchange="setBonusGoal(\'debtFreeDate\',this.value)">')
+    +'</div>'+pctBar(num(g.saved),num(g.target))+
+    '<p class="small"><strong>'+gPct+'%</strong> of your 2027 target saved · '+fmt(gRemain)+' to go'+
+    (gRemain>0?' · save about <strong>'+fmt(perMonth)+' a month</strong> for '+monthsLeft+
+      ' month'+(monthsLeft===1?"":"s")+' (through December 2027)':'')+
+    (num(g.target)>0&&gRemain===0?' · <strong class="good-text">Target reached. Beautiful.</strong>':'')+
+    (g.debtFreeDate?' · Debt-free target: <strong>'+fmtDate(g.debtFreeDate)+'</strong>'+
+      (daysBetween(todayStr(),g.debtFreeDate)>=0?' ('+daysBetween(todayStr(),g.debtFreeDate)+' days away)':' (date has passed — pick a new one)'):'')+
+    '</p></div>';
+
+  /* --- 1. Subscriptions --- */
+  var edSub=editing.type==="subscriptions"?findItem("subscriptions",editing.id):null;
+  var subTotal=sum(b.subscriptions,subMonthly);
+  html+='<div class="card mt" id="bonusSubs"><h3>Subscription tracker</h3>'+
+    '<p class="muted small">All your subscriptions in one place, so renewals never surprise you. '+
+    'Total cost: <strong>'+fmt(subTotal)+' per month</strong> ('+fmt(subTotal*12)+' a year).</p>'+
+    '<form data-type="subscriptions" onsubmit="return saveSubscription(event)"><div class="fields">'
+    +field("Name",'<input name="name" required value="'+esc(edSub?edSub.name:"")+'" placeholder="e.g. Music streaming">')
+    +field("Amount",'<input name="amount" type="number" min="0" step="0.01" required inputmode="decimal" value="'+(edSub?edSub.amount:"")+'" placeholder="0.00">')
+    +field("Renewal date",'<input name="renewalDate" type="date" required value="'+(edSub?edSub.renewalDate:addDays(todayStr(),30))+'">')
+    +field("How often",'<select name="frequency">'+freqOptions(edSub?edSub.frequency:"monthly",["weekly","monthly","yearly"])+'</select>')
+    +'<label class="check-label"><input name="reminder" type="checkbox"'+(!edSub||edSub.reminder?" checked":"")+'><span>Remind me</span></label>'
+    +'</div><div class="form-actions"><button class="btn primary" type="submit">'+(edSub?"Save changes":"Add subscription")+'</button>'
+    +(edSub?'<button class="btn" type="button" onclick="cancelEdit()">Cancel</button>':'')+'</div></form>';
+  if(!b.subscriptions.length) html+='<div class="empty mt">No subscriptions yet. Add your first one above.</div>';
+  else html+='<div class="list mt">'+sortedBy(b.subscriptions,"renewalDate").map(function(x){
+    var days=daysBetween(todayStr(),x.renewalDate);
+    var soon=days<=14;
+    return '<div class="item'+(soon?" due-soon":"")+'"><div class="main"><div class="name">'+esc(x.name)+
+      (days<0?'<span class="badge red">Renewal passed</span>':
+        soon?'<span class="badge amber">Renews in '+days+' day'+(days===1?"":"s")+'</span>':'')+
+      (x.reminder?'<span class="badge sage">Reminder on</span>':'')+'</div>'+
+      '<div class="meta">Renews '+fmtDate(x.renewalDate)+' · '+esc(x.frequency)+
+      ' · about '+fmt(subMonthly(x))+'/month</div></div>'+
+      '<div class="amt">'+fmt(x.amount)+'</div>'+editDelete("subscriptions",x.id)+'</div>';
+  }).join("")+'</div>';
+  html+='</div>';
+
+  /* --- 2. Net worth --- */
+  var nw=netWorthParts();
+  var edAsset=editing.type==="assets"?findItem("assets",editing.id):null;
+  var edLiab=editing.type==="liabilities"?findItem("liabilities",editing.id):null;
+  html+='<div class="card mt" id="bonusNetWorth"><h3>Net worth snapshot</h3>'+
+    '<p class="muted small">What you own, minus what you owe. Debts come from Debt Free automatically.</p>'+
+    '<div class="grid cols4">'
+    +statCard("You own (assets)",fmt(nw.assets),b.assets.length+" item"+(b.assets.length===1?"":"s"))
+    +statCard("Debts (Debt Free)",fmt(nw.debts),"Added automatically")
+    +statCard("Other amounts owed",fmt(nw.other),b.liabilities.length+" item"+(b.liabilities.length===1?"":"s"))
+    +statCard("Net worth",'<span class="'+(nw.net<0?"neg":"")+'">'+fmt(nw.net)+'</span>',"Assets minus everything owed","hero")
+    +'</div>';
+  if(b.netWorthSnapshot)
+    html+='<div class="alert sage mt">Last snapshot: <strong>'+fmt(b.netWorthSnapshot.netWorth)+
+      '</strong> on '+fmtDate(b.netWorthSnapshot.date)+' (assets '+fmt(b.netWorthSnapshot.assets)+
+      ', owed '+fmt(b.netWorthSnapshot.liabilities)+').'+
+      (nw.net!==num(b.netWorthSnapshot.netWorth)?
+        ' Since then: <strong>'+(nw.net>num(b.netWorthSnapshot.netWorth)?"+":"")+
+        fmt(nw.net-num(b.netWorthSnapshot.netWorth))+'</strong>.':'')+'</div>';
+  html+='<div class="form-actions no-print"><button class="btn primary" type="button" onclick="saveSnapshot()">Save snapshot today</button>'+
+    (b.netWorthSnapshot?'<button class="btn" type="button" onclick="clearSnapshot()">Clear snapshot</button>':'')+'</div>';
+  html+='<div class="grid cols2 mt"><div><h3 style="font-size:18px">What you own</h3>'+
+    '<form data-type="assets" onsubmit="return saveAsset(event)"><div class="fields">'
+    +field("Name",'<input name="name" required value="'+esc(edAsset?edAsset.name:"")+'" placeholder="e.g. Savings account">')
+    +field("Amount",'<input name="amount" type="number" min="0" step="0.01" required inputmode="decimal" value="'+(edAsset?edAsset.amount:"")+'" placeholder="0.00">')
+    +'</div><div class="form-actions"><button class="btn primary" type="submit">'+(edAsset?"Save changes":"Add asset")+'</button>'
+    +(edAsset?'<button class="btn" type="button" onclick="cancelEdit()">Cancel</button>':'')+'</div></form>';
+  if(!b.assets.length) html+='<p class="muted small mt">No assets yet — bank accounts, savings and valuables go here.</p>';
+  else html+='<div class="list mt">'+b.assets.map(function(a){
+    return '<div class="item"><div class="main"><div class="name">'+esc(a.name)+'</div></div>'+
+      '<div class="amt">'+fmt(a.amount)+'</div>'+editDelete("assets",a.id)+'</div>'; }).join("")+'</div>';
+  html+='</div><div><h3 style="font-size:18px">Other amounts you owe</h3>'+
+    '<form data-type="liabilities" onsubmit="return saveLiability(event)"><div class="fields">'
+    +field("Name",'<input name="name" required value="'+esc(edLiab?edLiab.name:"")+'" placeholder="e.g. Family loan">')
+    +field("Amount",'<input name="amount" type="number" min="0" step="0.01" required inputmode="decimal" value="'+(edLiab?edLiab.amount:"")+'" placeholder="0.00">')
+    +'</div><div class="form-actions"><button class="btn primary" type="submit">'+(edLiab?"Save changes":"Add amount owed")+'</button>'
+    +(edLiab?'<button class="btn" type="button" onclick="cancelEdit()">Cancel</button>':'')+'</div></form>';
+  if(!b.liabilities.length) html+='<p class="muted small mt">Nothing here. Debts from Debt Free are already counted above.</p>';
+  else html+='<div class="list mt">'+b.liabilities.map(function(l){
+    return '<div class="item"><div class="main"><div class="name">'+esc(l.name)+'</div></div>'+
+      '<div class="amt">'+fmt(l.amount)+'</div>'+editDelete("liabilities",l.id)+'</div>'; }).join("")+'</div>';
+  html+='</div></div></div>';
+
+  /* --- 3. Shopping pause --- */
+  var edWish=editing.type==="wishlist"?findItem("wishlist",editing.id):null;
+  var paused=b.wishlist.filter(function(w){ return !w.bought; });
+  var bought=b.wishlist.filter(function(w){ return w.bought; });
+  html+='<div class="card mt" id="bonusPause"><h3>Shopping pause wishlist</h3>'+
+    '<p class="muted small">Want it? Park it here and wait. If you still want it after the wait, buy it with a clear mind. '+
+    'Money paused right now: <strong>'+fmt(sum(paused,function(w){return w.price;}))+'</strong>.</p>'+
+    '<form data-type="wishlist" onsubmit="return saveWish(event)"><div class="fields">'
+    +field("Item",'<input name="item" required value="'+esc(edWish?edWish.item:"")+'" placeholder="e.g. Ceramic dinner set">')
+    +field("Price",'<input name="price" type="number" min="0" step="0.01" required inputmode="decimal" value="'+(edWish?edWish.price:"")+'" placeholder="0.00">')
+    +field("Wait until",'<input name="waitUntil" type="date" required value="'+(edWish?edWish.waitUntil:addDays(todayStr(),14))+'">')
+    +'</div><div class="form-actions"><button class="btn primary" type="submit">'+(edWish?"Save changes":"Pause this item")+'</button>'
+    +(edWish?'<button class="btn" type="button" onclick="cancelEdit()">Cancel</button>':'')+'</div></form>';
+  if(!paused.length&&!bought.length)
+    html+='<div class="empty mt">Nothing paused. Next temptation, park it here first.</div>';
+  if(paused.length) html+='<div class="list mt">'+sortedBy(paused,"waitUntil").map(function(w){
+    var days=daysBetween(todayStr(),w.waitUntil);
+    return '<div class="item"><div class="main"><div class="name">'+esc(w.item)+
+      (days<=0?'<span class="badge sage">Wait is over — decide now</span>':
+        '<span class="badge">'+days+' day'+(days===1?"":"s")+' left</span>')+'</div>'+
+      '<div class="meta">Wait until '+fmtDate(w.waitUntil)+'</div></div>'+
+      '<div class="amt">'+fmt(w.price)+'</div>'+
+      '<button class="btn small-btn primary" type="button" onclick="buyWish(\''+w.id+'\')">Buy</button>'+
+      editDelete("wishlist",w.id)+'</div>'; }).join("")+'</div>';
+  if(bought.length) html+='<h3 class="mt" style="font-size:18px">Bought after waiting</h3><div class="list">'+
+    bought.map(function(w){
+      return '<div class="item"><div class="main"><div class="name">'+esc(w.item)+
+        '<span class="badge sage">Bought</span></div></div><div class="amt">'+fmt(w.price)+'</div>'+
+        '<button class="btn small-btn danger" type="button" onclick="confirmDelete(\'wishlist\',\''+w.id+'\')">Remove</button></div>';
+    }).join("")+'</div>';
+  html+='</div>';
+
+  /* --- 4. Gift planner --- */
+  var edGift=editing.type==="gifts"?findItem("gifts",editing.id):null;
+  var giftBudget=sum(b.gifts,function(x){return x.budget;});
+  var giftSpent=sum(b.gifts,function(x){return x.spent;});
+  html+='<div class="card mt" id="bonusGifts"><h3>Gift planner</h3>'+
+    '<p class="muted small">Birthdays and celebrations, planned kindly. Budget <strong>'+fmt(giftBudget)+
+    '</strong> · spent <strong>'+fmt(giftSpent)+'</strong> · left <strong class="'+
+    (giftBudget-giftSpent<0?"neg":"good-text")+'">'+fmt(giftBudget-giftSpent)+'</strong>.</p>'+
+    '<form data-type="gifts" onsubmit="return saveGift(event)"><div class="fields">'
+    +field("Person",'<input name="person" required value="'+esc(edGift?edGift.person:"")+'" placeholder="e.g. Mom">')
+    +field("Occasion",'<input name="occasion" value="'+esc(edGift?edGift.occasion:"")+'" placeholder="e.g. Birthday">')
+    +field("Budget",'<input name="budget" type="number" min="0" step="0.01" required inputmode="decimal" value="'+(edGift?edGift.budget:"")+'" placeholder="0.00">')
+    +field("Spent so far",'<input name="spent" type="number" min="0" step="0.01" inputmode="decimal" value="'+(edGift?edGift.spent:"")+'" placeholder="0.00">')
+    +field("Date",'<input name="date" type="date" value="'+(edGift?edGift.date:addDays(todayStr(),30))+'">')
+    +'</div><div class="form-actions"><button class="btn primary" type="submit">'+(edGift?"Save changes":"Add gift")+'</button>'
+    +(edGift?'<button class="btn" type="button" onclick="cancelEdit()">Cancel</button>':'')+'</div></form>';
+  if(!b.gifts.length) html+='<div class="empty mt">No gifts planned yet. Add the next birthday above.</div>';
+  else html+='<div class="list mt">'+sortedBy(b.gifts,"date").map(function(x){
+    var left=num(x.budget)-num(x.spent);
+    return '<div class="item"><div class="main"><div class="name">'+esc(x.person)+
+      (x.occasion?' · '+esc(x.occasion):'')+
+      (left<0?'<span class="badge red">Over budget</span>':'')+'</div>'+
+      '<div class="meta">'+(x.date?fmtDate(x.date)+' · ':'')+'Budget '+fmt(x.budget)+
+      ' · spent '+fmt(x.spent)+' · left '+fmt(left)+'</div></div>'+
+      '<div class="amt">'+fmt(left)+'</div>'+editDelete("gifts",x.id)+'</div>'; }).join("")+'</div>';
+  html+='</div>';
+
+  /* --- 5. 100 envelope challenge --- */
+  var envTotal=sum(b.envelopes,function(n){ return n; });
+  var envPct=Math.round(envTotal/5050*100);
+  html+='<div class="card mt" id="bonusEnvelopes"><h3>100 envelope challenge</h3>'+
+    '<p class="muted small">Tap an envelope when you save that amount. Finish all 100 and you will have '+
+    '<strong>'+fmt(5050)+'</strong>.</p>'+pctBar(envTotal,5050)+
+    '<p class="small"><strong>'+fmt(envTotal)+'</strong> saved · '+b.envelopes.length+
+    ' of 100 envelopes done · '+envPct+'% · '+fmt(5050-envTotal)+' to go</p>'+
+    '<div class="env-grid" role="group" aria-label="Envelope numbers 1 to 100">';
+  for(var n=1;n<=100;n++){
+    var done=b.envelopes.indexOf(n)!==-1;
+    html+='<button type="button" class="env'+(done?" done":"")+'" aria-pressed="'+done+
+      '" aria-label="Envelope '+n+(done?", saved":", not saved yet")+
+      '" onclick="toggleEnvelope('+n+')">'+n+(done?" ✓":"")+'</button>';
+  }
+  html+='</div><div class="form-actions no-print">'+
+    '<button class="btn danger" type="button" onclick="resetEnvelopes()">Reset challenge</button></div></div>';
+
+  /* --- 6. Emergency fund --- */
+  var e=b.emergency;
+  var eTarget=num(e.essentials)*num(e.months);
+  var eRemain=Math.max(0,eTarget-num(e.saved));
+  var ePerMonth=eRemain>0&&num(e.overMonths)>0?eRemain/num(e.overMonths):0;
+  html+='<div class="card mt" id="bonusEmergency"><h3>Emergency fund calculator</h3>'+
+    '<p class="muted small">A soft landing for hard months. Essentials are rent, food, bills, transport and health.</p>'+
+    '<div class="fields" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px">'
+    +field("Monthly essential expenses",'<input type="number" min="0" step="0.01" inputmode="decimal" value="'+
+      (num(e.essentials)||"")+'" placeholder="0.00" onchange="setEmergency(\'essentials\',this.value)">')
+    +field("Months of cover",'<select onchange="setEmergency(\'months\',this.value)">'+
+      [3,6,9,12].map(function(mo){
+        return '<option value="'+mo+'"'+(num(e.months)===mo?" selected":"")+'>'+mo+' months</option>';
+      }).join("")+'</select>')
+    +field("Already saved",'<input type="number" min="0" step="0.01" inputmode="decimal" value="'+
+      (num(e.saved)||"")+'" placeholder="0.00" onchange="setEmergency(\'saved\',this.value)">')
+    +field("Save the rest over (months)",'<input type="number" min="1" step="1" inputmode="numeric" value="'+
+      (num(e.overMonths)||12)+'" onchange="setEmergency(\'overMonths\',this.value)">')
+    +'</div><div class="grid cols3 mt">'
+    +statCard("Your target",fmt(eTarget),num(e.months)+" months × "+fmt(e.essentials))
+    +statCard("Still to save",fmt(eRemain),eTarget>0?Math.round(Math.min(100,num(e.saved)/eTarget*100))+"% saved":"")
+    +statCard("Save each month",fmt(ePerMonth),"Over "+(num(e.overMonths)||12)+" months")
+    +'</div>'+pctBar(num(e.saved),eTarget)+'</div>';
+
+  /* --- 7. Printable bonus pack --- */
+  html+='<div class="card mt no-print" id="bonusPrint"><h3>Printable Bonus Pack</h3>'+
+    '<p class="muted">Clean worksheets to print or save as PDF: your 2027 yearly overview, '+
+    'subscription list, gift list and the 100 envelope grid.</p>'+
+    '<div class="form-actions"><button class="btn gold" type="button" onclick="printBonusPack()">Print Bonus Pack</button></div>'+
+    '<p class="muted small">Tip: if printing does not open in this preview, open your downloaded '+
+    'Velvet Budget file in a normal browser, come to 2027 + Bonus, and tap Print Bonus Pack there. '+
+    'In the print window you can also choose “Save as PDF”.</p></div>';
+
+  html+=bonusPrintHtml();
+  return html;
+}
+
+/* ---------- Money Map (90-day forecast) ---------- */
+function moneyMapData(){
+  if(!state.moneyMap||typeof state.moneyMap!=="object") state.moneyMap=emptyMoneyMap();
+  return state.moneyMap;
+}
+function suggestedDaily(){
+  var since=addDays(todayStr(),-30);
+  var recent=state.expenses.filter(function(e){ return e.date>since&&e.date<=todayStr(); });
+  var recentTotal=sum(recent,function(e){ return e.amount; });
+  if(recent.length>=3&&recentTotal>0)
+    return {amount:recentTotal/30,source:"your spending in the last 30 days"};
+  var everyday=sum(state.categories.filter(function(c){
+    return ["Home","Savings","Debt"].indexOf(c)===-1;
+  }),function(c){ return num(state.budgets[c]); });
+  if(everyday>0)
+    return {amount:everyday/30,
+      source:"your Monthly Plan everyday categories divided by 30 "+
+        "(Home, Savings and Debt are left out, because bills are counted separately)"};
+  return {amount:0,source:"add some spending or a Monthly Plan and a suggestion will appear here"};
+}
+function effectiveDaily(){
+  var mm=moneyMapData();
+  return mm.dailySpend===null?suggestedDaily().amount:num(mm.dailySpend);
+}
+function addMonthsToDate(dateStr,months){
+  var d=parseD(dateStr);
+  var target=new Date(d.getFullYear(),d.getMonth()+months,1);
+  var last=new Date(target.getFullYear(),target.getMonth()+1,0).getDate();
+  return dstr(new Date(target.getFullYear(),target.getMonth(),Math.min(d.getDate(),last)));
+}
+/* All occurrence dates of a repeating item that fall after `after` and on/before `end`. */
+function occurrenceDates(anchor,frequency,after,end){
+  if(!anchor) return [];
+  if(frequency==="one-time") return (anchor>after&&anchor<=end)?[anchor]:[];
+  var out=[],guard=0,d;
+  if(frequency==="semi-monthly"){
+    d=semiMonthlyOnOrAfter(anchor,false);
+    while(d<=after&&guard<2000){ d=nextPaydayAfter(d,"semi-monthly"); guard++; }
+    while(d<=end&&guard<2200){ out.push(d); d=nextPaydayAfter(d,"semi-monthly"); guard++; }
+    return out;
+  }
+  if(frequency==="weekly"||frequency==="biweekly"){
+    var step=frequency==="weekly"?7:14;
+    d=anchor;
+    while(d<=after&&guard<2000){ d=addDays(d,step); guard++; }
+    while(d<=end&&guard<2200){ out.push(d); d=addDays(d,step); guard++; }
+    return out;
+  }
+  var stepM=frequency==="quarterly"?3:(frequency==="yearly"?12:1);
+  var k=0; d=anchor;
+  while(d<=after&&guard<2000){ k++; d=addMonthsToDate(anchor,k*stepM); guard++; }
+  while(d<=end&&guard<2200){ out.push(d); k++; d=addMonthsToDate(anchor,k*stepM); guard++; }
+  return out;
+}
+function computeForecast(){
+  var mm=moneyMapData();
+  var today=todayStr(), end=addDays(today,90);
+  var starting=num(mm.startingBalance), buffer=Math.max(0,num(mm.buffer));
+  var daily=effectiveDaily();
+  var events=[];
+  /* Income: paydays today count as already received (they are in the starting balance). */
+  state.incomes.forEach(function(inc){
+    occurrenceDates(inc.date,inc.frequency,today,end).forEach(function(ds){
+      events.push({date:ds,name:inc.source,amount:Math.abs(num(inc.amount)),kind:"income"});
+    });
+  });
+  /* Bills: an unpaid bill due today, or overdue earlier this month (the same
+     shared isOverdueBill rule the Bills page uses), comes off right away,
+     counted once. Older unpaid occurrences are ignored, exactly as on the
+     Bills page, so an old start date never deducts money by surprise.
+     Paid bills only return at their next cycle, so nothing is double-counted. */
+  state.bills.forEach(function(b){
+    var amt=Math.abs(num(b.amount));
+    var dueNow=occurrencesInMonth(b.dueDate,b.frequency,curYM())
+      .filter(function(ds){ return ds<=today&&!isBillPaid(b,ds); });
+    if(dueNow.length)
+      events.push({date:today,name:b.name,amount:-amt,kind:"bill",
+        overdue:isOverdueBill(dueNow[dueNow.length-1],false)});
+    occurrenceDates(b.dueDate,b.frequency,today,end).forEach(function(ds){
+      if(!isBillPaid(b,ds))
+        events.push({date:ds,name:b.name,amount:-amt,kind:"bill"});
+    });
+  });
+  /* Subscriptions from the Bonus Vault renew on their dates. */
+  bonusData().subscriptions.forEach(function(sub){
+    occurrenceDates(sub.renewalDate,sub.frequency,addDays(today,-1),end).forEach(function(ds){
+      events.push({date:ds,name:sub.name,amount:-Math.abs(num(sub.amount)),kind:"subscription"});
+    });
+  });
+  /* What-if */
+  var wiAmount=Math.max(0,num(mm.whatIfAmount));
+  if(mm.whatIfMode==="saving"&&wiAmount>0){
+    [30,60,90].forEach(function(n){
+      events.push({date:addDays(today,n),name:"What-if extra saving",amount:wiAmount,kind:"whatif"});
+    });
+  }else if(mm.whatIfMode==="expense"&&wiAmount>0){
+    var wiDate=mm.whatIfDate||addDays(today,14);
+    if(wiDate<=end)
+      events.push({date:wiDate<today?today:wiDate,name:"What-if extra expense",
+        amount:-wiAmount,kind:"whatif"});
+  }
+  var kindOrder={income:0,bill:1,subscription:2,whatif:3};
+  events.sort(function(a,b){
+    return a.date.localeCompare(b.date)||(kindOrder[a.kind]-kindOrder[b.kind]);
+  });
+  var byDate={};
+  events.forEach(function(e){ byDate[e.date]=(byDate[e.date]||0)+e.amount; });
+  var dates=[today],balances=[starting+(byDate[today]||0)];
+  for(var i=1;i<=90;i++){
+    var ds=addDays(today,i);
+    dates.push(ds);
+    balances.push(balances[i-1]+(byDate[ds]||0)-daily);
+  }
+  var balanceByDate={};
+  dates.forEach(function(ds,i){ balanceByDate[ds]=balances[i]; });
+  events.forEach(function(e){ e.balanceAfter=balanceByDate[e.date]; });
+  var lowest=balances[0],lowestIdx=0,highest=balances[0];
+  balances.forEach(function(v,i){
+    if(v<lowest){ lowest=v; lowestIdx=i; }
+    if(v>highest) highest=v;
+  });
+  var dangerDays=0,firstDanger=null;
+  balances.forEach(function(v,i){
+    if(v<buffer){
+      dangerDays++;
+      if(!firstDanger) firstDanger=dates[i];
+    }
+  });
+  var essentialMonthly=sum(state.bills,function(b){
+    if(b.frequency==="weekly") return num(b.amount)*52/12;
+    if(b.frequency==="biweekly") return num(b.amount)*26/12;
+    if(b.frequency==="quarterly") return num(b.amount)/3;
+    if(b.frequency==="yearly") return num(b.amount)/12;
+    if(b.frequency==="one-time") return 0;
+    return num(b.amount);
+  })+sum(bonusData().subscriptions,subMonthly);
+  var dailyBurn=daily+essentialMonthly/30;
+  return {today:today,end:end,starting:starting,buffer:buffer,daily:daily,
+    events:events,dates:dates,balances:balances,
+    at30:balances[30],at60:balances[60],at90:balances[90],
+    lowest:lowest,lowestDate:dates[lowestIdx],highest:highest,
+    dangerDays:dangerDays,firstDanger:firstDanger,
+    essentialMonthly:essentialMonthly,dailyBurn:dailyBurn,
+    bufferDays:dailyBurn>0?Math.max(0,starting)/dailyBurn:null};
+}
+function fmtCompact(n){
+  var sign=n<0?"-":"",abs=Math.abs(n);
+  if(abs>=10000) return sign+currencyPrefix()+(abs/1000).toFixed(abs>=100000?0:1)+"k";
+  return sign+currencyPrefix()+Math.round(abs).toLocaleString();
+}
+function moneyMapChart(f){
+  var W=720,H=310,padL=66,padR=18,padT=20,padB=42;
+  var plotW=W-padL-padR,plotH=H-padT-padB;
+  var minV=Math.min(f.buffer,f.lowest),maxV=Math.max(f.buffer,f.highest,f.starting);
+  if(maxV-minV<10){ maxV+=5; minV-=5; }
+  var range=maxV-minV; minV-=range*0.06; maxV+=range*0.08; range=maxV-minV;
+  function x(i){ return padL+plotW*i/90; }
+  function y(v){ return padT+plotH*(1-(v-minV)/range); }
+  var pts=f.balances.map(function(v,i){ return x(i).toFixed(1)+","+y(v).toFixed(1); }).join(" ");
+  var area="M"+x(0).toFixed(1)+","+(padT+plotH).toFixed(1)+" L"+
+    f.balances.map(function(v,i){ return x(i).toFixed(1)+","+y(v).toFixed(1); }).join(" L")+
+    " L"+x(90).toFixed(1)+","+(padT+plotH).toFixed(1)+" Z";
+  var svg='<svg class="mm-chart" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Projected balance over the next 90 days. '+
+    'In 30 days '+esc(fmt(f.at30))+', in 60 days '+esc(fmt(f.at60))+', in 90 days '+esc(fmt(f.at90))+
+    '. Lowest '+esc(fmt(f.lowest))+' on '+esc(fmtDate(f.lowestDate))+'.">';
+  [maxV,(maxV+minV)/2,minV].forEach(function(v){
+    svg+='<line class="mm-grid-line" x1="'+padL+'" y1="'+y(v).toFixed(1)+'" x2="'+(W-padR)+
+      '" y2="'+y(v).toFixed(1)+'"/><text class="mm-axis" x="'+(padL-8)+'" y="'+(y(v)+4).toFixed(1)+
+      '" text-anchor="end">'+esc(fmtCompact(v))+'</text>';
+  });
+  if(f.buffer>minV&&f.buffer<maxV)
+    svg+='<line class="mm-buffer-line" x1="'+padL+'" y1="'+y(f.buffer).toFixed(1)+'" x2="'+(W-padR)+
+      '" y2="'+y(f.buffer).toFixed(1)+'"/><text class="mm-axis-strong" x="'+(W-padR)+'" y="'+
+      (y(f.buffer)-6).toFixed(1)+'" text-anchor="end">Buffer '+esc(fmtCompact(f.buffer))+'</text>';
+  if(minV<0&&maxV>0&&f.buffer!==0)
+    svg+='<line class="mm-zero-line" x1="'+padL+'" y1="'+y(0).toFixed(1)+'" x2="'+(W-padR)+
+      '" y2="'+y(0).toFixed(1)+'"/><text class="mm-axis" x="'+(padL+4)+'" y="'+(y(0)-5).toFixed(1)+'">0</text>';
+  svg+='<path class="mm-area" d="'+area+'"/><polyline class="mm-line" points="'+pts+'"/>';
+  f.balances.forEach(function(v,i){
+    if(v<f.buffer)
+      svg+='<circle class="mm-danger-dot" cx="'+x(i).toFixed(1)+'" cy="'+y(v).toFixed(1)+'" r="3.6"/>';
+  });
+  [[0,"Today"],[30,"+30 days"],[60,"+60 days"],[90,"+90 days"]].forEach(function(t){
+    var anchor=t[0]===0?"start":(t[0]===90?"end":"middle");
+    svg+='<text class="mm-axis-strong" x="'+x(t[0]).toFixed(1)+'" y="'+(H-24)+
+      '" text-anchor="'+anchor+'">'+t[1]+'</text>'+
+      '<text class="mm-axis" x="'+x(t[0]).toFixed(1)+'" y="'+(H-8)+
+      '" text-anchor="'+anchor+'">'+esc(fmtDate(f.dates[t[0]]))+'</text>';
+  });
+  return svg+'</svg>';
+}
+function viewMoneyMap(){
+  var mm=moneyMapData();
+  var f=computeForecast();
+  var suggestion=suggestedDaily();
+  var hasData=state.incomes.length>0||state.bills.length>0||
+    bonusData().subscriptions.length>0;
+  var html=head("Money Map","Your next 90 days, mapped.");
+  if(!hasData&&f.starting===0){
+    html+='<div class="alert amber">Your map is blank for now. Add your income in '+
+      '<strong>Money In</strong> and your bills in <strong>Bills Due</strong>, then enter your '+
+      'starting balance below — your next 90 days will draw themselves.</div>';
+  }else if(f.firstDanger){
+    var shortfall=f.buffer-f.lowest;
+    html+='<div class="alert red">'+
+      (f.firstDanger===f.today
+        ?'Your balance starts below your '+fmt(f.buffer)+' buffer today.'
+        :'Balance may dip below your '+fmt(f.buffer)+' buffer on <strong>'+fmtDate(f.firstDanger)+'</strong>.')+
+      ' Moving about <strong>'+fmt(shortfall)+'</strong> in before then would keep you above '+
+      'your buffer for the whole 90 days.'+
+      (f.lowest<0?' At its lowest, the balance may go below zero ('+fmt(f.lowest)+' on '+
+        fmtDate(f.lowestDate)+').':'')+'</div>';
+  }else{
+    html+='<div class="alert sage">You stay above your '+fmt(f.buffer)+' buffer for the next '+
+      '90 days. The lowest projected balance is <strong>'+fmt(f.lowest)+'</strong> on '+
+      fmtDate(f.lowestDate)+'.</div>';
+  }
+  if(state.demo)
+    html+='<p class="muted small">These are demo numbers, so you can see how the map works. '+
+      'Clear the demo when you are ready for your own.</p>';
+  html+='<div class="card"><h3>Your starting point</h3>'+
+    '<div class="fields" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px">'
+    +field("Starting balance today",'<input type="number" step="0.01" inputmode="decimal" value="'+
+      f.starting+'" onchange="setMoneyMap(\'startingBalance\',this.value)">')
+    +field("Safety buffer (stay above)",'<input type="number" min="0" step="0.01" inputmode="decimal" value="'+
+      f.buffer+'" onchange="setMoneyMap(\'buffer\',this.value)">')
+    +field("Everyday spending per day",'<input type="number" min="0" step="0.01" inputmode="decimal" value="'+
+      f.daily.toFixed(2)+'" onchange="setMoneyMapDaily(this.value)">')
+    +'</div><p class="muted small">Starting balance is the money in your account right now. '+
+    'Paydays today count as already received; unpaid bills due today or overdue this month come off right away. '+
+    'Everyday spending is on top of bills and subscriptions — groceries, transport, fun and the rest. '+
+    (mm.dailySpend===null
+      ?'Suggested for you: <strong>'+fmt(suggestion.amount)+' a day</strong>, from '+esc(suggestion.source)+'. Type your own number to change it.'
+      :'Your own number. Suggestion from '+esc(suggestion.source)+': <strong>'+fmt(suggestion.amount)+' a day</strong>. '+
+        '<button class="btn small-btn" type="button" onclick="resetDailySuggestion()">Use suggestion</button>')+
+    '</p></div>';
+  html+='<div class="card mt"><h3>What if…?</h3>'+
+    '<div class="fields" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px">'
+    +field("Try a change",'<select onchange="setWhatIfMode(this.value)">'+
+      '<option value="none"'+(mm.whatIfMode==="none"?" selected":"")+'>Nothing — just my plan</option>'+
+      '<option value="saving"'+(mm.whatIfMode==="saving"?" selected":"")+'>Save extra every month</option>'+
+      '<option value="expense"'+(mm.whatIfMode==="expense"?" selected":"")+'>One extra expense</option></select>')
+    +field("Amount",'<input type="number" min="0" step="0.01" inputmode="decimal" value="'+
+      (num(mm.whatIfAmount)||"")+'" placeholder="0.00" onchange="setMoneyMap(\'whatIfAmount\',this.value)">')
+    +(mm.whatIfMode==="expense"
+      ?field("Expense date",'<input type="date" value="'+esc(mm.whatIfDate||addDays(todayStr(),14))+
+        '" onchange="setMoneyMap(\'whatIfDate\',this.value)">')
+      :'')
+    +'</div><p class="muted small">'+
+    (mm.whatIfMode==="saving"
+      ?'Extra saving is added to your projected balance every 30 days, so you can see what keeping a little more does.'
+      :mm.whatIfMode==="expense"
+        ?'The expense comes off your projected balance on that date.'+
+          (mm.whatIfDate&&mm.whatIfDate>f.end?' That date is after the 90-day window, so it is not in this map yet.':'')
+        :'See what one change does to the next 90 days — the chart and numbers update straight away.')+
+    ' Your what-if is saved in this planner and included in your backup.</p>'+
+    (mm.whatIfMode!=="none"
+      ?'<div class="form-actions"><button class="btn small-btn" type="button" onclick="clearWhatIf()">Clear what-if</button></div>'
+      :'')+'</div>';
+  html+='<div class="grid cols4 mt">'
+    +statCard("In 30 days",'<span class="'+(f.at30<f.buffer?"neg":"")+'">'+fmt(f.at30)+'</span>',
+      "Projected for "+fmtDate(f.dates[30]))
+    +statCard("In 60 days",'<span class="'+(f.at60<f.buffer?"neg":"")+'">'+fmt(f.at60)+'</span>',
+      "Projected for "+fmtDate(f.dates[60]))
+    +statCard("In 90 days",'<span class="'+(f.at90<f.buffer?"neg":"")+'">'+fmt(f.at90)+'</span>',
+      "Projected for "+fmtDate(f.dates[90]))
+    +statCard("Lowest balance",'<span class="'+(f.lowest<f.buffer?"neg":"")+'">'+fmt(f.lowest)+'</span>',
+      "On "+fmtDate(f.lowestDate))
+    +'</div>';
+  html+='<div class="grid cols3 mt">'
+    +statCard("Danger days",'<span class="'+(f.dangerDays>0?"neg":"good-text")+'">'+f.dangerDays+'</span>',
+      "Days below your "+fmt(f.buffer)+" buffer, from today through the next 90 days")
+    +statCard("Buffer days covered",
+      f.bufferDays===null?"—":Math.floor(f.bufferDays)+" days",
+      f.bufferDays===null
+        ?"Add everyday spending or bills to estimate this"
+        :"Estimate: starting balance ÷ ("+fmt(f.daily)+" everyday + "+
+          fmt(f.essentialMonthly/30)+" bills & subscriptions per day)")
+    +statCard("Everyday spending",fmt(f.daily)+" / day",
+      "About "+fmt(f.daily*30)+" a month, on top of bills")
+    +'</div>';
+  html+='<div class="card mt"><h3>Your balance, day by day</h3>'+moneyMapChart(f)+
+    '<div class="mm-legend"><span><span class="sw"></span>Projected balance</span>'+
+    '<span><span class="sw gold"></span>Area under the line</span>'+
+    '<span><span class="sw dash"></span>Safety buffer</span>'+
+    '<span><span class="sw dot"></span>Danger day (below buffer)</span></div></div>';
+  html+='<div class="card mt"><h3>Upcoming money events</h3>'+
+    '<p class="muted small">Paydays, bills and subscriptions for the next 90 days. '+
+    '“Balance after” is the projected end-of-day balance, after that day’s everyday spending too.</p>';
+  if(!f.events.length){
+    html+='<div class="empty">No paydays, bills or subscriptions in the next 90 days yet. '+
+      'Add them in Money In, Bills Due and 2027 + Bonus, and they will appear here.</div>'+
+      '<div class="form-actions"><button class="btn" type="button" onclick="go(\'money\')">Add income</button>'+
+      '<button class="btn" type="button" onclick="go(\'bills\')">Add bills</button></div>';
+  }else{
+    var kindLabel={income:"Money in",bill:"Bill",subscription:"Subscription",whatif:"What-if"};
+    html+='<div class="list">'+f.events.map(function(e){
+      var danger=e.balanceAfter<f.buffer;
+      return '<div class="item'+(danger?" mm-danger":"")+'"><div class="main">'+
+        '<div class="name">'+esc(e.name)+
+        '<span class="badge '+(e.amount>=0?"sage":"amber")+'">'+kindLabel[e.kind]+'</span>'+
+        (e.overdue?'<span class="badge red">Overdue</span>':'')+
+        (danger?'<span class="badge red">Below buffer</span>':'')+'</div>'+
+        '<div class="meta">'+fmtDate(e.date)+'</div></div>'+
+        '<div><div class="mm-event-amt '+(e.amount>=0?"good-text":"neg")+'">'+
+        (e.amount>=0?"+":"")+fmt(e.amount)+'</div>'+
+        '<div class="mm-balance-after'+(danger?" neg":"")+'">Balance after: '+fmt(e.balanceAfter)+'</div></div></div>';
+    }).join("")+'</div>';
+  }
+  html+='</div>';
+  html+='<p class="muted small mt">Money Map is an estimate based on the income, bills, '+
+    'subscriptions and everyday spending you entered. It is not your bank balance and not financial advice.</p>';
+  return html;
+}
+function setMoneyMap(key,val){
+  var mm=moneyMapData();
+  if(key==="whatIfDate") mm.whatIfDate=val;
+  else if(key==="buffer"||key==="whatIfAmount") mm[key]=Math.max(0,num(val));
+  else mm[key]=num(val);
+  update("Money Map updated.");
+}
+function setMoneyMapDaily(val){
+  moneyMapData().dailySpend=Math.max(0,num(val));
+  update("Daily spending updated.");
+}
+function resetDailySuggestion(){
+  moneyMapData().dailySpend=null;
+  update("Using the suggested daily amount.");
+}
+function setWhatIfMode(val){
+  var mm=moneyMapData();
+  mm.whatIfMode=["none","saving","expense"].indexOf(val)===-1?"none":val;
+  if(mm.whatIfMode==="expense"&&!mm.whatIfDate) mm.whatIfDate=addDays(todayStr(),14);
+  update("What-if updated.");
+}
+function clearWhatIf(){
+  var mm=moneyMapData();
+  mm.whatIfMode="none"; mm.whatIfAmount=0; mm.whatIfDate="";
+  update("What-if cleared.");
+}
+
+/* ---------- Settings + Help ---------- */
+function viewSettings(){
+  var s=state.settings;
+  var currencies=["$","€","£"];
+  var isCustom=currencies.indexOf(s.currency)===-1;
+  var html=head("Settings","2027 Edition · Make Velvet Budget feel like yours — and keep a backup.");
+  html+='<div class="card"><h3>Your preferences</h3><div class="fields" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px">'
+    +field("Your name",'<input type="text" value="'+esc(s.name)+'" placeholder="e.g. Alex" onchange="setSetting(\'name\',this.value)">')
+    +field("Currency symbol",'<select onchange="setCurrency(this.value)">'+currencies.map(function(c){
+        return '<option value="'+c+'"'+(s.currency===c?" selected":"")+'>'+c+'</option>'; }).join("")+
+      '<option value="custom"'+(isCustom?" selected":"")+'>Custom…</option></select>')
+    +field("Custom symbol (if chosen)",'<input type="text" maxlength="4" value="'+(isCustom?esc(s.currency):"")+
+      '" placeholder="e.g. Rs, kr, AED" onchange="if(this.value.trim())setSetting(\'currency\',this.value.trim())">')
+    +field("Week starts on",'<select onchange="setSetting(\'weekStart\',num(this.value))">'+
+      '<option value="0"'+(num(s.weekStart)===0?" selected":"")+'>Sunday</option>'+
+      '<option value="1"'+(num(s.weekStart)===1?" selected":"")+'>Monday</option></select>')
+    +'<label class="check-label"><input type="checkbox" '+(s.dark?"checked":"")+
+      ' onchange="setSetting(\'dark\',this.checked)"><span>Dark mode</span></label>'
+    +'</div></div>';
+  html+='<div class="card mt"><h3>Backup &amp; files</h3>'+
+    '<p class="muted">Your data is saved in this browser on this device. Download a backup regularly — '+
+    'especially before clearing browser data or moving to a new phone or computer.</p>'+
+    '<div class="form-actions">'+
+    '<button class="btn primary" type="button" onclick="exportBackup()">Download backup (JSON)</button>'+
+    '<label class="btn" style="display:inline-flex;align-items:center;cursor:pointer">Import backup'+
+    '<input type="file" accept=".json,application/json" style="display:none" onchange="importBackup(this)"></label>'+
+    '<button class="btn" type="button" onclick="exportCSV()">Export expenses (CSV)</button>'+
+    '<button class="btn" type="button" onclick="printPlanner()">Print / save as PDF</button>'+
+    '<a class="btn" style="text-decoration:none;display:inline-flex;align-items:center" href="data:text/plain;base64,VkVMVkVUIEJVREdFVApQbGFuIHNvZnRseS4gU3BlbmQgYmVhdXRpZnVsbHkuCgpTVEFSVCBIRVJFCgoxLiBIT1cgVE8gT1BFTgotIFNhdmUgdGhlIFZlbHZldCBCdWRnZXQgSFRNTCBmaWxlIG9uIHlvdXIgcGhvbmUsIHRhYmxldCwgb3IgY29tcHV0ZXIuCi0gT3BlbiB0aGUgZmlsZSBpbiBhIG1vZGVybiBicm93c2VyLCBzdWNoIGFzIENocm9tZSwgU2FmYXJpLCBFZGdlLCBvciBGaXJlZm94LgotIE5vIGFjY291bnQgaXMgbmVlZGVkLiBUaGVyZSBpcyBubyBiYW5rIGxvZ2luIGFuZCBubyBzdWJzY3JpcHRpb24uCi0gWW91IGNhbiB1c2UgaXQgb2ZmbGluZSBhZnRlciB5b3UgaGF2ZSBzYXZlZCB0aGUgZmlsZS4KCjIuIEZJUlNUIFRJTUUgWU9VIE9QRU4gSVQKLSBZb3Ugd2lsbCBzZWUgZGVtbyBzYW1wbGUgbnVtYmVycyBzbyB5b3UgY2FuIHRyeSBldmVyeSBzZWN0aW9uLgotIFdoZW4geW91IGFyZSByZWFkeSBmb3IgeW91ciBvd24gYnVkZ2V0LCBnbyB0byBTZXR0aW5ncyBhbmQgdGFwICJDbGVhciBkZW1vICYgc3RhcnQgZnJlc2giLgotIFRoZW4gYWRkIHlvdXIgaW5jb21lIGluIE1vbmV5IEluLCB5b3VyIGJpbGxzIGluIEJpbGxzIER1ZSwgYW5kIHlvdXIgc3BlbmRpbmcgaW4gU3BlbmRpbmcuCi0gU2V0IGNhdGVnb3J5IGFtb3VudHMgaW4gTW9udGhseSBQbGFuLgotIElmIHlvdSBhcmUgcGFpZCB3ZWVrbHkgb3IgZXZlcnkgdHdvIHdlZWtzLCB1c2UgUGF5ZGF5IFBsYW4uCgozLiBXSEVSRSBZT1VSIERBVEEgSVMgU0FWRUQKLSBZb3VyIGRhdGEgaXMgc2F2ZWQgb25seSBpbiB0aGlzIGJyb3dzZXIgb24gdGhpcyBkZXZpY2UsIHVzaW5nIGxvY2FsU3RvcmFnZS4KLSBWZWx2ZXQgQnVkZ2V0IGNhbm5vdCBzZWUgeW91ciBkYXRhLgotIElmIHlvdSBjbGVhciBicm93c2VyIGRhdGEsIHVzZSBhIHByaXZhdGUvaW5jb2duaXRvIHdpbmRvdywgb3IgY2hhbmdlIGRldmljZSBvciBicm93c2VyLCB5b3VyIHNhdmVkIGRhdGEgbWF5IG5vdCBiZSB0aGVyZS4KLSBFeHBvcnQgYSBiYWNrdXAgcmVndWxhcmx5LgotIFRoaXMgMjAyNyBlZGl0aW9uIHNhdmVzIHVuZGVyIGl0cyBvd24gc3RvcmFnZSBrZXkgKHZlbHZldEJ1ZGdldDIwMjcpLiBJZiB5b3UgdXNlZCBhbiBlYXJsaWVyIFZlbHZldCBCdWRnZXQgZmlsZSBpbiB0aGUgc2FtZSBicm93c2VyLCB5b3VyIGRhdGEgaXMgY2FycmllZCBvdmVyIGF1dG9tYXRpY2FsbHkgdGhlIGZpcnN0IHRpbWUgeW91IG9wZW4gdGhpcyBlZGl0aW9uLgotIElmIHRoZSBicm93c2VyIGNhbm5vdCBzYXZlIChzdG9yYWdlIGZ1bGwgb3IgYmxvY2tlZCksIHRoZSBwbGFubmVyIHNob3dzIGEgd2FybmluZy4gRG93bmxvYWQgYSBiYWNrdXAgcmlnaHQgYXdheSBpZiB5b3Ugc2VlIGl0LgoKNC4gQkFDS1VQIEFORCBJTVBPUlQKLSBHbyB0byBTZXR0aW5ncyBhbmQgdGFwICJFeHBvcnQgYmFja3VwIiB0byBkb3dubG9hZCBhIGJhY2t1cCBmaWxlLgotIEtlZXAgdGhhdCBiYWNrdXAgZmlsZSBpbiBhIHNhZmUgcGxhY2UuCi0gVG8gcmVzdG9yZSBpdCwgZ28gdG8gU2V0dGluZ3MsIHRhcCAiSW1wb3J0IGJhY2t1cCIsIGFuZCBjaG9vc2UgeW91ciBiYWNrdXAgZmlsZS4KLSBJbXBvcnRpbmcgYSBiYWNrdXAgcmVwbGFjZXMgdGhlIGRhdGEgY3VycmVudGx5IGluIHRoZSBwbGFubmVyLCBzbyBleHBvcnQgeW91ciBjdXJyZW50IGRhdGEgZmlyc3QgaWYgeW91IHdhbnQgdG8ga2VlcCBpdC4KLSBPbmx5IHJlYWwgVmVsdmV0IEJ1ZGdldCBiYWNrdXAgZmlsZXMgYXJlIGFjY2VwdGVkLiBBIHdyb25nIG9yIGRhbWFnZWQgZmlsZSBpcyByZWplY3RlZCBhbmQgeW91ciBjdXJyZW50IGRhdGEgc3RheXMgdW5jaGFuZ2VkLgoKNS4gUFJJTlQgT1IgU0FWRSBBUyBQREYKLSBPcGVuIHRoZSBzZWN0aW9uIHlvdSB3YW50IHRvIHByaW50LgotIEdvIHRvIFNldHRpbmdzIGFuZCB0YXAgIlByaW50IC8gU2F2ZSBQREYiLCBvciB1c2UgeW91ciBicm93c2VyIHByaW50IG9wdGlvbi4KLSBDaG9vc2UgeW91ciBwcmludGVyLCBvciBjaG9vc2UgIlNhdmUgYXMgUERGIi4gUHJpbnRpbmcgYWx3YXlzIHVzZXMgbGlnaHQgY29sb3JzLCBldmVuIGlmIGRhcmsgbW9kZSBpcyBvbi4KCjYuIEVYUE9SVCBFWFBFTlNFUwotIEdvIHRvIFNldHRpbmdzIGFuZCB0YXAgIkV4cG9ydCBleHBlbnNlcyBDU1YiLgotIFlvdSBjYW4gb3BlbiB0aGUgQ1NWIGZpbGUgaW4gRXhjZWwsIEdvb2dsZSBTaGVldHMsIG9yIGEgc2ltaWxhciBzcHJlYWRzaGVldCBhcHAuCgo3LiBIRUxQRlVMIFRJUFMKLSBNYXJrIGJpbGxzIGFzIHBhaWQgd2hlbiB5b3UgcGF5IHRoZW0uIFJlcGVhdGluZyBpbmNvbWUgYW5kIGJpbGxzIGFwcGVhciBhdXRvbWF0aWNhbGx5IGluIGVhY2ggbmV3IG1vbnRoOyBhIHBhaWQgYmlsbCBtb3ZlcyB0byBpdHMgbmV4dCBkdWUgZGF0ZSBhbmQgaXRzIHBhaWQgaGlzdG9yeSBpcyBrZXB0LgotIENoZWNrIFRvZGF5IGZvciBtb25leSBhdmFpbGFibGUsIGJpbGxzIHN0aWxsIGR1ZSwgYW5kIHNhZmUgdG8gc3BlbmQgcGVyIGRheS4KLSBVc2UgQ2FsZW5kYXIgdG8gc2VlIHBheWRheXMsIGJpbGwgZHVlIGRhdGVzLCBhbmQgbm8tc3BlbmQgZGF5cy4KLSBVc2UgR29hbHMgZm9yIHNhdmluZ3MgYW5kIHNpbmtpbmcgZnVuZHMuCi0gVXNlIERlYnQgRnJlZSB0byBjb21wYXJlIHNub3diYWxsIGFuZCBhdmFsYW5jaGUgcGF5b2ZmIG9yZGVyLgoKOC4gMjAyNyArIEJPTlVTCi0gT3BlbiAiMjAyNyArIEJvbnVzIiB0byBzZWUgeW91ciBmdWxsIDIwMjcgeWVhciwgbW9udGggYnkgbW9udGguCi0gU2V0IHlvdXIgMjAyNyBzYXZpbmdzIHRhcmdldCBhbmQgZGVidC1mcmVlIHRhcmdldCBkYXRlLgotIEJvbnVzIHRvb2xzIGluY2x1ZGVkOiBTdWJzY3JpcHRpb24gVHJhY2tlciwgTmV0IFdvcnRoLCBTaG9wcGluZyBQYXVzZSB3aXNobGlzdCwgR2lmdCBQbGFubmVyLCAxMDAgRW52ZWxvcGUgQ2hhbGxlbmdlLCBhbmQgRW1lcmdlbmN5IEZ1bmQgY2FsY3VsYXRvci4KLSBVc2UgUHJpbnRhYmxlIEJvbnVzIFBhY2sgdG8gcHJpbnQgdGhlIDIwMjcgb3ZlcnZpZXcsIHN1YnNjcmlwdGlvbiBsaXN0LCBnaWZ0IGxpc3QsIGFuZCBlbnZlbG9wZSBncmlkLiBPcGVuIHRoZSBkb3dubG9hZGVkIEhUTUwgZmlsZSBpbiBhIG5vcm1hbCBicm93c2VyIGZvciBwcmludGluZy4KLSBUaGUgeWVhcmx5IG92ZXJ2aWV3IGFuZCBjYWxlbmRhciBhcmUgZm9yIDIwMjcuIFRoZSBib251cyB0b29scyB3b3JrIGluIGFueSB5ZWFyLgoKOS4gTU9ORVkgTUFQCi0gT3BlbiAiTW9uZXkgTWFwIiB0byBzZWUgeW91ciBuZXh0IDkwIGRheXMgb2YgbW9uZXkuCi0gRW50ZXIgeW91ciBzdGFydGluZyBiYWxhbmNlIHRvZGF5LCB5b3VyIHNhZmV0eSBidWZmZXIsIGFuZCB5b3VyIGRhaWx5IHNwZW5kaW5nIGVzdGltYXRlLgotIFRoZSBjaGFydCBzaG93cyB5b3VyIHByb2plY3RlZCBiYWxhbmNlLCBwYXlkYXlzLCBiaWxscywgYW5kIGRhbmdlciBkYXlzIHdoZW4geW91ciBiYWxhbmNlIG1heSBnbyBiZWxvdyB5b3VyIGJ1ZmZlci4KLSBUcnkgdGhlIHdoYXQtaWYgY29udHJvbCB0byBzZWUgd2hhdCBoYXBwZW5zIGlmIHlvdSBzYXZlIGV4dHJhIG9yIG1ha2UgYSBvbmUtdGltZSBleHRyYSBleHBlbnNlLgotIE1vbmV5IE1hcCBpcyBhbiBlc3RpbWF0ZSBiYXNlZCBvbiB0aGUgaW5jb21lLCBiaWxscywgYW5kIHNwZW5kaW5nIHlvdSBlbnRlcmVkLiBJdCBpcyBub3QgeW91ciBiYW5rIGJhbGFuY2UuCgpJTVBPUlRBTlQKVmVsdmV0IEJ1ZGdldCBpcyBhIHBsYW5uaW5nIGFuZCB0cmFja2luZyB0b29sLiBJdCBpcyBub3QgZmluYW5jaWFsIGFkdmljZS4KUGxlYXNlIGNoZWNrIGltcG9ydGFudCBtb25leSBkZWNpc2lvbnMgY2FyZWZ1bGx5IGFuZCBnZXQgcXVhbGlmaWVkIGFkdmljZSB3aGVuIHlvdSBuZWVkIGl0LgoKVGhhbmsgeW91IGZvciBjaG9vc2luZyBWZWx2ZXQgQnVkZ2V0Lgo=" download>Download Start-Here guide</a>'+
+    '</div></div>';
+  html+='<div class="card mt"><h3>Start over</h3><div class="form-actions">'+
+    (state.demo?'<button class="btn gold" type="button" onclick="confirmClearDemo()">Clear demo &amp; start fresh</button>':'')+
+    '<button class="btn danger" type="button" onclick="confirmReset()">Reset all data</button></div>'+
+    '<p class="muted small">Reset removes everything in this browser. Download a backup first if you might want it back.</p></div>';
+  html+='<div class="card mt"><h3>Help — how Velvet Budget works</h3>'+
+    '<p><strong>Opening the planner:</strong> open the Velvet Budget file in any modern browser (Chrome, Safari, Edge, Firefox) on phone, tablet or computer. No account, no bank login, no subscription, and it works offline.</p>'+
+    '<p><strong>Where your data lives:</strong> everything you type is saved automatically in this browser on this device (localStorage). It stays after you close and reopen the file in the same browser. It is not sent anywhere. If you clear browser/site data, switch browsers, or use private/incognito mode, the planner may start empty — that is why backups matter.</p>'+
+    '<p><strong>Backup:</strong> Settings → Download backup. To restore, Settings → Import backup and choose that file. Importing replaces current data.</p>'+
+    '<p><strong>Printing:</strong> open the section you want (for example Monthly Plan), then Settings → Print / save as PDF, or your browser print option.</p>'+
+    '<p><strong>Demo numbers:</strong> the first visit shows clearly labeled demo data so you can explore. Use “Clear demo &amp; start fresh” when ready for your own numbers.</p>'+
+    '<p><strong>Money Map:</strong> enter your starting balance, a safety buffer and everyday spending per day, and Velvet Budget maps your next 90 days from your income, bills and subscriptions — including danger days below your buffer and a what-if you can try. Money Map data is included in your backup.</p>'+
+    '<p><strong>2027 + Bonus:</strong> plan the year ahead and use the bonus tools — subscriptions, net worth, shopping pause, gifts, the 100 envelope challenge and an emergency fund calculator. Bonus data is included in your backup.</p>'+
+    '<p><strong>Repeating income and bills:</strong> they appear automatically in each new month. When you mark a bill paid, it moves to its next due date in the following month and the paid history is kept.</p>'+
+    '<p class="muted small">Velvet Budget helps you organize and plan. It is not financial advice, and estimates (like debt-free dates) are simplified.</p></div>';
+  return html;
+}
+function setSetting(key,val){ state.settings[key]=val; update("Settings saved."); }
+function setCurrency(val){ if(val!=="custom"){ state.settings.currency=val; update("Currency updated."); }
+  else toast("Type your custom symbol in the next box."); }
+function download(filename,content,type){
+  var blob=new Blob([content],{type:type});
+  var a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download=filename;
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  setTimeout(function(){ URL.revokeObjectURL(a.href); },800);
+}
+function isValidBackup(data){
+  if(!data||typeof data!=="object"||Array.isArray(data)) return false;
+  var d=data;
+  if(d._velvetBudgetBackup!==undefined&&d._velvetBudgetBackup!==1) return false;
+  if(!d.settings||typeof d.settings!=="object"||Array.isArray(d.settings)) return false;
+  if(!Array.isArray(d.categories)||!d.categories.length||
+     !d.categories.every(function(c){ return typeof c==="string"&&c.trim(); })) return false;
+  if(!d.budgets||typeof d.budgets!=="object"||Array.isArray(d.budgets)) return false;
+  var lists=["incomes","bills","expenses","goals","debts"];
+  for(var i=0;i<lists.length;i++){
+    if(!Array.isArray(d[lists[i]])) return false;
+    if(!d[lists[i]].every(function(x){ return x&&typeof x==="object"&&!Array.isArray(x); }))
+      return false;
+  }
+  if(!d.payday||typeof d.payday!=="object"||Array.isArray(d.payday)) return false;
+  if(d.bonus!==undefined&&(typeof d.bonus!=="object"||d.bonus===null)) return false;
+  if(d.moneyMap!==undefined&&(typeof d.moneyMap!=="object"||d.moneyMap===null)) return false;
+  return true;
+}
+function exportBackup(){
+  var out=Object.assign({},state,{_velvetBudgetBackup:1,_edition:2027});
+  download("velvet-budget-backup-"+todayStr()+".json",JSON.stringify(out,null,2),"application/json");
+  toast("Backup downloaded. Keep it somewhere safe.");
+}
+function importBackup(input){
+  var file=input.files&&input.files[0]; if(!file) return;
+  var reader=new FileReader();
+  reader.onload=function(){
+    try{
+      var parsed=JSON.parse(reader.result);
+      if(!isValidBackup(parsed)){
+        toast("That file is not a valid Velvet Budget backup, so nothing was imported. Your current data is unchanged.",9000);
+        return;
+      }
+      showConfirm("Import this backup?","It will replace everything currently in Velvet Budget on this device.",function(){
+        state=normalize(parsed); editing={type:null,id:null}; update("Backup imported. Welcome back.");
+      });
+    }catch(e){ toast("That file could not be read as a Velvet Budget backup."); }
+  };
+  reader.readAsText(file); input.value="";
+}
+function exportCSV(){
+  var rows=[["Date","Category","Amount","Note","Paid with"]];
+  sortedBy(state.expenses,"date").forEach(function(e){
+    rows.push([e.date,e.category,num(e.amount).toFixed(2),e.note||"",e.method||""]); });
+  var csv=rows.map(function(r){ return r.map(function(c){
+    return '"'+String(c).replace(/"/g,'""')+'"'; }).join(","); }).join("\n");
+  download("velvet-budget-expenses-"+todayStr()+".csv",csv,"text/csv");
+  toast("Expenses exported as CSV.");
+}
+function printPlanner(){
+  toast("Opening print view — choose your printer or Save as PDF.",9000);
+  setTimeout(function(){ window.print(); },350);
+}
+function confirmClearDemo(){
+  showConfirm("Clear demo & start fresh?","Demo numbers will be removed so you can add your own. Your name, currency and theme stay.",function(){
+    var keep={name:state.settings.name,currency:state.settings.currency,
+      weekStart:state.settings.weekStart,dark:state.settings.dark};
+    state=emptyState(); state.settings=keep; editing={type:null,id:null}; route="today";
+    update("Demo cleared. This planner is yours now.");
+  });
+}
+function confirmReset(){
+  showConfirm("Reset all data?","Everything in Velvet Budget on this device will be deleted. This cannot be undone.",function(){
+    state=emptyState(); editing={type:null,id:null}; route="today";
+    update("All data reset.");
+  });
+}
+
+/* ---------- render + init ---------- */
+/* Original line icons for the side / bottom navigation */
+var ICONS={
+  today:'<circle cx="12" cy="12" r="3.6"/><path d="M12 3.5v2M12 18.5v2M3.5 12h2M18.5 12h2M6 6l1.4 1.4M16.6 16.6L18 18M18 6l-1.4 1.4M7.4 16.6L6 18"/>',
+  money:'<rect x="3" y="7" width="18" height="10" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6.2 10.2h.01M17.8 13.8h.01"/>',
+  bills:'<path d="M6 3h12v18l-2-1.5L14 21l-2-1.5L10 21l-2-1.5L6 21z"/><path d="M9 8h6M9 12h6"/>',
+  spending:'<path d="M5.5 8h13l-1 12.5h-11z"/><path d="M9 10.5V7a3 3 0 0 1 6 0v3.5"/>',
+  plan:'<path d="M10.5 6H20M10.5 12H20M10.5 18H20"/><path d="M3.8 6.2l1.4 1.4L7.8 5M3.8 12.2l1.4 1.4 2.6-2.6M3.8 18.2l1.4 1.4 2.6-2.6"/>',
+  payday:'<path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h11A2.5 2.5 0 0 1 20 8.5v8A2.5 2.5 0 0 1 17.5 19h-11A2.5 2.5 0 0 1 4 16.5z"/><path d="M20 12h-4.5a1.8 1.8 0 0 0 0 3.6H20"/>',
+  goals:'<path d="M6 21V4"/><path d="M6 5h11l-2.6 3.5L17 12H6"/>',
+  debt:'<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8.5 11V8a3.5 3.5 0 0 1 6.9-1"/><circle cx="12" cy="15.5" r="1.3"/>',
+  calendar:'<rect x="4" y="6" width="16" height="14" rx="2"/><path d="M4 10.5h16M8.5 4v4M15.5 4v4"/><path d="M8 14.5h.01M12 14.5h.01M16 14.5h.01M8 17.5h.01M12 17.5h.01"/>',
+  review:'<path d="M4 20h16"/><path d="M7 20v-5M12 20V7M17 20v-9"/>',
+  moneymap:'<path d="M9 4 3.5 6v14L9 18l6 2 5.5-2V4L15 6z"/><path d="M9 4v14M15 6v14"/><path d="M6.2 12.5c1.8-2.2 3.6 1.2 5.6-.8 1.4-1.4 3-.6 4.4-1.7"/>',
+  bonus:'<rect x="4" y="10" width="16" height="4"/><path d="M6 14v6.5h12V14M12 10v10.5"/><path d="M12 10a2.6 2.6 0 1 1 2.6-2.6c0 1.8-2.6 2.6-2.6 2.6zm0 0a2.6 2.6 0 1 0-2.6-2.6c0 1.8 2.6 2.6 2.6 2.6z"/>',
+  settings:'<path d="M4 8.5h9M17.5 8.5H20M4 15.5h3M11.5 15.5H20"/><circle cx="15.2" cy="8.5" r="2.2"/><circle cx="9.2" cy="15.5" r="2.2"/>'
+};
+function navButton(s){
+  var active=route===s[0];
+  return '<button type="button" class="'+(active?"active":"")+'" title="'+s[1]+'" aria-label="'+s[1]+'"'+
+    (active?' aria-current="page"':'')+' onclick="go(\''+s[0]+'\')">'+
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" '+
+    'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(ICONS[s[0]]||"")+'</svg>'+
+    '<span>'+s[1]+'</span></button>';
+}
+function renderNav(){
+  var buttons=SECTIONS.map(navButton).join("");
+  document.getElementById("sideNav").innerHTML=buttons;
+  var bottom=document.getElementById("bottomNav");
+  bottom.innerHTML=buttons;
+  var activeBtn=bottom.querySelector("button.active");
+  if(activeBtn&&window.innerWidth<=720){
+    bottom.scrollLeft=Math.max(0,activeBtn.offsetLeft-(bottom.clientWidth-activeBtn.offsetWidth)/2);
+  }
+  document.getElementById("demoBanner").hidden=!state.demo;
+  document.body.classList.toggle("dark",!!state.settings.dark);
+}
+function render(){
+  renderNav();
+  var views={today:viewToday,money:viewMoney,bills:viewBills,spending:viewSpending,
+    plan:viewPlan,payday:viewPayday,goals:viewGoals,debt:viewDebt,
+    calendar:viewCalendar,review:viewReview,moneymap:viewMoneyMap,bonus:viewBonus,settings:viewSettings};
+  document.getElementById("view").innerHTML=(views[route]||viewToday)();
+}
+planMonth=curYM(); calMonth=curYM(); reviewMonth=curYM(); selectedDay=todayStr();
+load(); render();
+</script>
+</body>
+</html>
